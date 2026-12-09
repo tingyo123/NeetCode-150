@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>572. Subtree of Another Tree｜NeetCode 150 演算法知識庫</title>
+<meta name="description" content="「subRoot 是 root 的子樹」⇔ root 的某個節點與 subRoot 完全相同；暴力是每個節點做一次 Same Tree。更快的做法是序列化後做字串比對，或對子樹做雜湊。">
+<style>
+/* NeetCode 150 知識庫：共用樣式（Mobile-first、無外部資源） */
+:root{
+  --bg:#ffffff; --bg2:#f6f7f9; --bg3:#eef0f4; --fg:#1d2330; --fg2:#4a5263; --mut:#6b7385;
+  --line:#dde1e8; --acc:#2f6fdb; --acc2:#e8f0fe; --codebg:#f6f8fa; --codefg:#1f2328;
+  --ok:#1a7f37; --okbg:#e6f4ea; --warn:#9a6700; --warnbg:#fff4d6; --bad:#cf222e; --badbg:#ffebe9;
+  --note:#8250df; --notebg:#f3eefc;
+  --r:10px; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Cascadia Mono","Noto Sans Mono","Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1218; --bg2:#161a22; --bg3:#1e2330; --fg:#e4e7ee; --fg2:#b7bdca; --mut:#8a92a3;
+    --line:#2a3040; --acc:#6ea0ff; --acc2:#1b2740; --codebg:#12161e; --codefg:#e6edf3;
+    --ok:#56d364; --okbg:#12261a; --warn:#e3b341; --warnbg:#2a2210; --bad:#ff7b72; --badbg:#2d1416;
+    --note:#c297ff; --notebg:#231a33;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.72 var(--sans);overflow-wrap:break-word;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a{color:var(--acc);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+img,svg,video{max-width:100%;height:auto}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:99;background:var(--bg);padding:6px 10px;border:1px solid var(--line)}
+
+/* ---------- 頂列 ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.topbar{background:var(--bg)}}
+.topbar-in{display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:48px;max-width:1480px;margin:0 auto;font-size:14px}
+.crumbs{display:flex;align-items:center;gap:6px;min-width:0;flex:1;white-space:nowrap;overflow:hidden}
+.crumbs a{padding:6px 2px}
+.crumbs .sep{color:var(--mut)}
+.crumbs .cur{overflow:hidden;text-overflow:ellipsis;color:var(--fg2)}
+.topnav{display:flex;gap:4px;flex:none}
+.topnav a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:0 10px;
+  border:1px solid var(--line);border-radius:8px;color:var(--fg2);background:var(--bg2)}
+.topnav a:hover{text-decoration:none;border-color:var(--acc);color:var(--acc)}
+
+/* ---------- 版面 ---------- */
+.layout{max-width:1480px;margin:0 auto;padding:0 16px 48px}
+.sidebar{display:none}
+main{min-width:0}
+.phead{padding:22px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.phead .meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;color:var(--mut)}
+.phead h1{font-size:clamp(1.45rem,4.6vw,2.05rem);line-height:1.28;margin:8px 0 8px;letter-spacing:-.01em}
+.phead h1 .num{color:var(--mut);font-weight:600;margin-right:.35em}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:12.5px;line-height:1.7;color:var(--fg2)}
+.d-Easy{color:var(--ok);background:var(--okbg);border-color:transparent}
+.d-Medium{color:var(--warn);background:var(--warnbg);border-color:transparent}
+.d-Hard{color:var(--bad);background:var(--badbg);border-color:transparent}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.keyidea{margin:12px 0 2px;padding:10px 14px;border-radius:var(--r);background:var(--acc2);color:var(--fg);font-size:15px}
+.keyidea b{color:var(--acc)}
+
+/* ---------- 目錄 ---------- */
+.toc-m{margin:6px 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.toc-m>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.toc-m>summary::-webkit-details-marker{display:none}
+.toc-m>summary::after{content:"▾";color:var(--mut);transition:transform .15s}
+.toc-m[open]>summary::after{transform:rotate(180deg)}
+.toc-m>nav{padding:0 8px 10px;border-top:1px solid var(--line)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc ol ol{padding-left:14px;border-left:1px solid var(--line);margin:2px 0 4px 8px}
+.toc a{display:block;padding:6px 8px;border-radius:6px;color:var(--fg2);font-size:14px;line-height:1.45}
+.toc a:hover{background:var(--bg3);text-decoration:none;color:var(--fg)}
+.toc a.on{color:var(--acc);background:var(--acc2)}
+.side-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 8px 6px}
+.catlist{list-style:none;margin:0;padding:0}
+.catlist a{display:flex;gap:8px;padding:5px 8px;border-radius:6px;font-size:13.5px;color:var(--fg2);line-height:1.4}
+.catlist a:hover{background:var(--bg3);text-decoration:none}
+.catlist a[aria-current]{color:var(--acc);background:var(--acc2);font-weight:600}
+.catlist .n{color:var(--mut);font-variant-numeric:tabular-nums;flex:none;min-width:2.6em}
+.catlist .na{color:var(--mut);opacity:.6}
+
+/* ---------- 內文 ---------- */
+.prose{min-width:0}
+.prose h2{font-size:1.38rem;line-height:1.35;margin:2.1em 0 .6em;padding-top:.5em;border-top:1px solid var(--line)}
+.prose h2:first-child{margin-top:.4em;border-top:0;padding-top:0}
+.prose h3{font-size:1.14rem;line-height:1.4;margin:1.7em 0 .5em;padding-left:10px;border-left:3px solid var(--acc)}
+.prose h4{font-size:1rem;margin:1.4em 0 .4em;color:var(--fg)}
+.prose p,.prose ul,.prose ol{margin:.6em 0}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose li{margin:.22em 0}
+.prose li>ul,.prose li>ol{margin:.2em 0}
+.prose strong{font-weight:650}
+.prose hr{border:0;border-top:1px dashed var(--line);margin:1.6em 0}
+.prose code{font-family:var(--mono);font-size:.88em;background:var(--bg3);padding:.1em .36em;border-radius:5px;overflow-wrap:anywhere}
+.prose blockquote{margin:1em 0;padding:10px 14px;border-left:4px solid var(--note);background:var(--notebg);border-radius:0 var(--r) var(--r) 0}
+.prose blockquote p{margin:.3em 0}
+.prose blockquote.tip{border-color:var(--ok);background:var(--okbg)}
+.prose blockquote.warn{border-color:var(--warn);background:var(--warnbg)}
+.prose blockquote.key{border-color:var(--acc);background:var(--acc2)}
+.prose kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px}
+.prose .math{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-style:italic;white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0;border:1px solid var(--line);border-radius:var(--r)}
+.tw table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+.tw th,.tw td{padding:7px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tw th{background:var(--bg2);font-weight:650;white-space:nowrap}
+.tw tr:last-child td{border-bottom:0}
+.tw td code{white-space:nowrap}
+figure{margin:0}
+.prose figure.svgfig{margin:1em 0;padding:10px;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;text-align:center;background:var(--bg)}
+.prose figure.svgfig figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+
+/* ---------- 程式碼 ---------- */
+.code{margin:1em 0;border:1px solid var(--line);border-radius:var(--r);background:var(--codebg);overflow:hidden}
+.code>.cap{display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--fg2);background:var(--bg2)}
+.code>.cap .lang{font-family:var(--mono);font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.code>.cap .t{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code>.cap .ok{font-size:11.5px;color:var(--ok);white-space:nowrap}
+.copy{flex:none;min-height:32px;min-width:58px;padding:2px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg2);font:inherit;font-size:12.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.copy:hover{border-color:var(--acc);color:var(--acc)}
+.copy.done{color:var(--ok);border-color:var(--ok)}
+.copy[hidden]{display:none}
+.code pre{margin:0;padding:12px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;font:13.5px/1.6 var(--mono);color:var(--codefg);tab-size:4;-moz-tab-size:4}
+.code pre code{font:inherit;background:none;padding:0;white-space:pre;overflow-wrap:normal}
+.code.plain pre{color:var(--fg)}
+.code.diagram pre{line-height:1.35}
+
+/* ---------- 底部導覽 ---------- */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:40px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a,.pager span{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);min-height:56px;font-size:14px;line-height:1.4}
+.pager a:hover{border-color:var(--acc);text-decoration:none}
+.pager small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+.pager .nx{text-align:right}
+.pager .na{color:var(--mut);opacity:.7}
+.catm{margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r)}
+.catm>summary{cursor:pointer;padding:10px 14px;min-height:44px;font-weight:600}
+.catm>.catlist{padding:0 6px 8px}
+.foot{color:var(--mut);font-size:12.5px;margin-top:26px}
+
+/* ---------- 索引頁 ---------- */
+.ihead{padding:26px 0 8px}
+.ihead h1{font-size:clamp(1.6rem,5.4vw,2.3rem);margin:0 0 6px;line-height:1.25}
+.ihead p{margin:.35em 0;color:var(--fg2)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filter{display:flex;gap:8px;margin:14px 0 6px}
+.filter[hidden]{display:none}
+.filter input{flex:1;min-width:0;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.catnav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.catnav a{flex:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--fg2);background:var(--bg2);white-space:nowrap}
+.cat{margin:22px 0 0;scroll-margin-top:60px}
+.cat>h2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:1.22rem;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cat>h2 .zh{font-size:.82em;color:var(--mut);font-weight:500}
+.cat>h2 .cnt{margin-left:auto;font-size:.72em;color:var(--mut);font-weight:500}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plist li{min-width:0}
+.pcard{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg);height:100%}
+a.pcard:hover{border-color:var(--acc);text-decoration:none}
+.pcard .r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pcard .no{font-family:var(--mono);color:var(--mut);font-size:13px}
+.pcard .ti{font-weight:650;flex:1;min-width:0}
+.pcard .su{display:block;margin-top:4px;font-size:13.5px;color:var(--fg2);line-height:1.55}
+.pcard.na{opacity:.55;border-style:dashed}
+.pcard .tags{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+
+/* ---------- 寬螢幕 ---------- */
+@media (min-width:720px){
+  body{font-size:16.5px}
+  .layout{padding:0 28px 56px}
+  .plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catnav{flex-wrap:wrap;overflow:visible;margin:0;padding-left:0;padding-right:0}
+}
+@media (min-width:1100px){
+  .layout.doc{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px}
+  .sidebar{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 64px);overflow-y:auto;padding:18px 4px 24px 0;overscroll-behavior:contain}
+  .toc-m,.catm{display:none}
+  main.doc{max-width:1040px}
+  .code pre{font-size:14px}
+}
+@media (min-width:1280px){
+  .plist{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1600px){
+  .layout.doc{grid-template-columns:300px minmax(0,1fr);gap:56px}
+  main.doc{max-width:1120px}
+}
+@media print{
+  .topbar,.sidebar,.toc-m,.pager,.catm,.copy{display:none!important}
+  .code pre{white-space:pre-wrap}
+}
+
+/* Pygments */
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme:dark){
+.hl .c { color: #8B949E; font-style: italic } /* Comment */
+.hl .err { color: #F85149 } /* Error */
+.hl .esc { color: #E6EDF3 } /* Escape */
+.hl .g { color: #E6EDF3 } /* Generic */
+.hl .k { color: #FF7B72 } /* Keyword */
+.hl .l { color: #A5D6FF } /* Literal */
+.hl .n { color: #E6EDF3 } /* Name */
+.hl .o { color: #FF7B72; font-weight: bold } /* Operator */
+.hl .x { color: #E6EDF3 } /* Other */
+.hl .p { color: #E6EDF3 } /* Punctuation */
+.hl .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.hl .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.hl .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.hl .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.hl .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #FFA198 } /* Generic.Error */
+.hl .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.hl .go { color: #8B949E } /* Generic.Output */
+.hl .gp { color: #8B949E } /* Generic.Prompt */
+.hl .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #79C0FF } /* Generic.Subheading */
+.hl .gt { color: #FF7B72 } /* Generic.Traceback */
+.hl .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.hl .kc { color: #79C0FF } /* Keyword.Constant */
+.hl .kd { color: #FF7B72 } /* Keyword.Declaration */
+.hl .kn { color: #FF7B72 } /* Keyword.Namespace */
+.hl .kp { color: #79C0FF } /* Keyword.Pseudo */
+.hl .kr { color: #FF7B72 } /* Keyword.Reserved */
+.hl .kt { color: #FF7B72 } /* Keyword.Type */
+.hl .ld { color: #79C0FF } /* Literal.Date */
+.hl .m { color: #A5D6FF } /* Literal.Number */
+.hl .s { color: #A5D6FF } /* Literal.String */
+.hl .na { color: #E6EDF3 } /* Name.Attribute */
+.hl .nb { color: #E6EDF3 } /* Name.Builtin */
+.hl .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.hl .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.hl .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #FFA657 } /* Name.Entity */
+.hl .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.hl .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.hl .nn { color: #FF7B72 } /* Name.Namespace */
+.hl .nx { color: #E6EDF3 } /* Name.Other */
+.hl .py { color: #79C0FF } /* Name.Property */
+.hl .nt { color: #7EE787 } /* Name.Tag */
+.hl .nv { color: #79C0FF } /* Name.Variable */
+.hl .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.hl .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.hl .w { color: #6E7681 } /* Text.Whitespace */
+.hl .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.hl .mf { color: #A5D6FF } /* Literal.Number.Float */
+.hl .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.hl .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.hl .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.hl .sa { color: #79C0FF } /* Literal.String.Affix */
+.hl .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.hl .sc { color: #A5D6FF } /* Literal.String.Char */
+.hl .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.hl .sd { color: #A5D6FF } /* Literal.String.Doc */
+.hl .s2 { color: #A5D6FF } /* Literal.String.Double */
+.hl .se { color: #79C0FF } /* Literal.String.Escape */
+.hl .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.hl .si { color: #A5D6FF } /* Literal.String.Interpol */
+.hl .sx { color: #A5D6FF } /* Literal.String.Other */
+.hl .sr { color: #79C0FF } /* Literal.String.Regex */
+.hl .s1 { color: #A5D6FF } /* Literal.String.Single */
+.hl .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.hl .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.hl .vc { color: #79C0FF } /* Name.Variable.Class */
+.hl .vg { color: #79C0FF } /* Name.Variable.Global */
+.hl .vi { color: #79C0FF } /* Name.Variable.Instance */
+.hl .vm { color: #79C0FF } /* Name.Variable.Magic */
+.hl .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳至內容</a>
+<header class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="路徑">
+    <a href="../index.html">NeetCode 150</a><span class="sep">/</span>
+    <a href="../index.html#cat-07">Trees</a><span class="sep">/</span>
+    <span class="cur">572. Subtree of Another Tree</span>
+  </nav>
+  <nav class="topnav" aria-label="上一題與下一題"><a href="0100-same-tree.html" title="上一題：100. Same Tree" aria-label="上一題">‹</a><a href="0235-lowest-common-ancestor-of-a-binary-search-tree.html" title="下一題：235. Lowest Common Ancestor of a Binary Search Tree" aria-label="下一題">›</a></nav>
+</div></header>
+<div class="layout doc">
+  <aside class="sidebar" aria-label="側欄">
+    <div class="side-h">本頁章節</div>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">直接組合已知的工具</a></li><li><a href="#s4">解法一：每個節點做 Same Tree（核心解法）</a></li><li><a href="#s5">解法二：序列化 + 子字串比對（核心解法：線性時間）</a></li><li><a href="#s7">補充：子樹雜湊</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <div class="side-h">Trees（15 題）</div>
+    <ul class="catlist"><li><a href="0226-invert-binary-tree.html"><span class="n">226</span><span>Invert Binary Tree</span></a></li><li><a href="0104-maximum-depth-of-binary-tree.html"><span class="n">104</span><span>Maximum Depth of Binary Tree</span></a></li><li><a href="0543-diameter-of-binary-tree.html"><span class="n">543</span><span>Diameter of Binary Tree</span></a></li><li><a href="0110-balanced-binary-tree.html"><span class="n">110</span><span>Balanced Binary Tree</span></a></li><li><a href="0100-same-tree.html"><span class="n">100</span><span>Same Tree</span></a></li><li><a href="0572-subtree-of-another-tree.html" aria-current="page"><span class="n">572</span><span>Subtree of Another Tree</span></a></li><li><a href="0235-lowest-common-ancestor-of-a-binary-search-tree.html"><span class="n">235</span><span>Lowest Common Ancestor of a Binary Search Tree</span></a></li><li><a href="0102-binary-tree-level-order-traversal.html"><span class="n">102</span><span>Binary Tree Level Order Traversal</span></a></li><li><a href="0199-binary-tree-right-side-view.html"><span class="n">199</span><span>Binary Tree Right Side View</span></a></li><li><a href="1448-count-good-nodes-in-binary-tree.html"><span class="n">1448</span><span>Count Good Nodes in Binary Tree</span></a></li><li><a href="0098-validate-binary-search-tree.html"><span class="n">98</span><span>Validate Binary Search Tree</span></a></li><li><a href="0230-kth-smallest-element-in-a-bst.html"><span class="n">230</span><span>Kth Smallest Element in a BST</span></a></li><li><a href="0105-construct-binary-tree-from-preorder-and-inorder-traversal.html"><span class="n">105</span><span>Construct Binary Tree from Preorder and Inorder Traversal</span></a></li><li><a href="0124-binary-tree-maximum-path-sum.html"><span class="n">124</span><span>Binary Tree Maximum Path Sum</span></a></li><li><a href="0297-serialize-and-deserialize-binary-tree.html"><span class="n">297</span><span>Serialize and Deserialize Binary Tree</span></a></li></ul>
+  </aside>
+  <main class="doc" id="content">
+    <header class="phead">
+      <div class="meta">
+        <span class="chip d-Easy">Easy</span>
+        <span class="chip">Trees</span>
+        <span>分類第 6/15 題</span>
+      </div>
+      <h1><span class="num">572.</span>Subtree of Another Tree</h1>
+      <div class="plinks">
+        <a class="btn" href="https://leetcode.com/problems/subtree-of-another-tree/" rel="noopener">LeetCode 原題 ↗</a>
+        <a class="btn" href="../index.html">返回索引</a>
+      </div>
+      <p class="keyidea"><b>關鍵洞察</b>　「subRoot 是 root 的子樹」⇔ root 的某個節點與 subRoot 完全相同；暴力是每個節點做一次 Same Tree。更快的做法是序列化後做字串比對，或對子樹做雜湊。</p>
+    </header>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">直接組合已知的工具</a></li><li><a href="#s4">解法一：每個節點做 Same Tree（核心解法）</a></li><li><a href="#s5">解法二：序列化 + 子字串比對（核心解法：線性時間）</a></li><li><a href="#s7">補充：子樹雜湊</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <article class="prose">
+<h2 id="s1">題目本質</h2>
+<p>判斷 <code>subRoot</code> 是否為 <code>root</code> 的子樹：<code>root</code> 中存在某個節點，以它為根的<strong>整棵子樹</strong>（包含所有後代）與 <code>subRoot</code> 完全相同。</p>
+<ul>
+<li><code>root</code> 節點數 <code>1 ≤ m ≤ 2000</code>，<code>subRoot</code> 節點數 <code>1 ≤ n ≤ 1000</code></li>
+<li><code>root=[3,4,5,1,2], subRoot=[4,1,2] → True</code></li>
+<li><code>root=[3,4,5,1,2,null,null,null,null,0], subRoot=[4,1,2] → False</code>（4 的子樹多了一個 0）</li>
+</ul>
+<h2 id="s2">解法探索</h2>
+<h3 id="s3">直接組合已知的工具</h3>
+<p>「某個節點的子樹與 subRoot 相同」＝ 對 root 的每個節點呼叫 <a href="0100-same-tree.html">100. Same Tree</a>。最壞 O(m·n)，在本題範圍（2000 × 1000）內完全可行。</p>
+<p>要更快，需要讓「比較兩棵樹是否相同」變成 O(1)，或把整個問題轉成已知的高效問題：</p>
+<ul>
+<li><strong>序列化 + 字串比對</strong>：把樹轉成字串，「子樹」就變成「子字串」——但必須設計序列化讓兩者等價。</li>
+<li><strong>子樹雜湊（Merkle hash）</strong>：為每棵子樹計算雜湊值，比較雜湊值。</li>
+</ul>
+<h3 id="s4">解法一：每個節點做 Same Tree（核心解法）</h3>
+<figure class="code"><div class="cap"><span class="lang">python</span><span class="t">遞迴 O(m·n)</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isSubtree</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">],</span> <span class="n">subRoot</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">same</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">b</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">b</span> <span class="ow">or</span> <span class="n">a</span><span class="o">.</span><span class="n">val</span> <span class="o">!=</span> <span class="n">b</span><span class="o">.</span><span class="n">val</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="n">same</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">left</span><span class="p">)</span> <span class="ow">and</span> <span class="n">same</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">root</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>                       <span class="c1"># subRoot 非空（題目保證）</span>
+        <span class="k">return</span> <span class="n">same</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">subRoot</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">isSubtree</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">subRoot</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">isSubtree</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">subRoot</span><span class="p">)</span>
+</code></pre></figure>
+<p>實務上 <code>same</code> 通常在前幾層就因值不同而失敗，平均遠快於 O(m·n)。</p>
+<h3 id="s5">解法二：序列化 + 子字串比對（核心解法：線性時間）</h3>
+<h4 id="s6">讓「子樹」等價於「子字串」的條件</h4>
+<ol>
+<li><strong>必須記錄空節點</strong>：否則不同結構可能有相同序列（<a href="0100-same-tree.html">100. Same Tree</a> 的補充說明）。</li>
+<li><strong>每個值前後要有分隔符</strong>：否則 <code>root</code> 中值 <code>12</code> 的序列 <code>,12</code> 會包含 subRoot 中值 <code>2</code> 的序列 <code>2</code>。在每個值前加上分隔符（如 <code>^</code>），並在每個值後也以分隔符結束，比對時就只能從值的開頭對齊。</li>
+</ol>
+<p>用前序：<code>ser(v) = "^" + str(v.val) + ser(left) + ser(right)</code>，空節點為 <code>"#"</code>。由於前序序列中一棵子樹對應一段<strong>連續</strong>且自成一體的區段，加上分隔符後：subRoot 的序列是 root 序列的子字串 ⇔ subRoot 是 root 的子樹。</p>
+<figure class="code"><div class="cap"><span class="lang">python</span><span class="t">序列化 + 子字串搜尋</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isSubtree</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">],</span> <span class="n">subRoot</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">ser</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">out</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">node</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)</span>
+                <span class="k">return</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"^"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">val</span><span class="p">))</span>
+            <span class="n">ser</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+            <span class="n">ser</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">ser</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
+        <span class="n">ser</span><span class="p">(</span><span class="n">subRoot</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+</code></pre></figure>
+<p><strong>分隔符的必要性</strong>：以 <code>","</code> join 後，每個 token 都以 <code>^</code>（值）或 <code>#</code>（空）開頭，比對字串 <code>"^2,#,#"</code> 無法從 <code>"^12,#,#"</code> 的中間開始匹配（<code>"^12"</code> 中 <code>2</code> 前面是 <code>1</code> 不是 <code>^</code>）。</p>
+<p><strong>複雜度</strong>：序列化 O(m + n)。Python 的 <code>in</code> 在實作上接近線性（CPython 使用混合式的 two-way / Boyer–Moore 演算法），理論上要保證 O(m+n) 則使用 KMP。空間 O(m + n)。</p>
+<h3 id="s7">補充：子樹雜湊</h3>
+<p>後序計算每棵子樹的雜湊：<code>H(v) = hash((v.val, H(left), H(right)))</code>。若 <code>H(某節點) == H(subRoot)</code>，再用 <code>same</code> 確認（避免雜湊碰撞）。O(m + n) 期望時間。這是「<strong>Merkle 樹</strong>」的思想——Git 與區塊鏈用來快速比較兩棵樹的內容。</p>
+<figure class="code"><div class="cap"><span class="lang">python</span><span class="t">子樹雜湊（含碰撞確認）</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isSubtree</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">],</span> <span class="n">subRoot</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">same</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">b</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">a</span> <span class="ow">is</span> <span class="n">b</span>
+            <span class="k">return</span> <span class="n">a</span><span class="o">.</span><span class="n">val</span> <span class="o">==</span> <span class="n">b</span><span class="o">.</span><span class="n">val</span> <span class="ow">and</span> <span class="n">same</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">left</span><span class="p">)</span> <span class="ow">and</span> <span class="n">same</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">h</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">node</span><span class="p">:</span>
+                <span class="k">return</span> <span class="nb">hash</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">((</span><span class="n">node</span><span class="o">.</span><span class="n">val</span><span class="p">,</span> <span class="n">h</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">record</span><span class="p">),</span> <span class="n">h</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">record</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="n">record</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">record</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">v</span><span class="p">,</span> <span class="n">node</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">v</span>
+
+        <span class="n">target</span> <span class="o">=</span> <span class="n">h</span><span class="p">(</span><span class="n">subRoot</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">h</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">nodes</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">any</span><span class="p">(</span><span class="n">v</span> <span class="o">==</span> <span class="n">target</span> <span class="ow">and</span> <span class="n">same</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">subRoot</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">)</span>
+</code></pre></figure>
+<h2 id="s8">解法比較</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>解法</th>
+<th>時間</th>
+<th>空間</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐節點 Same Tree</td>
+<td>O(m·n) 最壞</td>
+<td>O(h)</td>
+<td>最直觀，題目範圍內足夠</td>
+</tr>
+<tr>
+<td>序列化 + 字串比對</td>
+<td>O(m+n)（用 KMP）</td>
+<td>O(m+n)</td>
+<td>需小心分隔符與空節點</td>
+</tr>
+<tr>
+<td>子樹雜湊</td>
+<td>期望 O(m+n)</td>
+<td>O(m)</td>
+<td>可推廣到「找所有重複子樹」</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">知識遷移</h2>
+<ul>
+<li><strong>把結構問題轉成序列問題</strong>：樹 → 序列化字串，子樹 → 子字串。關鍵是序列化必須<strong>單射且保留包含關係</strong>。</li>
+<li>尋找重複子樹（LeetCode 652）：為每棵子樹序列化或雜湊，用雜湊表計數。</li>
+<li><strong>相關題目</strong>：<a href="0100-same-tree.html">100. Same Tree</a>、<a href="0297-serialize-and-deserialize-binary-tree.html">297. Serialize and Deserialize Binary Tree</a>（序列化設計）、<a href="../01-Arrays-and-Hashing/0271-encode-and-decode-strings.html">271. Encode and Decode Strings</a>（分隔與單射）。</li>
+</ul>
+    </article>
+    <nav class="pager" aria-label="題目導覽"><a class="pv" href="0100-same-tree.html"><small>上一題</small>100. Same Tree</a><a class="nx" href="0235-lowest-common-ancestor-of-a-binary-search-tree.html"><small>下一題</small>235. Lowest Common Ancestor of a Binary Search Tree</a></nav>
+    <details class="catm"><summary>Trees 全部題目</summary><ul class="catlist"><li><a href="0226-invert-binary-tree.html"><span class="n">226</span><span>Invert Binary Tree</span></a></li><li><a href="0104-maximum-depth-of-binary-tree.html"><span class="n">104</span><span>Maximum Depth of Binary Tree</span></a></li><li><a href="0543-diameter-of-binary-tree.html"><span class="n">543</span><span>Diameter of Binary Tree</span></a></li><li><a href="0110-balanced-binary-tree.html"><span class="n">110</span><span>Balanced Binary Tree</span></a></li><li><a href="0100-same-tree.html"><span class="n">100</span><span>Same Tree</span></a></li><li><a href="0572-subtree-of-another-tree.html" aria-current="page"><span class="n">572</span><span>Subtree of Another Tree</span></a></li><li><a href="0235-lowest-common-ancestor-of-a-binary-search-tree.html"><span class="n">235</span><span>Lowest Common Ancestor of a Binary Search Tree</span></a></li><li><a href="0102-binary-tree-level-order-traversal.html"><span class="n">102</span><span>Binary Tree Level Order Traversal</span></a></li><li><a href="0199-binary-tree-right-side-view.html"><span class="n">199</span><span>Binary Tree Right Side View</span></a></li><li><a href="1448-count-good-nodes-in-binary-tree.html"><span class="n">1448</span><span>Count Good Nodes in Binary Tree</span></a></li><li><a href="0098-validate-binary-search-tree.html"><span class="n">98</span><span>Validate Binary Search Tree</span></a></li><li><a href="0230-kth-smallest-element-in-a-bst.html"><span class="n">230</span><span>Kth Smallest Element in a BST</span></a></li><li><a href="0105-construct-binary-tree-from-preorder-and-inorder-traversal.html"><span class="n">105</span><span>Construct Binary Tree from Preorder and Inorder Traversal</span></a></li><li><a href="0124-binary-tree-maximum-path-sum.html"><span class="n">124</span><span>Binary Tree Maximum Path Sum</span></a></li><li><a href="0297-serialize-and-deserialize-binary-tree.html"><span class="n">297</span><span>Serialize and Deserialize Binary Tree</span></a></li></ul></details>
+    <p class="foot">NeetCode 150 演算法知識庫 · Python 3 · 程式碼皆已通過本地測資驗證 · 生成於 2026-12-09</p>
+  </main>
+</div>
+<script>
+/* 漸進式增強：沒有 JavaScript 時頁面仍完整可讀；此腳本只加上複製按鈕、目錄高亮與索引篩選 */
+(function () {
+  "use strict";
+  var d = document;
+
+  function fallbackCopy(text) {
+    var ta = d.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    d.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = d.execCommand("copy"); } catch (e) { ok = false; }
+    d.body.removeChild(ta);
+    return ok;
+  }
+  function selectNode(node) {
+    try {
+      var r = d.createRange(); r.selectNodeContents(node);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (e) {}
+  }
+  function flash(btn, msg, cls) {
+    var old = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", old);
+    btn.textContent = msg;
+    if (cls) btn.classList.add(cls);
+    setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1800);
+  }
+  var btns = d.querySelectorAll("button.copy");
+  for (var i = 0; i < btns.length; i++) {
+    (function (btn) {
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        var code = btn.closest(".code").querySelector("pre code");
+        var text = code.textContent;
+        var done = function () { flash(btn, "已複製", "done"); };
+        var fail = function () {
+          if (fallbackCopy(text)) { done(); return; }
+          selectNode(code);
+          flash(btn, "已選取，請手動複製");
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, fail);
+        } else { fail(); }
+      });
+    })(btns[i]);
+  }
+
+  /* 側欄目錄：標示目前閱讀章節 */
+  var links = d.querySelectorAll(".sidebar .toc a");
+  if (links.length && "IntersectionObserver" in window) {
+    var map = {}, heads = [];
+    for (var j = 0; j < links.length; j++) {
+      var id = decodeURIComponent(links[j].getAttribute("href").slice(1));
+      var h = d.getElementById(id);
+      if (h) { map[id] = links[j]; heads.push(h); }
+    }
+    var current = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (current) current.classList.remove("on");
+          current = map[e.target.id]; if (current) current.classList.add("on");
+        }
+      });
+    }, { rootMargin: "-60px 0px -70% 0px" });
+    heads.forEach(function (h) { io.observe(h); });
+  }
+
+  /* 行動版目錄：點選後自動收合 */
+  var tm = d.querySelector(".toc-m");
+  if (tm) tm.addEventListener("click", function (e) { if (e.target.tagName === "A") tm.open = false; });
+
+  /* 索引頁篩選 */
+  var box = d.querySelector(".filter");
+  if (box) {
+    box.hidden = false;
+    var inp = box.querySelector("input");
+    var items = d.querySelectorAll(".plist li");
+    var cats = d.querySelectorAll(".cat");
+    inp.addEventListener("input", function () {
+      var q = inp.value.trim().toLowerCase();
+      for (var k = 0; k < items.length; k++) {
+        var t = items[k].getAttribute("data-s");
+        items[k].style.display = !q || t.indexOf(q) >= 0 ? "" : "none";
+      }
+      for (var c = 0; c < cats.length; c++) {
+        var vis = cats[c].querySelectorAll('.plist li:not([style*="none"])').length;
+        cats[c].style.display = vis ? "" : "none";
+      }
+    });
+  }
+})();
+
+</script>
+</body>
+</html>

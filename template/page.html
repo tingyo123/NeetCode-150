@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>{{num}}. {{title}}｜NeetCode 150 演算法知識庫</title>
+<meta name="description" content="{{summary_attr}}">
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳至內容</a>
+<header class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="路徑">
+    <a href="../index.html">NeetCode 150</a><span class="sep">/</span>
+    <a href="../index.html#{{cat_anchor}}">{{category}}</a><span class="sep">/</span>
+    <span class="cur">{{num}}. {{title}}</span>
+  </nav>
+  <nav class="topnav" aria-label="上一題與下一題">{{top_prev}}{{top_next}}</nav>
+</div></header>
+<div class="layout doc">
+  <aside class="sidebar" aria-label="側欄">
+    <div class="side-h">本頁章節</div>
+    <nav class="toc">{{toc}}</nav>
+    <div class="side-h">{{category}}（{{cat_count}} 題）</div>
+    {{catlist}}
+  </aside>
+  <main class="doc" id="content">
+    <header class="phead">
+      <div class="meta">
+        <span class="chip d-{{difficulty}}">{{difficulty}}</span>
+        <span class="chip">{{category}}</span>
+        <span>分類第 {{pos}}/{{cat_count}} 題</span>{{premium}}
+      </div>
+      <h1><span class="num">{{num}}.</span>{{title}}</h1>
+      <div class="plinks">
+        <a class="btn" href="{{url}}" rel="noopener">LeetCode 原題 ↗</a>
+        <a class="btn" href="../index.html">返回索引</a>
+      </div>
+      {{keyidea}}
+    </header>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc">{{toc}}</nav></details>
+    <article class="prose">
+{{body}}
+    </article>
+    <nav class="pager" aria-label="題目導覽">{{prev}}{{next}}</nav>
+    <details class="catm"><summary>{{category}} 全部題目</summary>{{catlist}}</details>
+    <p class="foot">NeetCode 150 演算法知識庫 · Python 3 · 程式碼皆已通過本地測資驗證 · 生成於 {{built}}</p>
+  </main>
+</div>
+<script>
+{{js}}
+</script>
+</body>
+</html>

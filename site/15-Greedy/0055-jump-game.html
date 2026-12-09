@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<title>55. Jump Game｜NeetCode 150 演算法知識庫</title>
+<meta name="description" content="能到達的位置一定是一段從 0 開始的連續前綴；只要維護「目前最遠可達位置」，掃描時若某個 i 超出它就卡住了，否則用 i + nums[i] 擴展。">
+<style>
+/* NeetCode 150 知識庫：共用樣式（Mobile-first、無外部資源） */
+:root{
+  --bg:#ffffff; --bg2:#f6f7f9; --bg3:#eef0f4; --fg:#1d2330; --fg2:#4a5263; --mut:#6b7385;
+  --line:#dde1e8; --acc:#2f6fdb; --acc2:#e8f0fe; --codebg:#f6f8fa; --codefg:#1f2328;
+  --ok:#1a7f37; --okbg:#e6f4ea; --warn:#9a6700; --warnbg:#fff4d6; --bad:#cf222e; --badbg:#ffebe9;
+  --note:#8250df; --notebg:#f3eefc;
+  --r:10px; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Cascadia Mono","Noto Sans Mono","Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1218; --bg2:#161a22; --bg3:#1e2330; --fg:#e4e7ee; --fg2:#b7bdca; --mut:#8a92a3;
+    --line:#2a3040; --acc:#6ea0ff; --acc2:#1b2740; --codebg:#12161e; --codefg:#e6edf3;
+    --ok:#56d364; --okbg:#12261a; --warn:#e3b341; --warnbg:#2a2210; --bad:#ff7b72; --badbg:#2d1416;
+    --note:#c297ff; --notebg:#231a33;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.72 var(--sans);overflow-wrap:break-word;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+a{color:var(--acc);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+img,svg,video{max-width:100%;height:auto}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:99;background:var(--bg);padding:6px 10px;border:1px solid var(--line)}
+
+/* ---------- 頂列 ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.topbar{background:var(--bg)}}
+.topbar-in{display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:48px;max-width:1480px;margin:0 auto;font-size:14px}
+.crumbs{display:flex;align-items:center;gap:6px;min-width:0;flex:1;white-space:nowrap;overflow:hidden}
+.crumbs a{padding:6px 2px}
+.crumbs .sep{color:var(--mut)}
+.crumbs .cur{overflow:hidden;text-overflow:ellipsis;color:var(--fg2)}
+.topnav{display:flex;gap:4px;flex:none}
+.topnav a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:0 10px;
+  border:1px solid var(--line);border-radius:8px;color:var(--fg2);background:var(--bg2)}
+.topnav a:hover{text-decoration:none;border-color:var(--acc);color:var(--acc)}
+
+/* ---------- 版面 ---------- */
+.layout{max-width:1480px;margin:0 auto;padding:0 16px 48px}
+.sidebar{display:none}
+main{min-width:0}
+.phead{padding:22px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.phead .meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;color:var(--mut)}
+.phead h1{font-size:clamp(1.45rem,4.6vw,2.05rem);line-height:1.28;margin:8px 0 8px;letter-spacing:-.01em}
+.phead h1 .num{color:var(--mut);font-weight:600;margin-right:.35em}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:12.5px;line-height:1.7;color:var(--fg2)}
+.d-Easy{color:var(--ok);background:var(--okbg);border-color:transparent}
+.d-Medium{color:var(--warn);background:var(--warnbg);border-color:transparent}
+.d-Hard{color:var(--bad);background:var(--badbg);border-color:transparent}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+.keyidea{margin:12px 0 2px;padding:10px 14px;border-radius:var(--r);background:var(--acc2);color:var(--fg);font-size:15px}
+.keyidea b{color:var(--acc)}
+
+/* ---------- 目錄 ---------- */
+.toc-m{margin:6px 0 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2)}
+.toc-m>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.toc-m>summary::-webkit-details-marker{display:none}
+.toc-m>summary::after{content:"▾";color:var(--mut);transition:transform .15s}
+.toc-m[open]>summary::after{transform:rotate(180deg)}
+.toc-m>nav{padding:0 8px 10px;border-top:1px solid var(--line)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc ol ol{padding-left:14px;border-left:1px solid var(--line);margin:2px 0 4px 8px}
+.toc a{display:block;padding:6px 8px;border-radius:6px;color:var(--fg2);font-size:14px;line-height:1.45}
+.toc a:hover{background:var(--bg3);text-decoration:none;color:var(--fg)}
+.toc a.on{color:var(--acc);background:var(--acc2)}
+.side-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 8px 6px}
+.catlist{list-style:none;margin:0;padding:0}
+.catlist a{display:flex;gap:8px;padding:5px 8px;border-radius:6px;font-size:13.5px;color:var(--fg2);line-height:1.4}
+.catlist a:hover{background:var(--bg3);text-decoration:none}
+.catlist a[aria-current]{color:var(--acc);background:var(--acc2);font-weight:600}
+.catlist .n{color:var(--mut);font-variant-numeric:tabular-nums;flex:none;min-width:2.6em}
+.catlist .na{color:var(--mut);opacity:.6}
+
+/* ---------- 內文 ---------- */
+.prose{min-width:0}
+.prose h2{font-size:1.38rem;line-height:1.35;margin:2.1em 0 .6em;padding-top:.5em;border-top:1px solid var(--line)}
+.prose h2:first-child{margin-top:.4em;border-top:0;padding-top:0}
+.prose h3{font-size:1.14rem;line-height:1.4;margin:1.7em 0 .5em;padding-left:10px;border-left:3px solid var(--acc)}
+.prose h4{font-size:1rem;margin:1.4em 0 .4em;color:var(--fg)}
+.prose p,.prose ul,.prose ol{margin:.6em 0}
+.prose ul,.prose ol{padding-left:1.4em}
+.prose li{margin:.22em 0}
+.prose li>ul,.prose li>ol{margin:.2em 0}
+.prose strong{font-weight:650}
+.prose hr{border:0;border-top:1px dashed var(--line);margin:1.6em 0}
+.prose code{font-family:var(--mono);font-size:.88em;background:var(--bg3);padding:.1em .36em;border-radius:5px;overflow-wrap:anywhere}
+.prose blockquote{margin:1em 0;padding:10px 14px;border-left:4px solid var(--note);background:var(--notebg);border-radius:0 var(--r) var(--r) 0}
+.prose blockquote p{margin:.3em 0}
+.prose blockquote.tip{border-color:var(--ok);background:var(--okbg)}
+.prose blockquote.warn{border-color:var(--warn);background:var(--warnbg)}
+.prose blockquote.key{border-color:var(--acc);background:var(--acc2)}
+.prose kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px}
+.prose .math{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-style:italic;white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1em 0;border:1px solid var(--line);border-radius:var(--r)}
+.tw table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+.tw th,.tw td{padding:7px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tw th{background:var(--bg2);font-weight:650;white-space:nowrap}
+.tw tr:last-child td{border-bottom:0}
+.tw td code{white-space:nowrap}
+figure{margin:0}
+.prose figure.svgfig{margin:1em 0;padding:10px;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;text-align:center;background:var(--bg)}
+.prose figure.svgfig figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+
+/* ---------- 程式碼 ---------- */
+.code{margin:1em 0;border:1px solid var(--line);border-radius:var(--r);background:var(--codebg);overflow:hidden}
+.code>.cap{display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--fg2);background:var(--bg2)}
+.code>.cap .lang{font-family:var(--mono);font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.code>.cap .t{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code>.cap .ok{font-size:11.5px;color:var(--ok);white-space:nowrap}
+.copy{flex:none;min-height:32px;min-width:58px;padding:2px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg2);font:inherit;font-size:12.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.copy:hover{border-color:var(--acc);color:var(--acc)}
+.copy.done{color:var(--ok);border-color:var(--ok)}
+.copy[hidden]{display:none}
+.code pre{margin:0;padding:12px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;font:13.5px/1.6 var(--mono);color:var(--codefg);tab-size:4;-moz-tab-size:4}
+.code pre code{font:inherit;background:none;padding:0;white-space:pre;overflow-wrap:normal}
+.code.plain pre{color:var(--fg)}
+.code.diagram pre{line-height:1.35}
+
+/* ---------- 底部導覽 ---------- */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:40px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a,.pager span{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);min-height:56px;font-size:14px;line-height:1.4}
+.pager a:hover{border-color:var(--acc);text-decoration:none}
+.pager small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+.pager .nx{text-align:right}
+.pager .na{color:var(--mut);opacity:.7}
+.catm{margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r)}
+.catm>summary{cursor:pointer;padding:10px 14px;min-height:44px;font-weight:600}
+.catm>.catlist{padding:0 6px 8px}
+.foot{color:var(--mut);font-size:12.5px;margin-top:26px}
+
+/* ---------- 索引頁 ---------- */
+.ihead{padding:26px 0 8px}
+.ihead h1{font-size:clamp(1.6rem,5.4vw,2.3rem);margin:0 0 6px;line-height:1.25}
+.ihead p{margin:.35em 0;color:var(--fg2)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filter{display:flex;gap:8px;margin:14px 0 6px}
+.filter[hidden]{display:none}
+.filter input{flex:1;min-width:0;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.catnav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.catnav a{flex:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--fg2);background:var(--bg2);white-space:nowrap}
+.cat{margin:22px 0 0;scroll-margin-top:60px}
+.cat>h2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:1.22rem;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cat>h2 .zh{font-size:.82em;color:var(--mut);font-weight:500}
+.cat>h2 .cnt{margin-left:auto;font-size:.72em;color:var(--mut);font-weight:500}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plist li{min-width:0}
+.pcard{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--fg);height:100%}
+a.pcard:hover{border-color:var(--acc);text-decoration:none}
+.pcard .r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pcard .no{font-family:var(--mono);color:var(--mut);font-size:13px}
+.pcard .ti{font-weight:650;flex:1;min-width:0}
+.pcard .su{display:block;margin-top:4px;font-size:13.5px;color:var(--fg2);line-height:1.55}
+.pcard.na{opacity:.55;border-style:dashed}
+.pcard .tags{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+
+/* ---------- 寬螢幕 ---------- */
+@media (min-width:720px){
+  body{font-size:16.5px}
+  .layout{padding:0 28px 56px}
+  .plist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catnav{flex-wrap:wrap;overflow:visible;margin:0;padding-left:0;padding-right:0}
+}
+@media (min-width:1100px){
+  .layout.doc{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px}
+  .sidebar{display:block;position:sticky;top:56px;align-self:start;max-height:calc(100vh - 64px);overflow-y:auto;padding:18px 4px 24px 0;overscroll-behavior:contain}
+  .toc-m,.catm{display:none}
+  main.doc{max-width:1040px}
+  .code pre{font-size:14px}
+}
+@media (min-width:1280px){
+  .plist{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1600px){
+  .layout.doc{grid-template-columns:300px minmax(0,1fr);gap:56px}
+  main.doc{max-width:1120px}
+}
+@media print{
+  .topbar,.sidebar,.toc-m,.pager,.catm,.copy{display:none!important}
+  .code pre{white-space:pre-wrap}
+}
+
+/* Pygments */
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme:dark){
+.hl .c { color: #8B949E; font-style: italic } /* Comment */
+.hl .err { color: #F85149 } /* Error */
+.hl .esc { color: #E6EDF3 } /* Escape */
+.hl .g { color: #E6EDF3 } /* Generic */
+.hl .k { color: #FF7B72 } /* Keyword */
+.hl .l { color: #A5D6FF } /* Literal */
+.hl .n { color: #E6EDF3 } /* Name */
+.hl .o { color: #FF7B72; font-weight: bold } /* Operator */
+.hl .x { color: #E6EDF3 } /* Other */
+.hl .p { color: #E6EDF3 } /* Punctuation */
+.hl .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.hl .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.hl .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.hl .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.hl .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #FFA198 } /* Generic.Error */
+.hl .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.hl .go { color: #8B949E } /* Generic.Output */
+.hl .gp { color: #8B949E } /* Generic.Prompt */
+.hl .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #79C0FF } /* Generic.Subheading */
+.hl .gt { color: #FF7B72 } /* Generic.Traceback */
+.hl .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.hl .kc { color: #79C0FF } /* Keyword.Constant */
+.hl .kd { color: #FF7B72 } /* Keyword.Declaration */
+.hl .kn { color: #FF7B72 } /* Keyword.Namespace */
+.hl .kp { color: #79C0FF } /* Keyword.Pseudo */
+.hl .kr { color: #FF7B72 } /* Keyword.Reserved */
+.hl .kt { color: #FF7B72 } /* Keyword.Type */
+.hl .ld { color: #79C0FF } /* Literal.Date */
+.hl .m { color: #A5D6FF } /* Literal.Number */
+.hl .s { color: #A5D6FF } /* Literal.String */
+.hl .na { color: #E6EDF3 } /* Name.Attribute */
+.hl .nb { color: #E6EDF3 } /* Name.Builtin */
+.hl .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.hl .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.hl .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.hl .ni { color: #FFA657 } /* Name.Entity */
+.hl .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.hl .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.hl .nn { color: #FF7B72 } /* Name.Namespace */
+.hl .nx { color: #E6EDF3 } /* Name.Other */
+.hl .py { color: #79C0FF } /* Name.Property */
+.hl .nt { color: #7EE787 } /* Name.Tag */
+.hl .nv { color: #79C0FF } /* Name.Variable */
+.hl .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.hl .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.hl .w { color: #6E7681 } /* Text.Whitespace */
+.hl .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.hl .mf { color: #A5D6FF } /* Literal.Number.Float */
+.hl .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.hl .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.hl .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.hl .sa { color: #79C0FF } /* Literal.String.Affix */
+.hl .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.hl .sc { color: #A5D6FF } /* Literal.String.Char */
+.hl .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.hl .sd { color: #A5D6FF } /* Literal.String.Doc */
+.hl .s2 { color: #A5D6FF } /* Literal.String.Double */
+.hl .se { color: #79C0FF } /* Literal.String.Escape */
+.hl .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.hl .si { color: #A5D6FF } /* Literal.String.Interpol */
+.hl .sx { color: #A5D6FF } /* Literal.String.Other */
+.hl .sr { color: #79C0FF } /* Literal.String.Regex */
+.hl .s1 { color: #A5D6FF } /* Literal.String.Single */
+.hl .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.hl .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.hl .vc { color: #79C0FF } /* Name.Variable.Class */
+.hl .vg { color: #79C0FF } /* Name.Variable.Global */
+.hl .vi { color: #79C0FF } /* Name.Variable.Instance */
+.hl .vm { color: #79C0FF } /* Name.Variable.Magic */
+.hl .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳至內容</a>
+<header class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="路徑">
+    <a href="../index.html">NeetCode 150</a><span class="sep">/</span>
+    <a href="../index.html#cat-15">Greedy</a><span class="sep">/</span>
+    <span class="cur">55. Jump Game</span>
+  </nav>
+  <nav class="topnav" aria-label="上一題與下一題"><a href="0053-maximum-subarray.html" title="上一題：53. Maximum Subarray" aria-label="上一題">‹</a><a href="0045-jump-game-ii.html" title="下一題：45. Jump Game II" aria-label="下一題">›</a></nav>
+</div></header>
+<div class="layout doc">
+  <aside class="sidebar" aria-label="側欄">
+    <div class="side-h">本頁章節</div>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">DP 的想法</a></li><li><a href="#s4">可達集合的結構</a></li><li><a href="#s5">解法一：最遠可達位置（核心解法）</a></li><li><a href="#s6">解法二：從終點往回推（補充解法）</a></li><li><a href="#s7">過渡：O(n²) DP</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <div class="side-h">Greedy（8 題）</div>
+    <ul class="catlist"><li><a href="0053-maximum-subarray.html"><span class="n">53</span><span>Maximum Subarray</span></a></li><li><a href="0055-jump-game.html" aria-current="page"><span class="n">55</span><span>Jump Game</span></a></li><li><a href="0045-jump-game-ii.html"><span class="n">45</span><span>Jump Game II</span></a></li><li><a href="0134-gas-station.html"><span class="n">134</span><span>Gas Station</span></a></li><li><a href="0846-hand-of-straights.html"><span class="n">846</span><span>Hand of Straights</span></a></li><li><a href="1899-merge-triplets-to-form-target-triplet.html"><span class="n">1899</span><span>Merge Triplets to Form Target Triplet</span></a></li><li><a href="0763-partition-labels.html"><span class="n">763</span><span>Partition Labels</span></a></li><li><a href="0678-valid-parenthesis-string.html"><span class="n">678</span><span>Valid Parenthesis String</span></a></li></ul>
+  </aside>
+  <main class="doc" id="content">
+    <header class="phead">
+      <div class="meta">
+        <span class="chip d-Medium">Medium</span>
+        <span class="chip">Greedy</span>
+        <span>分類第 2/8 題</span>
+      </div>
+      <h1><span class="num">55.</span>Jump Game</h1>
+      <div class="plinks">
+        <a class="btn" href="https://leetcode.com/problems/jump-game/" rel="noopener">LeetCode 原題 ↗</a>
+        <a class="btn" href="../index.html">返回索引</a>
+      </div>
+      <p class="keyidea"><b>關鍵洞察</b>　能到達的位置一定是一段從 0 開始的連續前綴；只要維護「目前最遠可達位置」，掃描時若某個 i 超出它就卡住了，否則用 i + nums[i] 擴展。</p>
+    </header>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">DP 的想法</a></li><li><a href="#s4">可達集合的結構</a></li><li><a href="#s5">解法一：最遠可達位置（核心解法）</a></li><li><a href="#s6">解法二：從終點往回推（補充解法）</a></li><li><a href="#s7">過渡：O(n²) DP</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <article class="prose">
+<h2 id="s1">題目本質</h2>
+<p>從索引 0 出發，<code>nums[i]</code> 是在位置 i 時<strong>最多</strong>可以往前跳的步數。判斷能否到達最後一個索引。</p>
+<ul>
+<li><code>1 ≤ n ≤ 10⁴</code>，<code>0 ≤ nums[i] ≤ 10⁵</code></li>
+<li><code>[2,3,1,1,4] → True</code>；<code>[3,2,1,0,4] → False</code>（無論如何都會停在索引 3，那裡步數為 0）</li>
+</ul>
+<h2 id="s2">解法探索</h2>
+<h3 id="s3">DP 的想法</h3>
+<p><code>can[i]</code> = 能否到達 i。<code>can[j] = True</code> 若存在 i &lt; j 使 <code>can[i]</code> 且 <code>i + nums[i] ≥ j</code>。直接做是 O(n²)，最壞 10⁸。</p>
+<h3 id="s4">可達集合的結構</h3>
+<p>關鍵觀察：</p>
+<blockquote class="key">
+<p>若 i 可達，則 <code>[i, i + nums[i]]</code> 中的每個位置都可達（從 i 少跳一點即可）。由歸納可知，<strong>可達位置的集合永遠是一段前綴 <code>[0, reach]</code></strong>。</p>
+</blockquote>
+<p>所以不需要記錄每個位置是否可達，只要記錄一個數字 <code>reach</code>（最遠可達位置）：</p>
+<ul>
+<li>掃描 i = 0, 1, 2, …：若 <code>i &gt; reach</code>，i 不可達，之後也都不可達 → False；</li>
+<li>否則 i 可達，<code>reach = max(reach, i + nums[i])</code>；</li>
+<li>若 <code>reach ≥ n − 1</code> → True。</li>
+</ul>
+<h3 id="s5">解法一：最遠可達位置（核心解法）</h3>
+<figure class="code"><div class="cap"><span class="lang">python</span><span class="t">貪婪 O(n) / O(1)</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">canJump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">reach</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="n">reach</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">False</span>                     <span class="c1"># 卡在 reach 之前，到不了 i</span>
+            <span class="n">reach</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">reach</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="n">step</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">reach</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="kc">True</span>
+</code></pre></figure>
+<p>時間 O(n)，空間 O(1)。</p>
+<h3 id="s6">解法二：從終點往回推（補充解法）</h3>
+<p>維護 <code>goal</code>：目前「只要能到這裡就能到終點」的最左位置，初始為 n−1。從右往左掃描，若 <code>i + nums[i] ≥ goal</code>，表示從 i 能跳到 goal，那麼 i 就成為新的 goal。最後判斷 <code>goal == 0</code>。</p>
+<figure class="code"><div class="cap"><span class="lang">python</span><span class="t">反向更新目標</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">canJump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">goal</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">goal</span><span class="p">:</span>
+                <span class="n">goal</span> <span class="o">=</span> <span class="n">i</span>                         <span class="c1"># 能到 i 就能到終點</span>
+        <span class="k">return</span> <span class="n">goal</span> <span class="o">==</span> <span class="mi">0</span>
+</code></pre></figure>
+<p>正確性：位置 i 是「好位置」⇔ 從 i 能跳到某個好位置。從 i 能到達的是區間 <code>[i, i + nums[i]]</code>，而 goal 是 i 右側最近的好位置，所以 i 是好位置 ⇔ <code>i + nums[i] ≥ goal</code>。這個「從終點往回推」的視角與 <a href="0134-gas-station.html">134. Gas Station</a> 找起點的方式相似。</p>
+<h3 id="s7">過渡：O(n²) DP</h3>
+<figure class="code"><div class="cap"><span class="lang">python</span><span class="t">DP O(n²)（對照用）</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">canJump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
+        <span class="n">can</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span>
+        <span class="n">can</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">can</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)):</span>
+                <span class="n">can</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">return</span> <span class="n">can</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</code></pre></figure>
+<h2 id="s8">解法比較</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>解法</th>
+<th>時間</th>
+<th>關鍵</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DP</td>
+<td>O(n · max(nums))</td>
+<td>每個可達點展開</td>
+</tr>
+<tr>
+<td>最遠可達</td>
+<td>O(n)</td>
+<td>可達集合是前綴</td>
+</tr>
+<tr>
+<td>反向目標</td>
+<td>O(n)</td>
+<td>好位置的最左端</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">知識遷移</h2>
+<ul>
+<li><strong>貪婪 = 發現狀態可以被壓縮</strong>：DP 的 n 個布林值被壓縮成一個數字 <code>reach</code>，因為它們有「前綴」結構。</li>
+<li><a href="0045-jump-game-ii.html">45. Jump Game II</a>：求最少跳躍次數——在「最遠可達」上加入分層（BFS 的視角）。</li>
+<li>跳躍遊戲 III（LeetCode 1306）：可以往左或往右跳固定步數 → 圖上的 BFS/DFS。</li>
+<li>跳躍遊戲 VII（LeetCode 1871）：可跳區間 + 不可落地的位置 → 滑動視窗 / 前綴和。</li>
+</ul>
+    </article>
+    <nav class="pager" aria-label="題目導覽"><a class="pv" href="0053-maximum-subarray.html"><small>上一題</small>53. Maximum Subarray</a><a class="nx" href="0045-jump-game-ii.html"><small>下一題</small>45. Jump Game II</a></nav>
+    <details class="catm"><summary>Greedy 全部題目</summary><ul class="catlist"><li><a href="0053-maximum-subarray.html"><span class="n">53</span><span>Maximum Subarray</span></a></li><li><a href="0055-jump-game.html" aria-current="page"><span class="n">55</span><span>Jump Game</span></a></li><li><a href="0045-jump-game-ii.html"><span class="n">45</span><span>Jump Game II</span></a></li><li><a href="0134-gas-station.html"><span class="n">134</span><span>Gas Station</span></a></li><li><a href="0846-hand-of-straights.html"><span class="n">846</span><span>Hand of Straights</span></a></li><li><a href="1899-merge-triplets-to-form-target-triplet.html"><span class="n">1899</span><span>Merge Triplets to Form Target Triplet</span></a></li><li><a href="0763-partition-labels.html"><span class="n">763</span><span>Partition Labels</span></a></li><li><a href="0678-valid-parenthesis-string.html"><span class="n">678</span><span>Valid Parenthesis String</span></a></li></ul></details>
+    <p class="foot">NeetCode 150 演算法知識庫 · Python 3 · 程式碼皆已通過本地測資驗證 · 生成於 2026-12-09</p>
+  </main>
+</div>
+<script>
+/* 漸進式增強：沒有 JavaScript 時頁面仍完整可讀；此腳本只加上複製按鈕、目錄高亮與索引篩選 */
+(function () {
+  "use strict";
+  var d = document;
+
+  function fallbackCopy(text) {
+    var ta = d.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    d.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = d.execCommand("copy"); } catch (e) { ok = false; }
+    d.body.removeChild(ta);
+    return ok;
+  }
+  function selectNode(node) {
+    try {
+      var r = d.createRange(); r.selectNodeContents(node);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (e) {}
+  }
+  function flash(btn, msg, cls) {
+    var old = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", old);
+    btn.textContent = msg;
+    if (cls) btn.classList.add(cls);
+    setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1800);
+  }
+  var btns = d.querySelectorAll("button.copy");
+  for (var i = 0; i < btns.length; i++) {
+    (function (btn) {
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        var code = btn.closest(".code").querySelector("pre code");
+        var text = code.textContent;
+        var done = function () { flash(btn, "已複製", "done"); };
+        var fail = function () {
+          if (fallbackCopy(text)) { done(); return; }
+          selectNode(code);
+          flash(btn, "已選取，請手動複製");
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, fail);
+        } else { fail(); }
+      });
+    })(btns[i]);
+  }
+
+  /* 側欄目錄：標示目前閱讀章節 */
+  var links = d.querySelectorAll(".sidebar .toc a");
+  if (links.length && "IntersectionObserver" in window) {
+    var map = {}, heads = [];
+    for (var j = 0; j < links.length; j++) {
+      var id = decodeURIComponent(links[j].getAttribute("href").slice(1));
+      var h = d.getElementById(id);
+      if (h) { map[id] = links[j]; heads.push(h); }
+    }
+    var current = null;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          if (current) current.classList.remove("on");
+          current = map[e.target.id]; if (current) current.classList.add("on");
+        }
+      });
+    }, { rootMargin: "-60px 0px -70% 0px" });
+    heads.forEach(function (h) { io.observe(h); });
+  }
+
+  /* 行動版目錄：點選後自動收合 */
+  var tm = d.querySelector(".toc-m");
+  if (tm) tm.addEventListener("click", function (e) { if (e.target.tagName === "A") tm.open = false; });
+
+  /* 索引頁篩選 */
+  var box = d.querySelector(".filter");
+  if (box) {
+    box.hidden = false;
+    var inp = box.querySelector("input");
+    var items = d.querySelectorAll(".plist li");
+    var cats = d.querySelectorAll(".cat");
+    inp.addEventListener("input", function () {
+      var q = inp.value.trim().toLowerCase();
+      for (var k = 0; k < items.length; k++) {
+        var t = items[k].getAttribute("data-s");
+        items[k].style.display = !q || t.indexOf(q) >= 0 ? "" : "none";
+      }
+      for (var c = 0; c < cats.length; c++) {
+        var vis = cats[c].querySelectorAll('.plist li:not([style*="none"])').length;
+        cats[c].style.display = vis ? "" : "none";
+      }
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
