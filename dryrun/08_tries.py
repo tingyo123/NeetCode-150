@@ -81,3 +81,52 @@ SPECS = {
     ],
 ),
 }
+
+
+# ---------- 補充解法 ----------
+SUPP = {
+"0208": dict(
+    sol="26 格陣列子節點",
+    ops=["Trie", "insert", "insert", "search", "startsWith"],
+    args=[[], ["app"], ["apt"], ["ap"], ["ap"]],
+    skip=["__init__"],
+    intro="子節點改用長度 26 的陣列，`ord(ch) − 97` 直接定址。插入 'app' 與 'apt'，看共用前綴怎麼省下節點。",
+    rules=[
+        ["i = ord(ch) - 97", "", "'{ch}' → 索引 {i}。"],
+        ["i = ord(ch) - 97", "", "陣列直接定址比字典查詢快；代價是每個節點固定佔 26 格，字母集很大時浪費空間。", "insight", 1],
+        {"at": "if node.children[i] is None", "when": "word == 'apt' and ch == 'p'", "ask": "插入 'apt' 時走到第一個 'p'：這個孩子（索引 15）已經存在嗎？", "opts": ["已存在", "不存在"], "ans": "node.children[i] is not None",
+         "why": "插入 'app' 時已經建立了 a → p → p 這條路徑。"},
+        ["node.children[i] = Trie()", "", "children[{i}] 是空的：為 '{ch}' 建立新節點。"],
+        ["node.children[i] = Trie()", "word == 'apt'", "'apt' 與 'app' 共用前綴 'ap'：只有分岔處的 't' 需要新節點。", "insight"],
+        ["node.is_end = True", "", "'{word}' 的最後一個字元：標記 is_end。", "decision"],
+        ["return bool(node and node.is_end)", "", "search('{word}')：路徑存在，但終點的 is_end = {node.is_end} → {_ret}。"],
+        ["return bool(node and node.is_end)", "", "search 與 startsWith 走同一條路徑；差別只在 search 還要求終點是單字結尾。'ap' 是前綴，但不是插入過的單字。", "pitfall"],
+        ["return self._walk(prefix) is not None", "", "startsWith('{prefix}')：路徑存在 → {_ret}。"],
+    ],
+    insights=[
+        "Trie 的每條從根出發的路徑就是一個前綴；共用前綴共用節點。",
+        "陣列子節點：O(1) 定址、記憶體固定 26 格；字典子節點：只存實際出現的字元。",
+        "search 要求 is_end，startsWith 只要求路徑存在。",
+    ],
+),
+"0211": dict(
+    sol="依長度分組（基準解法）",
+    ops=["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search"],
+    args=[[], ["bad"], ["dad"], ["mad"], ["pad"], [".ad"], ["b.."]],
+    skip=["__init__"],
+    intro="不用 Trie 的基準做法：單字依長度分組。沒有萬用字元就查集合；有萬用字元就和同長度的單字逐一比較。",
+    rules=[
+        ["self.by_len[len(word)].add(word)", "", "addWord('{word}')：放入長度 {len(word)} 的組 → {sorted(self.by_len[len(word)])}。"],
+        ["return word in self.by_len[len(word)]", "", "'{word}' 沒有 '.'：直接查集合，平均 O(1) → {_ret}。", "decision"],
+        {"at": 'if "." not in word', "when": "word == '.ad'", "ask": "search('.ad') 含有萬用字元。需要和哪些單字比較？", "opts": ["只有長度 3 的單字", "所有單字"], "ans": "True",
+         "why": "長度不同的單字不可能匹配，分組讓它們直接被排除。"},
+        ["return any(all(", "", "'{word}' 含萬用字元：逐一比較長度 {len(word)} 的 {len(self.by_len[len(word)])} 個單字 → {_ret}。"],
+        ["return any(all(", "", "按長度分組是最便宜的剪枝；但最壞情況每次搜尋仍是 O(同長度單字數 × 長度)，這就是改用 Trie 的理由。", "prune", 1],
+    ],
+    insights=[
+        "沒有萬用字元時，雜湊集合 O(L) 就能回答。",
+        "有萬用字元時，只能逐一比較同長度的單字：O(N·L)。",
+        "Trie 讓萬用字元只在分岔處展開，共用前綴的單字一起被排除。",
+    ],
+),
+}

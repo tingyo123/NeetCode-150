@@ -91,6 +91,22 @@ class Solution:
 
 也可以用「只要某字元在視窗中超量就收縮左端」的可變視窗：視窗中每個字元都不超過需求、且長度恰為 m 時就是排列。這個寫法把本題接到 [[0076]] 的框架上。
 
+```python solution title="可變視窗：超量就收縮"
+class Solution:
+    def checkInclusion(self, s1: str, s2: str) -> bool:
+        need = Counter(s1)
+        window = Counter()
+        l = 0
+        for r, ch in enumerate(s2):
+            window[ch] += 1
+            while window[ch] > need[ch]:      # ch 超量：收縮到不超量為止
+                window[s2[l]] -= 1
+                l += 1
+            if r - l + 1 == len(s1):          # 沒有字元超量、長度又恰為 m → 恰好是排列
+                return True
+        return False
+```
+
 ## 解法比較
 
 | 解法 | 每步成本 | 總時間 | 備註 |

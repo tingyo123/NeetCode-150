@@ -79,6 +79,29 @@ class Solution:
 
 `dfs(i, j)` 嘗試從 s1 或 s2 取下一個字元，記憶化後與 DP 等價。也可以在 (i, j) 網格上做 BFS/DFS，只走合法的邊，看能否到達 (m, n)——當大多數狀態不可達時，搜尋可能比填滿整張表更快。
 
+```python solution title="記憶化 DFS"
+class Solution:
+    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:
+        m, n = len(s1), len(s2)
+        if m + n != len(s3):
+            return False
+
+        @lru_cache(maxsize=None)
+        def dfs(i, j):                        # s1[i:] 與 s2[j:] 能否交錯出 s3[i+j:]
+            if i == m and j == n:
+                return True
+            k = i + j
+            if i < m and s1[i] == s3[k] and dfs(i + 1, j):
+                return True
+            if j < n and s2[j] == s3[k] and dfs(i, j + 1):
+                return True
+            return False
+
+        return dfs(0, 0)
+```
+
+狀態 (i, j) 共 (m+1)(n+1) 個，每個只計算一次：O(mn)，與 DP 相同；差別在只會走到「可達」的狀態。
+
 ## 知識遷移
 
 - **雙序列 DP 的網格觀點**：`dp[i][j]` 是網格上的點，轉移是往下、往右、往右下的邊。[[1143]]、[[0072]]、[[0115]]、[[0010]] 都可以這樣看。

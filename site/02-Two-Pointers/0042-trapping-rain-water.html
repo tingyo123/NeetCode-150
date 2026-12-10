@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從「整體」轉向「單格」</a></li><li><a href="#s4">解法一：每格向兩側掃描（過渡解法）</a></li><li><a href="#s5">解法二：前後綴最大值陣列（核心解法）</a></li><li><a href="#s10">互動 Dry Run：前後綴最大值 O(n) / O(n)</a></li><li><a href="#s11">解法三：雙指標（核心解法：去掉 O(n) 空間）</a></li><li><a href="#s17">互動 Dry Run：雙指標 O(n) / O(1)</a></li><li><a href="#s18">解法四：單調堆疊（補充解法：換個切法）</a></li></ol></li><li><a href="#s19">解法比較</a></li><li><a href="#s20">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從「整體」轉向「單格」</a></li><li><a href="#s4">解法一：每格向兩側掃描（過渡解法）</a></li><li><a href="#s5">解法二：前後綴最大值陣列（核心解法）</a></li><li><a href="#s10">互動 Dry Run：前後綴最大值 O(n) / O(n)</a></li><li><a href="#s11">解法三：雙指標（核心解法：去掉 O(n) 空間）</a></li><li><a href="#s16">互動 Dry Run：雙指標 O(n) / O(1)</a></li><li><a href="#s17">解法四：單調堆疊（補充解法：換個切法）</a></li><li><a href="#s18">互動 Dry Run：單調遞減堆疊 O(n)</a></li></ol></li><li><a href="#s19">解法比較</a></li><li><a href="#s20">知識遷移</a></li></ol></nav>
     <div class="side-h">Two Pointers（5 題）</div>
     <ul class="catlist"><li><a href="0125-valid-palindrome.html"><span class="n">125</span><span>Valid Palindrome</span></a></li><li><a href="0167-two-sum-ii-input-array-is-sorted.html"><span class="n">167</span><span>Two Sum II - Input Array Is Sorted</span></a></li><li><a href="0015-3sum.html"><span class="n">15</span><span>3Sum</span></a></li><li><a href="0011-container-with-most-water.html"><span class="n">11</span><span>Container With Most Water</span></a></li><li><a href="0042-trapping-rain-water.html" aria-current="page"><span class="n">42</span><span>Trapping Rain Water</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　每一格的水位 = min(左側最高, 右側最高) − 自身高度；雙指標的關鍵是「較矮的一側已足以決定該格水位」，因此可以只看一邊就結算。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從「整體」轉向「單格」</a></li><li><a href="#s4">解法一：每格向兩側掃描（過渡解法）</a></li><li><a href="#s5">解法二：前後綴最大值陣列（核心解法）</a></li><li><a href="#s10">互動 Dry Run：前後綴最大值 O(n) / O(n)</a></li><li><a href="#s11">解法三：雙指標（核心解法：去掉 O(n) 空間）</a></li><li><a href="#s17">互動 Dry Run：雙指標 O(n) / O(1)</a></li><li><a href="#s18">解法四：單調堆疊（補充解法：換個切法）</a></li></ol></li><li><a href="#s19">解法比較</a></li><li><a href="#s20">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從「整體」轉向「單格」</a></li><li><a href="#s4">解法一：每格向兩側掃描（過渡解法）</a></li><li><a href="#s5">解法二：前後綴最大值陣列（核心解法）</a></li><li><a href="#s10">互動 Dry Run：前後綴最大值 O(n) / O(n)</a></li><li><a href="#s11">解法三：雙指標（核心解法：去掉 O(n) 空間）</a></li><li><a href="#s16">互動 Dry Run：雙指標 O(n) / O(1)</a></li><li><a href="#s17">解法四：單調堆疊（補充解法：換個切法）</a></li><li><a href="#s18">互動 Dry Run：單調遞減堆疊 O(n)</a></li></ol></li><li><a href="#s19">解法比較</a></li><li><a href="#s20">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p><code>height[i]</code> 是寬度 1 的柱子高度，求下雨後總共能接多少單位的水。</p>
@@ -691,64 +691,9 @@ i:  0  1  2  3  4  5  6  7  8  9  10 11
 <li>先更新 <code>lmax/rmax</code> 再結算，否則可能加上負值。</li>
 <li>迴圈條件用 <code>l &lt; r</code>：相遇的那格必是全域最高點之一，不積水，不需處理。</li>
 </ul>
-<h4 id="s15">Dry Run（<code>[4,2,0,3,2,5]</code>）</h4>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>l</th>
-<th>r</th>
-<th>lmax</th>
-<th>rmax</th>
-<th>動作</th>
-<th>water</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td>5</td>
-<td>4</td>
-<td>5</td>
-<td>4&lt;5，結算 l=0：4−4=0</td>
-<td>0</td>
-</tr>
-<tr>
-<td>1</td>
-<td>5</td>
-<td>4</td>
-<td>5</td>
-<td>結算 l=1：4−2=2</td>
-<td>2</td>
-</tr>
-<tr>
-<td>2</td>
-<td>5</td>
-<td>4</td>
-<td>5</td>
-<td>結算 l=2：4−0=4</td>
-<td>6</td>
-</tr>
-<tr>
-<td>3</td>
-<td>5</td>
-<td>4</td>
-<td>5</td>
-<td>結算 l=3：4−3=1</td>
-<td>7</td>
-</tr>
-<tr>
-<td>4</td>
-<td>5</td>
-<td>4</td>
-<td>5</td>
-<td>結算 l=4：4−2=2</td>
-<td>9</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="s16">複雜度</h4>
+<h4 id="s15">複雜度</h4>
 <p>時間 O(n)、空間 O(1)。</p>
-<h3 id="s17">互動 Dry Run：雙指標 O(n) / O(1)</h3>
+<h3 id="s16">互動 Dry Run：雙指標 O(n) / O(1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">雙指標 O(n) / O(1)</span><span class="dr-n">35 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().trap([4, 2, 0, 3, 2, 5])</pre></div>
@@ -761,7 +706,7 @@ i:  0  1  2  3  4  5  6  7  8  9  10 11
 <div class="dr-sum"><b>本題關鍵洞察</b><ol><li>水位由短板決定：較矮的一側的最大值就是該側目前格子的水位，可以立即結算。</li><li>兩指標從兩端往內走，每次移動較矮的一側，O(n) 時間、O(1) 空間。</li><li>先把自己納入 lmax／rmax 再結算，積水量必然 ≥ 0。</li></ol></div>
 <script type="application/json" class="dr-data">{"pool":[{"L":[4,2,0,3,2,5]},0,5,[1,"trap",["height"],[["height",0],["l",1],["r",2]]],[1,"trap",["height"],[["height",0],["l",1],["r",2],["lmax",1],["rmax",1]]],[1,"trap",["height"],[["height",0],["l",1],["r",2],["lmax",1],["rmax",1],["water",1]]],4,[1,"trap",["height"],[["height",0],["l",1],["r",2],["lmax",6],["rmax",1],["water",1]]],[1,"trap",["height"],[["height",0],["l",1],["r",2],["lmax",6],["rmax",2],["water",1]]],1,[1,"trap",["height"],[["height",0],["l",9],["r",2],["lmax",6],["rmax",2],["water",1]]],2,[1,"trap",["height"],[["height",0],["l",9],["r",2],["lmax",6],["rmax",2],["water",11]]],[1,"trap",["height"],[["height",0],["l",11],["r",2],["lmax",6],["rmax",2],["water",11]]],6,[1,"trap",["height"],[["height",0],["l",11],["r",2],["lmax",6],["rmax",2],["water",14]]],3,[1,"trap",["height"],[["height",0],["l",16],["r",2],["lmax",6],["rmax",2],["water",14]]],7,[1,"trap",["height"],[["height",0],["l",16],["r",2],["lmax",6],["rmax",2],["water",18]]],[1,"trap",["height"],[["height",0],["l",6],["r",2],["lmax",6],["rmax",2],["water",18]]],9,[1,"trap",["height"],[["height",0],["l",6],["r",2],["lmax",6],["rmax",2],["water",21]]],[1,"trap",["height"],[["height",0],["l",2],["r",2],["lmax",6],["rmax",2],["water",21]]]],"steps":[{"l":3,"k":1,"d":1,"s":[3],"h":[],"n":[["","l、r 從兩端出發。"]]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[5],"h":[]},{"l":6,"k":1,"d":1,"s":[5],"h":[]},{"l":7,"k":1,"d":1,"s":[7],"h":[],"n":[["","lmax = height[0..0] 的最大值 = 4。"]]},{"l":8,"k":1,"d":1,"s":[8],"h":[],"n":[["","rmax = height[5..] 的最大值 = 5。"]]},{"l":9,"k":1,"d":1,"s":[8],"h":[]},{"l":10,"k":1,"d":1,"s":[8],"h":[],"n":[["","lmax = 4 < rmax = 5：位置 0 的水位 = lmax，積水 4 − 4 = 0，water = 0。"],["invariant","為什麼 lmax < rmax 時就能結算 l：位置 l 右邊的最高牆至少是 rmax（> lmax），所以 min(左最高, 右最高) 一定是 lmax，不必知道右邊確切的最大值。"]]},{"l":11,"k":1,"d":1,"s":[10],"h":[],"n":[["","l → 1。"]]},{"l":6,"k":1,"d":1,"s":[10],"h":[]},{"l":7,"k":1,"d":1,"s":[10],"h":[],"n":[["","lmax = height[0..1] 的最大值 = 4。"]]},{"l":8,"k":1,"d":1,"s":[10],"h":[],"n":[["","rmax = height[5..] 的最大值 = 5。"]]},{"l":9,"k":1,"d":1,"s":[10],"h":[],"q":{"q":"l = 1、r = 5：lmax = 4、rmax = 5。這一步會結算哪一側？","o":["左側（l）","右側（r）"],"a":0,"w":"4 < 5：左邊的短板 4 已確定，位置 1 的水位就是 4。"}},{"l":10,"k":1,"d":1,"s":[12],"h":[],"n":[["","lmax = 4 < rmax = 5：位置 1 的水位 = lmax，積水 4 − 2 = 2，water = 2。"]]},{"l":11,"k":1,"d":1,"s":[13],"h":[],"n":[["","l → 2。"]]},{"l":6,"k":1,"d":1,"s":[13],"h":[]},{"l":7,"k":1,"d":1,"s":[13],"h":[],"n":[["","lmax = height[0..2] 的最大值 = 4。"]]},{"l":8,"k":1,"d":1,"s":[13],"h":[],"n":[["","rmax = height[5..] 的最大值 = 5。"]]},{"l":9,"k":1,"d":1,"s":[13],"h":[]},{"l":10,"k":1,"d":1,"s":[15],"h":[],"n":[["","lmax = 4 < rmax = 5：位置 2 的水位 = lmax，積水 4 − 0 = 4，water = 6。"]]},{"l":11,"k":1,"d":1,"s":[17],"h":[],"n":[["","l → 3。"]]},{"l":6,"k":1,"d":1,"s":[17],"h":[]},{"l":7,"k":1,"d":1,"s":[17],"h":[],"n":[["","lmax = height[0..3] 的最大值 = 4。"]]},{"l":8,"k":1,"d":1,"s":[17],"h":[],"n":[["","rmax = height[5..] 的最大值 = 5。"]]},{"l":9,"k":1,"d":1,"s":[17],"h":[]},{"l":10,"k":1,"d":1,"s":[19],"h":[],"n":[["","lmax = 4 < rmax = 5：位置 3 的水位 = lmax，積水 4 − 3 = 1，water = 7。"]]},{"l":11,"k":1,"d":1,"s":[20],"h":[],"n":[["","l → 4。"]]},{"l":6,"k":1,"d":1,"s":[20],"h":[]},{"l":7,"k":1,"d":1,"s":[20],"h":[],"n":[["","lmax = height[0..4] 的最大值 = 4。"]]},{"l":8,"k":1,"d":1,"s":[20],"h":[],"n":[["","rmax = height[5..] 的最大值 = 5。"]]},{"l":9,"k":1,"d":1,"s":[20],"h":[]},{"l":10,"k":1,"d":1,"s":[22],"h":[],"n":[["","lmax = 4 < rmax = 5：位置 4 的水位 = lmax，積水 4 − 2 = 2，water = 9。"]]},{"l":11,"k":1,"d":1,"s":[23],"h":[],"n":[["","l → 5。"]]},{"l":6,"k":1,"d":1,"s":[23],"h":[]},{"l":15,"k":1,"d":1,"s":[23],"h":[],"r":21,"n":[["decision","總積水 9（與兩陣列版相同）。"]]}],"result":"9","view":{"height":{"ptr":["l","r"],"win":["l","r"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"不用兩個陣列：較矮的那一側，它的水位已經確定了。從兩端往中間走，每次結算較矮一側的格子。"}</script>
 </section>
-<h3 id="s18">解法四：單調堆疊（補充解法：換個切法）</h3>
+<h3 id="s17">解法四：單調堆疊（補充解法：換個切法）</h3>
 <p>前面三種是<strong>按列（垂直）</strong>累加；單調堆疊是<strong>按層（水平）</strong>累加：一灘水由「左牆—凹底—右牆」構成，遇到右牆時才結算。</p>
 <p>維護高度<strong>遞減</strong>的索引堆疊。當 <code>h[i]</code> 比堆頂高，堆頂就是凹底 <code>bottom</code>；彈出後新堆頂是左牆 <code>left</code>，<code>i</code> 是右牆。這一層水的高度為 <code>min(h[left], h[i]) − h[bottom]</code>，寬度 <code>i − left − 1</code>。</p>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">單調遞減堆疊 O(n)</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
@@ -780,6 +725,19 @@ i:  0  1  2  3  4  5  6  7  8  9  10 11
         <span class="k">return</span> <span class="n">water</span>
 </code></pre></figure>
 <p>時間 O(n)（每個索引進出堆疊各一次）、空間 O(n)。它的學習價值在於「<strong>下一個更大元素</strong>」的結構：與 <a href="../06-Stack/0739-daily-temperatures.html">739. Daily Temperatures</a>、<a href="../06-Stack/0084-largest-rectangle-in-histogram.html">84. Largest Rectangle in Histogram</a> 同源。</p>
+<h3 id="s18">互動 Dry Run：單調遞減堆疊 O(n)</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">單調遞減堆疊 O(n)</span><span class="dr-n">49 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().trap([4, 2, 0, 3, 2, 5])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">trap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>                      <span class="c1"># 索引，對應高度遞減</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="n">water</span> <span class="o">=</span> <span class="mi">0</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">h</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">height</span><span class="p">):</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>            <span class="k">while</span> <span class="n">stack</span> <span class="ow">and</span> <span class="n">height</span><span class="p">[</span><span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span> <span class="o">&lt;</span> <span class="n">h</span><span class="p">:</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>                <span class="n">bottom</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="k">if</span> <span class="ow">not</span> <span class="n">stack</span><span class="p">:</span>           <span class="c1"># 沒有左牆，水會流走</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>                    <span class="k">break</span></span><span class="ln" data-l="10"><span class="no" aria-hidden="true">10</span>                <span class="n">left</span> <span class="o">=</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></span><span class="ln" data-l="11"><span class="no" aria-hidden="true">11</span>                <span class="n">depth</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">height</span><span class="p">[</span><span class="n">left</span><span class="p">],</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">height</span><span class="p">[</span><span class="n">bottom</span><span class="p">]</span></span><span class="ln" data-l="12"><span class="no" aria-hidden="true">12</span>                <span class="n">water</span> <span class="o">+=</span> <span class="n">depth</span> <span class="o">*</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="n">left</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span></span><span class="ln" data-l="13"><span class="no" aria-hidden="true">13</span>            <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span></span><span class="ln" data-l="14"><span class="no" aria-hidden="true">14</span>        <span class="k">return</span> <span class="n">water</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 49 步，輸出 <code>9</code>）。</p><ol><li><span class="dr-k k-invariant">不變量</span> <small>步驟 11・第 13 行</small> 不變量：堆疊中的索引對應的高度遞減（[4, 2, 0]）——每根柱子都在等一面比它高的右牆。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 18・第 12 行</small> 按「層」計算：每次結算的是左右兩牆之間、凹底之上的一條水平帶，寬度可能大於 1。</li><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 46・第 9 行</small> 堆疊空了：凹底左邊沒有牆，水會流走，這一層不計。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>單調遞減堆疊：遇到更高的柱子就結算，彈出的是凹底，新堆頂是左牆。</li><li>按層累加：水深 = min(左牆, 右牆) − 凹底，寬度 = 兩牆之間的距離。</li><li>每個索引進出堆疊各一次，O(n)；與「下一個更大元素」（739、84）同一個結構。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[4,2,0,3,2,5]},{"L":[]},[1,"trap",["height"],[["height",0],["stack",1]]],0,[1,"trap",["height"],[["height",0],["stack",1],["water",3]]],4,[1,"trap",["height"],[["height",0],["stack",1],["water",3],["i",3],["h",5]]],{"L":[0]},[1,"trap",["height"],[["height",0],["stack",7],["water",3],["i",3],["h",5]]],1,2,[1,"trap",["height"],[["height",0],["stack",7],["water",3],["i",9],["h",10]]],{"L":[0,1]},[1,"trap",["height"],[["height",0],["stack",12],["water",3],["i",9],["h",10]]],[1,"trap",["height"],[["height",0],["stack",12],["water",3],["i",10],["h",3]]],{"L":[0,1,2]},[1,"trap",["height"],[["height",0],["stack",15],["water",3],["i",10],["h",3]]],3,[1,"trap",["height"],[["height",0],["stack",15],["water",3],["i",17],["h",17]]],[1,"trap",["height"],[["height",0],["stack",12],["water",3],["i",17],["h",17],["bottom",10]]],[1,"trap",["height"],[["height",0],["stack",12],["water",3],["i",17],["h",17],["bottom",10],["left",9]]],[1,"trap",["height"],[["height",0],["stack",12],["water",3],["i",17],["h",17],["bottom",10],["left",9],["depth",10]]],[1,"trap",["height"],[["height",0],["stack",12],["water",10],["i",17],["h",17],["bottom",10],["left",9],["depth",10]]],[1,"trap",["height"],[["height",0],["stack",7],["water",10],["i",17],["h",17],["bottom",9],["left",9],["depth",10]]],[1,"trap",["height"],[["height",0],["stack",7],["water",10],["i",17],["h",17],["bottom",9],["left",3],["depth",10]]],[1,"trap",["height"],[["height",0],["stack",7],["water",10],["i",17],["h",17],["bottom",9],["left",3],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",7],["water",5],["i",17],["h",17],["bottom",9],["left",3],["depth",9]]],{"L":[0,3]},[1,"trap",["height"],[["height",0],["stack",27],["water",5],["i",17],["h",17],["bottom",9],["left",3],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",27],["water",5],["i",5],["h",10],["bottom",9],["left",3],["depth",9]]],{"L":[0,3,4]},[1,"trap",["height"],[["height",0],["stack",30],["water",5],["i",5],["h",10],["bottom",9],["left",3],["depth",9]]],5,[1,"trap",["height"],[["height",0],["stack",30],["water",5],["i",32],["h",32],["bottom",9],["left",3],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",27],["water",5],["i",32],["h",32],["bottom",5],["left",3],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",27],["water",5],["i",32],["h",32],["bottom",5],["left",17],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",27],["water",32],["i",32],["h",32],["bottom",5],["left",17],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",7],["water",32],["i",32],["h",32],["bottom",17],["left",17],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",7],["water",32],["i",32],["h",32],["bottom",17],["left",3],["depth",9]]],9,[1,"trap",["height"],[["height",0],["stack",7],["water",39],["i",32],["h",32],["bottom",17],["left",3],["depth",9]]],[1,"trap",["height"],[["height",0],["stack",1],["water",39],["i",32],["h",32],["bottom",3],["left",3],["depth",9]]],{"L":[5]},[1,"trap",["height"],[["height",0],["stack",42],["water",39],["i",32],["h",32],["bottom",3],["left",3],["depth",9]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[6],"h":[]},{"l":6,"k":1,"d":1,"s":[6],"h":[]},{"l":13,"k":1,"d":1,"s":[8],"h":[]},{"l":5,"k":1,"d":1,"s":[11],"h":[]},{"l":6,"k":1,"d":1,"s":[11],"h":[]},{"l":13,"k":1,"d":1,"s":[13],"h":[]},{"l":5,"k":1,"d":1,"s":[14],"h":[]},{"l":6,"k":1,"d":1,"s":[14],"h":[]},{"l":13,"k":1,"d":1,"s":[16],"h":[],"n":[["invariant","不變量：堆疊中的索引對應的高度遞減（[4, 2, 0]）——每根柱子都在等一面比它高的右牆。"]]},{"l":5,"k":1,"d":1,"s":[18],"h":[]},{"l":6,"k":1,"d":1,"s":[18],"h":[]},{"l":7,"k":1,"d":1,"s":[19],"h":[],"n":[["","h = 3 比堆頂高：彈出凹底 bottom = 2（高 0）。"]]},{"l":8,"k":1,"d":1,"s":[19],"h":[]},{"l":10,"k":1,"d":1,"s":[20],"h":[],"n":[["","左牆 left = 1（高 2），右牆 i = 3（高 3）。"]]},{"l":11,"k":1,"d":1,"s":[21],"h":[],"n":[["","水深 = min(2, 3) − 0 = 2。"]]},{"l":12,"k":1,"d":1,"s":[22],"h":[],"n":[["","這一層寬 1，加上 2 → water = 2。"],["insight","按「層」計算：每次結算的是左右兩牆之間、凹底之上的一條水平帶，寬度可能大於 1。"]]},{"l":6,"k":1,"d":1,"s":[22],"h":[]},{"l":7,"k":1,"d":1,"s":[23],"h":[],"n":[["","h = 3 比堆頂高：彈出凹底 bottom = 1（高 2）。"]]},{"l":8,"k":1,"d":1,"s":[23],"h":[]},{"l":10,"k":1,"d":1,"s":[24],"h":[],"n":[["","左牆 left = 0（高 4），右牆 i = 3（高 3）。"]]},{"l":11,"k":1,"d":1,"s":[25],"h":[],"n":[["","水深 = min(4, 3) − 2 = 1。"]],"q":{"q":"凹底 bottom = 1（高 2），左牆 0（高 4），右牆 3（高 3）。這一層的水深？","o":["1","2","3"],"a":0,"w":"水深由較矮的牆決定：min(4, 3) − 2 = 1。"}},{"l":12,"k":1,"d":1,"s":[26],"h":[],"n":[["","這一層寬 2，加上 2 → water = 4。"]]},{"l":6,"k":1,"d":1,"s":[26],"h":[]},{"l":13,"k":1,"d":1,"s":[28],"h":[]},{"l":5,"k":1,"d":1,"s":[29],"h":[]},{"l":6,"k":1,"d":1,"s":[29],"h":[]},{"l":13,"k":1,"d":1,"s":[31],"h":[]},{"l":5,"k":1,"d":1,"s":[33],"h":[]},{"l":6,"k":1,"d":1,"s":[33],"h":[]},{"l":7,"k":1,"d":1,"s":[34],"h":[],"n":[["","h = 5 比堆頂高：彈出凹底 bottom = 4（高 2）。"]]},{"l":8,"k":1,"d":1,"s":[34],"h":[]},{"l":10,"k":1,"d":1,"s":[35],"h":[],"n":[["","左牆 left = 3（高 3），右牆 i = 5（高 5）。"]]},{"l":11,"k":1,"d":1,"s":[35],"h":[],"n":[["","水深 = min(3, 5) − 2 = 1。"]]},{"l":12,"k":1,"d":1,"s":[36],"h":[],"n":[["","這一層寬 1，加上 1 → water = 5。"]]},{"l":6,"k":1,"d":1,"s":[36],"h":[]},{"l":7,"k":1,"d":1,"s":[37],"h":[],"n":[["","h = 5 比堆頂高：彈出凹底 bottom = 3（高 3）。"]]},{"l":8,"k":1,"d":1,"s":[37],"h":[]},{"l":10,"k":1,"d":1,"s":[38],"h":[],"n":[["","左牆 left = 0（高 4），右牆 i = 5（高 5）。"]]},{"l":11,"k":1,"d":1,"s":[38],"h":[],"n":[["","水深 = min(4, 5) − 3 = 1。"]]},{"l":12,"k":1,"d":1,"s":[40],"h":[],"n":[["","這一層寬 4，加上 4 → water = 9。"]]},{"l":6,"k":1,"d":1,"s":[40],"h":[]},{"l":7,"k":1,"d":1,"s":[41],"h":[],"n":[["","h = 5 比堆頂高：彈出凹底 bottom = 0（高 4）。"]]},{"l":8,"k":1,"d":1,"s":[41],"h":[]},{"l":9,"k":1,"d":1,"s":[41],"h":[],"n":[["pitfall","堆疊空了：凹底左邊沒有牆，水會流走，這一層不計。"]]},{"l":13,"k":1,"d":1,"s":[43],"h":[]},{"l":5,"k":1,"d":1,"s":[43],"h":[]},{"l":14,"k":1,"d":1,"s":[43],"h":[],"r":39,"n":[["","總水量 9。"]]}],"result":"9","view":{"height":{"ptr":["left","bottom","i"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"換個切法：不按「列」算每格上方的水，而是按「層」算——遇到比堆頂高的柱子時，凹底、左牆、右牆就湊齊了一個水平條帶。"}</script>
+</section>
 <h2 id="s19">解法比較</h2>
 <div class="tw"><table>
 <thead>

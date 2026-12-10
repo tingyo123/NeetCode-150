@@ -92,6 +92,20 @@ class Solution:
 
 對每個位元 b，比較「陣列中第 b 位為 1 的數量」與「1..n 中第 b 位為 1 的數量」；前者較大的位元，就是重複數該位為 1 的位元。O(n log n)、O(1)，不修改陣列。思路與 [[0268]] 的 XOR 同族。
 
+```python solution title="逐位元比較計數 O(n log n)"
+class Solution:
+    def findDuplicate(self, nums: List[int]) -> int:
+        n = len(nums) - 1
+        res = 0
+        for b in range(n.bit_length()):
+            mask = 1 << b
+            have = sum(1 for x in nums if x & mask)               # 陣列中第 b 位為 1 的個數
+            expect = sum(1 for v in range(1, n + 1) if v & mask)  # 1..n 中第 b 位為 1 的個數
+            if have > expect:                 # 多出來的 1 只能來自重複數
+                res |= mask
+        return res
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 空間 | 修改陣列 | 關鍵洞察 |

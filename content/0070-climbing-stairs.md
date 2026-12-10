@@ -66,6 +66,24 @@ class Solution:
 
 費氏數列滿足 `[F(n+1), F(n)]ᵀ = [[1,1],[1,0]] · [F(n), F(n−1)]ᵀ`，用快速冪（[[0050]]）可在 O(log n) 時間計算。也有 Binet 閉式公式，但涉及無理數，大 n 時有浮點誤差。n ≤ 45 時無實際必要，但這是「線性遞推可以用矩陣冪加速」的經典示例。
 
+```python solution title="矩陣快速冪 O(log n)"
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        def mul(A, B):                        # 2×2 矩陣乘法
+            return [[A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]],
+                    [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]]
+
+        result = [[1, 0], [0, 1]]             # 單位矩陣
+        base = [[1, 1], [1, 0]]               # M^k = [[F(k+1), F(k)], [F(k), F(k−1)]]
+        k = n
+        while k:                              # 快速冪：看 k 的每一個二進位位元
+            if k & 1:
+                result = mul(result, base)
+            base = mul(base, base)
+            k >>= 1
+        return result[0][0]                   # 爬 n 階的方法數 = F(n+1)
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 空間 | 備註 |

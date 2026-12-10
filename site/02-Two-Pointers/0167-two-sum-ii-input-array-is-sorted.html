@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">和 1. Two Sum 的差別：多了「有序」，少了「空間」</a></li><li><a href="#s4">從配對矩陣看雙指標</a></li><li><a href="#s5">解法一：相向雙指標（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：固定一個數 + 二分搜尋（補充解法）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">和 1. Two Sum 的差別：多了「有序」，少了「空間」</a></li><li><a href="#s4">從配對矩陣看雙指標</a></li><li><a href="#s5">解法一：相向雙指標（核心解法）</a></li><li><a href="#s6">互動 Dry Run：雙指標 O(n) / O(1)</a></li><li><a href="#s7">解法二：固定一個數 + 二分搜尋（補充解法）</a></li><li><a href="#s8">互動 Dry Run：二分搜尋 O(n log n)</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
     <div class="side-h">Two Pointers（5 題）</div>
     <ul class="catlist"><li><a href="0125-valid-palindrome.html"><span class="n">125</span><span>Valid Palindrome</span></a></li><li><a href="0167-two-sum-ii-input-array-is-sorted.html" aria-current="page"><span class="n">167</span><span>Two Sum II - Input Array Is Sorted</span></a></li><li><a href="0015-3sum.html"><span class="n">15</span><span>3Sum</span></a></li><li><a href="0011-container-with-most-water.html"><span class="n">11</span><span>Container With Most Water</span></a></li><li><a href="0042-trapping-rain-water.html"><span class="n">42</span><span>Trapping Rain Water</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　有序讓「和太小就只能右移左指標、和太大就只能左移右指標」——每一步都能安全排除一整列配對，O(n) 且 O(1) 空間。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">和 1. Two Sum 的差別：多了「有序」，少了「空間」</a></li><li><a href="#s4">從配對矩陣看雙指標</a></li><li><a href="#s5">解法一：相向雙指標（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：固定一個數 + 二分搜尋（補充解法）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">和 1. Two Sum 的差別：多了「有序」，少了「空間」</a></li><li><a href="#s4">從配對矩陣看雙指標</a></li><li><a href="#s5">解法一：相向雙指標（核心解法）</a></li><li><a href="#s6">互動 Dry Run：雙指標 O(n) / O(1)</a></li><li><a href="#s7">解法二：固定一個數 + 二分搜尋（補充解法）</a></li><li><a href="#s8">互動 Dry Run：二分搜尋 O(n log n)</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p><code>numbers</code> 已<strong>非遞減排序</strong>，找兩個數使和為 <code>target</code>，回傳 <strong>1-indexed</strong> 索引 <code>[i, j]</code>（<code>i &lt; j</code>）。保證恰有一解，同一元素不可用兩次，<strong>只能使用 O(1) 額外空間</strong>。</p>
@@ -639,7 +639,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="p">[]</span>
 </code></pre></figure>
 <p>時間 O(n)，空間 O(1)。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：雙指標 O(n) / O(1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">雙指標 O(n) / O(1)</span><span class="dr-n">15 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().twoSum([1, 3, 4, 6, 9], 9)</pre></div>
@@ -662,7 +662,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
                 <span class="k">return</span> <span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
         <span class="k">return</span> <span class="p">[]</span>
 </code></pre></figure>
-<h2 id="s8">解法比較</h2>
+<h3 id="s8">互動 Dry Run：二分搜尋 O(n log n)</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">二分搜尋 O(n log n)</span><span class="dr-n">7 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().twoSum([1, 3, 4, 6, 9], 9)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">twoSum</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">numbers</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">target</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>            <span class="n">j</span> <span class="o">=</span> <span class="n">bisect_left</span><span class="p">(</span><span class="n">numbers</span><span class="p">,</span> <span class="n">target</span> <span class="o">-</span> <span class="n">x</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>   <span class="c1"># 只在 i 右側搜尋</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="k">if</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="ow">and</span> <span class="n">numbers</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span> <span class="o">-</span> <span class="n">x</span><span class="p">:</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>                <span class="k">return</span> <span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>        <span class="k">return</span> <span class="p">[]</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 7 步，輸出 <code>[2, 4]</code>）。</p><ol><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 2・第 4 行</small> 搜尋從 i + 1 開始：同一個元素不能用兩次，而且 i 左邊的配對早就檢查過了。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 7・第 6 行</small> 3 + 6 = 9；題目的索引從 1 開始 → [2, 4]。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>固定一個數、二分找另一個：n 次 O(log n) 的搜尋，共 O(n log n)。</li><li><code>bisect_left</code> 回傳插入點，必須檢查是否越界、值是否相等。</li><li>它只利用了「有序可二分」，沒有利用兩端同時夾逼的單調性，所以比雙指標的 O(n) 慢。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[1,3,4,6,9]},9,0,1,[1,"twoSum",["numbers","target"],[["numbers",0],["target",1],["i",2],["x",3]]],4,[1,"twoSum",["numbers","target"],[["numbers",0],["target",1],["i",2],["x",3],["j",5]]],3,[1,"twoSum",["numbers","target"],[["numbers",0],["target",1],["i",3],["x",7],["j",5]]],[1,"twoSum",["numbers","target"],[["numbers",0],["target",1],["i",3],["x",7],["j",7]]],{"L":[2,4]}],"steps":[{"l":3,"k":1,"d":1,"s":[4],"h":[],"n":[["","固定 numbers[0] = 1，要找的另一半是 8。"]]},{"l":4,"k":1,"d":1,"s":[6],"h":[],"n":[["","在 numbers[1:] 二分搜尋 8：插入點 j = 4。"],["pitfall","搜尋從 i + 1 開始：同一個元素不能用兩次，而且 i 左邊的配對早就檢查過了。"]]},{"l":5,"k":1,"d":1,"s":[6],"h":[],"q":{"q":"j = 4，numbers[4] = 9，要找的是 8。找到了嗎？","o":["找到","沒找到"],"a":1,"w":"插入點只代表「應該放在哪」，不代表值存在，一定要再比較一次。"}},{"l":3,"k":1,"d":1,"s":[8],"h":[],"n":[["","固定 numbers[1] = 3，要找的另一半是 6。"]]},{"l":4,"k":1,"d":1,"s":[9],"h":[],"n":[["","在 numbers[2:] 二分搜尋 6：插入點 j = 3。"]]},{"l":5,"k":1,"d":1,"s":[9],"h":[]},{"l":6,"k":1,"d":1,"s":[9],"h":[],"r":10,"n":[["decision","3 + 6 = 9；題目的索引從 1 開始 → [2, 4]。"]]}],"result":"[2, 4]","view":{"numbers":{"ptr":["i","j"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"固定第一個數 x 後，另一半 target − x 是確定的值；陣列有序，所以可以用二分搜尋去找它。"}</script>
+</section>
+<h2 id="s9">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -693,7 +706,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s9">知識遷移</h2>
+<h2 id="s10">知識遷移</h2>
 <p><strong>通用思維：單調性 → 可安全丟棄一端</strong>。相向雙指標正確的前提是：移動某一端後，被跳過的那些配對都已被證明不可能更好。</p>
 <ul>
 <li><a href="0015-3sum.html">15. 3Sum</a>：固定一個數後套用本題，重點在去重。</li>

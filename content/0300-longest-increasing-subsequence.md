@@ -79,6 +79,28 @@ class Solution:
 
 把值離散化後，`dp[i] = 1 + max(dp[j] : nums[j] < nums[i])` 是「值域前綴最大值查詢」，用樹狀陣列可做到 O(n log n)，並且容易推廣到「LIS 的數量」（LeetCode 673）等變形。
 
+```python solution title="樹狀陣列（BIT）O(n log n)"
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:
+        ranks = {v: i + 1 for i, v in enumerate(sorted(set(nums)))}   # 離散化：值 → 1..m
+        m = len(ranks)
+        tree = [0] * (m + 1)                  # 樹狀陣列：值域前綴的最大 dp
+        best = 0
+        for x in nums:
+            r = ranks[x]
+            i, cur = r - 1, 0
+            while i > 0:                      # 查詢：所有值 < x 的 dp 最大值
+                cur = max(cur, tree[i])
+                i -= i & -i
+            cur += 1                          # dp[x] = 1 + max(dp[j] : nums[j] < x)
+            best = max(best, cur)
+            i = r
+            while i <= m:                     # 更新：涵蓋 rank r 的節點
+                tree[i] = max(tree[i], cur)
+                i += i & -i
+        return best
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 可還原序列 | 推廣性 |

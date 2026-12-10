@@ -174,3 +174,163 @@ EXTRA = {
     ],
 ),
 }
+
+
+# ---------- 補充解法 ----------
+SUPP = {
+"0136": dict(
+    sol="雜湊集合 O(n) 空間",
+    run="Solution().singleNumber([4, 1, 2, 1, 2])",
+    intro="第一次見到就加入集合、第二次見到就移除：成對的數一進一出，最後只剩只出現一次的那個。",
+    rules=[
+        ["seen = set()", "", "集合的「加入 / 移除」和 XOR 的 x ⊕ x = 0 是同一個抵銷想法，代價是 O(n) 空間。", "insight"],
+        ["seen.add(x)", "", "{x} 第一次出現：加入，seen = {seen}。"],
+        {"at": "if x in seen", "when": "_c == 4", "ask": "x = 1，seen = {seen}。1 在 seen 裡嗎？", "opts": ["在", "不在"], "ans": "x in seen",
+         "why": "第一個 1 在索引 1 被加入。"},
+        ["seen.remove(x)", "", "{x} 第二次出現：成對抵銷，移出 → {seen}。", "decision"],
+        ["seen.remove(x)", "", "不變量：seen 恰好是「到目前為止出現奇數次」的數。", "invariant", 1],
+        ["return seen.pop()", "", "只剩 {_ret}：它就是只出現一次的數。"],
+    ],
+    insights=[
+        "成對抵銷：集合版與 XOR 版的思路相同。",
+        "集合需要 O(n) 空間；XOR 只要 O(1)。",
+        "題目要求 O(1) 空間時，就必須想到 XOR。",
+    ],
+),
+"0191": [
+dict(
+    sol="逐位右移",
+    run="Solution().hammingWeight(11)",
+    intro="每次看最低位是不是 1，然後右移一位，直到 n 變成 0。",
+    rules=[
+        ["count += n & 1", "", "n = {n}（{bin(n)}），最低位 {n & 1}，count = {count}。"],
+        {"at": "count += n & 1", "when": "_c == 3", "ask": "n = {n}（{bin(n)}），最低位是？", "opts": ["0", "1"], "ans": "str(n & 1)",
+         "why": "11 = 1011₂，右移兩次後是 10₂。"},
+        ["n >>= 1", "", "右移一位：n = {n}。"],
+        ["n >>= 1", "", "迴圈次數 = 最高位的位置（最多 32 次），與 1 的個數無關；n & (n − 1) 則只跑「1 的個數」次。", "insight", 1],
+        ["return count", "", "共 {count} 個 1。", "decision"],
+    ],
+    insights=[
+        "逐位檢查：`n & 1` 取最低位、`n >>= 1` 丟掉它。",
+        "迴圈次數由最高位決定。",
+        "Brian Kernighan 的 n & (n − 1) 只看 1 的位元，更快。",
+    ],
+),
+dict(
+    sol="內建 bit_count",
+    run="Solution().hammingWeight(11)",
+    intro="Python 的寫法：轉成二進位字串，數 '1' 的個數。",
+    rules=[
+        {"at": 'return bin(n).count("1")', "ask": "bin(11) = {bin(n)!r}。其中有幾個 '1'？", "opts": ["2", "3", "4"], "ans": "str(_ret)",
+         "why": "1011 有三個 1。"},
+        ['return bin(n).count("1")', "", "bin({n}) = {bin(n)!r}，數 '1' → {_ret}。", "decision"],
+        ['return bin(n).count("1")', "", "Python 3.10 起也可以直接用 `n.bit_count()`；面試時仍要能說出位元運算的做法。", "insight"],
+    ],
+    insights=[
+        "`bin(n).count('1')`：簡潔，實務上很常用。",
+        "`int.bit_count()`（3.10+）是最直接的內建方法。",
+        "面試題通常期待你寫出 n & (n − 1) 或逐位檢查。",
+    ],
+),
+],
+"0338": dict(
+    sol="去掉最高位",
+    run="Solution().countBits(6)",
+    view={"bits": {"ptr": ["i"]}},
+    intro="i 去掉最高位之後是一個更小、已經算過的數：bits[i] = 1 + bits[i − offset]，offset 是不超過 i 的最大 2 的冪。",
+    rules=[
+        ["offset = i", "", "i = {i} 是 2 的冪：最高位更新為 offset = {offset}。", "decision"],
+        ["bits[i] = 1 + bits[i - offset]", "", "bits[{i}] = 1 + bits[{i} − {offset}] = 1 + bits[{i - offset}] = {bits[i]}。"],
+        ["bits[i] = 1 + bits[i - offset]", "", "去掉最高位之後剩下的數更小、已經算過：多出來的就是那 1 個最高位。", "insight", 1],
+        {"at": "bits[i] = 1 + bits[i - offset]", "when": "i == 6", "ask": "6 = 110₂，offset = {offset}。bits[6] = 1 + 哪一格？", "opts": ["bits[2]", "bits[3]", "bits[5]"], "ans": "'bits[' + str(i - offset) + ']'",
+         "why": "去掉最高位 4 之後剩下 2（10₂）。"},
+        ["return bits", "", "bits = {bits}。"],
+    ],
+    insights=[
+        "DP 的另一種拆法：去掉最高位。",
+        "也可以去掉最低位（bits[i >> 1] + (i & 1)）或最低位的 1（bits[i & (i − 1)] + 1）。",
+        "O(n)，每個數 O(1)。",
+    ],
+),
+"0190": [
+dict(
+    sol="分治遮罩 5 步",
+    run="Solution().reverseBits(11)",
+    intro="先交換高低 16 位，再在每 16 位內交換兩個 8 位、每 8 位內交換兩個 4 位……5 步之後每一位都到了鏡像位置。",
+    rules=[
+        [3, "", "第 1 步：交換高、低 16 位 → {' '.join(bin(n)[2:].zfill(32)[k:k + 8] for k in range(0, 32, 8))}。"],
+        [3, "", "Python 整數沒有 32 位上限：左移 16 後要用 & 0xFFFFFFFF 截掉溢出的高位。", "pitfall"],
+        [3, "", "分治：先對調大塊、再對調塊內更小的塊；16、8、4、2、1 五步後每一位都在鏡像位置。", "insight"],
+        [4, "", "第 2 步：每 16 位內交換兩個 8 位 → {' '.join(bin(n)[2:].zfill(32)[k:k + 8] for k in range(0, 32, 8))}。"],
+        [5, "", "第 3 步：每 8 位內交換兩個 4 位 → {' '.join(bin(n)[2:].zfill(32)[k:k + 8] for k in range(0, 32, 8))}。"],
+        [6, "", "第 4 步：每 4 位內交換兩個 2 位 → {' '.join(bin(n)[2:].zfill(32)[k:k + 8] for k in range(0, 32, 8))}。"],
+        {"at": 7, "ask": "最後交換相鄰的單一位元。11（1011₂）反轉 32 位後的結果是？", "opts": ["13", "2147483648", "3489660928"], "ans": "str(n)",
+         "why": "1011 反轉成 1101，放在最高的 4 位：0xD0000000 = 3489660928。"},
+        [7, "", "第 5 步：交換相鄰的位元 → {' '.join(bin(n)[2:].zfill(32)[k:k + 8] for k in range(0, 32, 8))}。"],
+        ["return n", "", "結果 {n}。", "decision"],
+    ],
+    insights=[
+        "分治反轉：log₂32 = 5 步，每步用遮罩一次處理所有塊。",
+        "遮罩 0xFF00FF00、0xF0F0F0F0、0xCCCCCCCC、0xAAAAAAAA 分別選出每組的高半部。",
+        "O(1) 且沒有迴圈；Python 中要注意截斷到 32 位。",
+    ],
+),
+dict(
+    sol="位元組查表",
+    run="Solution().reverseBits(11)",
+    intro="預先算好 0–255 每個位元組的反轉。把 32 位拆成 4 個位元組，從最低的開始查表、依序接到結果的尾端。",
+    rules=[
+        ["res = 0", "", "TABLE 在類別定義時只算一次：每次呼叫只要 4 次查表，適合被頻繁呼叫的情境。", "prune"],
+        {"at": "res = (res << 8) | self.TABLE[n & 0xFF]", "when": "_c == 1", "ask": "11 的最低位元組是 00001011。查表得到的反轉是？", "opts": ["00001101", "10110000", "11010000"], "ans": "bin(self.TABLE[11])[2:].zfill(8)",
+         "why": "把 8 位倒過來讀：00001011 → 11010000。"},
+        ["res = (res << 8) | self.TABLE[n & 0xFF]", "", "最低位元組 {bin(n & 0xFF)[2:].zfill(8)} 反轉成 {bin(self.TABLE[n & 0xFF])[2:].zfill(8)}，接到 res 尾端：res = {res}。"],
+        ["res = (res << 8) | self.TABLE[n & 0xFF]", "", "最先取出的最低位元組，經過 3 次左移後位於最高位：位元組的順序與位元組內部同時被反轉。", "insight", 1],
+        ["n >>= 8", "", "n 右移 8 位：n = {n}。"],
+        ["return res", "", "結果 {res}。", "decision"],
+    ],
+    insights=[
+        "以空間換時間：256 項的表，每次呼叫 4 次查表。",
+        "反轉 = 位元組順序反轉 + 每個位元組內部反轉。",
+        "表也可以用 16 位（65536 項）換取 2 次查表。",
+    ],
+),
+],
+"0268": dict(
+    sol="原地放置",
+    run="Solution().missingNumber([3, 0, 1])",
+    view={"nums": {"ptr": ["i", "j"]}},
+    intro="把每個值 v 放到索引 v 的位置（值 n 沒有位置，留在原處）。放完後，第一個「索引上不是自己」的位置就是缺少的數。",
+    rules=[
+        {"at": "while nums[i] < n and nums[i] != nums[nums[i]]", "when": "i == 0", "ask": "nums[0] = 3 = n。它有自己的位置可以放嗎？", "opts": ["有", "沒有"], "ans": "nums[i] < n",
+         "why": "合法索引只有 0 … n − 1，值 n 沒有對應的位置。"},
+        ["while nums[i] < n and nums[i] != nums[nums[i]]", "", "值 n 沒有對應的索引，必須排除；nums[i] != nums[nums[i]] 則防止同值互換造成無限迴圈。", "pitfall", 1],
+        ["j = nums[i]", "", "每次交換都讓一個數歸位：總交換次數 ≤ n，整體 O(n)。", "invariant", 1],
+        ["nums[i], nums[j] = nums[j], nums[i]", "", "把 {nums[j]} 放到索引 {j}：nums = {nums}。"],
+        ["return i", "", "索引 {i} 上不是 {i}：{i} 就是缺少的數。", "decision"],
+    ],
+    insights=[
+        "循環排序（cyclic sort）：值域恰為 0 … n 時，值可以直接當索引。",
+        "需要修改陣列（這裡先複製一份）；XOR 與求和則不需要。",
+        "同樣的技巧可以解「找出所有消失的數字」（448 題）。",
+    ],
+),
+"0007": dict(
+    sol="字串反轉（Python 寫法）",
+    run="Solution().reverse(-120)",
+    intro="Python 的寫法：取絕對值轉成字串反轉，再轉回整數、加回符號。Python 整數不會溢位，所以最後要自己檢查 32 位元範圍。",
+    rules=[
+        ["sign = -1 if x < 0 else 1", "", "x = {x}：符號 {sign}。"],
+        ["r = sign * int(str(abs(x))[::-1])", "", "'{abs(x)}' 反轉成 '{str(abs(x))[::-1]}'，int() 去掉開頭的 0，加回符號：r = {r}。"],
+        ["r = sign * int(str(abs(x))[::-1])", "", "先取絕對值再反轉：避免負號被翻到尾端。", "insight"],
+        {"at": "return r if -2**31 <= r <= 2**31 - 1 else 0", "ask": "r = {r}，在 32 位元範圍 [−2³¹, 2³¹ − 1] 內嗎？", "opts": ["在", "不在"], "ans": "-2**31 <= r <= 2**31 - 1",
+         "why": "−21 遠小於範圍的邊界。"},
+        ["return r if -2**31 <= r <= 2**31 - 1 else 0", "", "Python 整數不會溢位：題目要求「超出 32 位元就回傳 0」，必須自己檢查。", "pitfall"],
+        ["return r if -2**31 <= r <= 2**31 - 1 else 0", "", "回傳 {_ret}。", "decision"],
+    ],
+    insights=[
+        "字串反轉最簡潔，但不符合「不能使用 64 位元整數」的精神。",
+        "負號與結尾的 0 都要處理：取絕對值、int() 自動去前導 0。",
+        "嚴格的 32 位元環境要在每一步乘 10 之前檢查溢位。",
+    ],
+),
+}

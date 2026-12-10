@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">與爬樓梯同構，但轉移有條件</a></li><li><a href="#s4">解法一：滾動 DP（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：記憶化遞迴（補充解法）</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">與爬樓梯同構，但轉移有條件</a></li><li><a href="#s4">解法一：滾動 DP（核心解法）</a></li><li><a href="#s5">互動 Dry Run：DP O(n) / O(1)</a></li><li><a href="#s6">解法二：記憶化遞迴（補充解法）</a></li><li><a href="#s7">互動 Dry Run：記憶化遞迴</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav>
     <div class="side-h">1-D Dynamic Programming（12 題）</div>
     <ul class="catlist"><li><a href="0070-climbing-stairs.html"><span class="n">70</span><span>Climbing Stairs</span></a></li><li><a href="0746-min-cost-climbing-stairs.html"><span class="n">746</span><span>Min Cost Climbing Stairs</span></a></li><li><a href="0198-house-robber.html"><span class="n">198</span><span>House Robber</span></a></li><li><a href="0213-house-robber-ii.html"><span class="n">213</span><span>House Robber II</span></a></li><li><a href="0005-longest-palindromic-substring.html"><span class="n">5</span><span>Longest Palindromic Substring</span></a></li><li><a href="0647-palindromic-substrings.html"><span class="n">647</span><span>Palindromic Substrings</span></a></li><li><a href="0091-decode-ways.html" aria-current="page"><span class="n">91</span><span>Decode Ways</span></a></li><li><a href="0322-coin-change.html"><span class="n">322</span><span>Coin Change</span></a></li><li><a href="0152-maximum-product-subarray.html"><span class="n">152</span><span>Maximum Product Subarray</span></a></li><li><a href="0139-word-break.html"><span class="n">139</span><span>Word Break</span></a></li><li><a href="0300-longest-increasing-subsequence.html"><span class="n">300</span><span>Longest Increasing Subsequence</span></a></li><li><a href="0416-partition-equal-subset-sum.html"><span class="n">416</span><span>Partition Equal Subset Sum</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　最後一段解碼要嘛是一位數（1–9）、要嘛是兩位數（10–26）；dp[i] = (末位合法 ? dp[i−1] : 0) + (末兩位合法 ? dp[i−2] : 0)。&#x27;0&#x27; 不能單獨解碼是所有陷阱的來源。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">與爬樓梯同構，但轉移有條件</a></li><li><a href="#s4">解法一：滾動 DP（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：記憶化遞迴（補充解法）</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">與爬樓梯同構，但轉移有條件</a></li><li><a href="#s4">解法一：滾動 DP（核心解法）</a></li><li><a href="#s5">互動 Dry Run：DP O(n) / O(1)</a></li><li><a href="#s6">解法二：記憶化遞迴（補充解法）</a></li><li><a href="#s7">互動 Dry Run：記憶化遞迴</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>字母依 <code>A→"1"</code>、<code>B→"2"</code>、…、<code>Z→"26"</code> 編碼。給定只含數字的字串 <code>s</code>，求解碼方式的數量。</p>
@@ -631,46 +631,9 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">prev1</span>
 </code></pre></figure>
 <p>字串比較 <code>"10" &lt;= t &lt;= "26"</code>：兩者都是兩位數字字串，字典序與數值順序一致，且自動排除前導零（<code>"05" &lt; "10"</code>）。</p>
-<h4 id="s5">Dry Run（<code>"226"</code>）</h4>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>i</th>
-<th>末位</th>
-<th>末兩位</th>
-<th>dp[i]</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td></td>
-<td></td>
-<td>1</td>
-</tr>
-<tr>
-<td>1</td>
-<td>2 ✓</td>
-<td>—</td>
-<td>1</td>
-</tr>
-<tr>
-<td>2</td>
-<td>2 ✓</td>
-<td>22 ✓</td>
-<td>1 + 1 = 2</td>
-</tr>
-<tr>
-<td>3</td>
-<td>6 ✓</td>
-<td>26 ✓</td>
-<td>2 + 1 = 3</td>
-</tr>
-</tbody>
-</table></div>
 <p><strong>含 0 的情況</strong>：<code>"10"</code> → i=2 時末位 <code>0</code> 不合法、末兩位 <code>10</code> 合法，dp = dp[0] = 1。<code>"100"</code> → i=3 時末位 0 不合法、末兩位 <code>00</code> 不合法，dp = 0，之後也一直為 0。</p>
 <p>時間 O(n)，空間 O(1)。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s5">互動 Dry Run：DP O(n) / O(1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">DP O(n) / O(1)</span><span class="dr-n">28 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().numDecodings(&quot;1026&quot;)</pre></div>
@@ -683,7 +646,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="dr-sum"><b>本題關鍵洞察</b><ol><li>依「最後一段是一位或兩位」分類：dp[i] = [s[i−1] ≠ &#x27;0&#x27;] · dp[i−1] + [10 ≤ s[i−2:i] ≤ 26] · dp[i−2]。</li><li>&#x27;0&#x27; 不能單獨成段；兩位數必須在 10~26 之間（排除 &#x27;0x&#x27;）。</li><li>只依賴前兩項，O(1) 空間。</li></ol></div>
 <script type="application/json" class="dr-data">{"pool":["1026",0,1,[1,"numDecodings",["s"],[["s",0],["prev2",1],["prev1",2]]],[1,"numDecodings",["s"],[["s",0],["prev2",1],["prev1",2],["i",2]]],[1,"numDecodings",["s"],[["s",0],["prev2",1],["prev1",2],["i",2],["cur",1]]],[1,"numDecodings",["s"],[["s",0],["prev2",1],["prev1",2],["i",2],["cur",2]]],[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",2],["cur",2]]],2,[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",8],["cur",2]]],[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",8],["cur",1]]],3,[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",11],["cur",2]]],[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",11],["cur",1]]],4,[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",14],["cur",2]]],[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",14],["cur",1]]],[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",2],["i",14],["cur",8]]],[1,"numDecodings",["s"],[["s",0],["prev2",2],["prev1",8],["i",14],["cur",8]]]],"steps":[{"l":3,"k":1,"d":1,"s":[3],"h":[],"n":[["","dp[0] = 1（空字串有一種解碼：什麼都不做）；dp[−1] 視為 0。"]]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[5],"h":[],"n":[["","計算 dp[1]：考慮前 1 個字元 '1'。"]]},{"l":6,"k":1,"d":1,"s":[5],"h":[]},{"l":7,"k":1,"d":1,"s":[6],"h":[],"n":[["","最後一段是一位數 '1'：+ dp[0] = 1 → cur = 1。"]]},{"l":8,"k":1,"d":1,"s":[6],"h":[]},{"l":10,"k":1,"d":1,"s":[7],"h":[],"n":[["","dp[1] = 1。"]]},{"l":4,"k":1,"d":1,"s":[9],"h":[]},{"l":5,"k":1,"d":1,"s":[10],"h":[],"n":[["","計算 dp[2]：考慮前 2 個字元 '10'。"]]},{"l":6,"k":1,"d":1,"s":[10],"h":[],"n":[["pitfall","最後一個字元是 '0'：不能單獨解碼成字母（沒有第 0 個字母）。"]]},{"l":8,"k":1,"d":1,"s":[10],"h":[]},{"l":9,"k":1,"d":1,"s":[9],"h":[],"n":[["","最後兩位 '10' 在 10~26：+ dp[0] = 1 → cur = 1。"]]},{"l":10,"k":1,"d":1,"s":[9],"h":[],"n":[["","dp[2] = 1。"],["decision","'10' 只能整體解碼成 J：dp[2] = 1。'0' 讓單獨解碼的路徑歸零，這是本題最常見的錯誤來源。"]]},{"l":4,"k":1,"d":1,"s":[12],"h":[]},{"l":5,"k":1,"d":1,"s":[13],"h":[],"n":[["","計算 dp[3]：考慮前 3 個字元 '102'。"]]},{"l":6,"k":1,"d":1,"s":[13],"h":[]},{"l":7,"k":1,"d":1,"s":[12],"h":[],"n":[["","最後一段是一位數 '2'：+ dp[2] = 1 → cur = 1。"]]},{"l":8,"k":1,"d":1,"s":[12],"h":[],"q":{"q":"i = 3，最後兩位是 '02'。它能當作一個兩位數嗎？","o":["能","不能"],"a":1,"w":"'02' 有前導零，不是合法的兩位數編碼（範圍是 10~26）。用字串比較 '10' <= x <= '26' 自然排除了它。"}},{"l":10,"k":1,"d":1,"s":[12],"h":[],"n":[["","dp[3] = 1。"]]},{"l":4,"k":1,"d":1,"s":[15],"h":[]},{"l":5,"k":1,"d":1,"s":[16],"h":[],"n":[["","計算 dp[4]：考慮前 4 個字元 '1026'。"]]},{"l":6,"k":1,"d":1,"s":[16],"h":[]},{"l":7,"k":1,"d":1,"s":[15],"h":[],"n":[["","最後一段是一位數 '6'：+ dp[3] = 1 → cur = 1。"]]},{"l":8,"k":1,"d":1,"s":[15],"h":[]},{"l":9,"k":1,"d":1,"s":[17],"h":[],"n":[["","最後兩位 '26' 在 10~26：+ dp[2] = 1 → cur = 2。"]]},{"l":10,"k":1,"d":1,"s":[18],"h":[],"n":[["","dp[4] = 2。"]]},{"l":4,"k":1,"d":1,"s":[18],"h":[]},{"l":11,"k":1,"d":1,"s":[18],"h":[],"r":8,"n":[["","共 2 種解碼方式（10 2 6 與 10 26）。"]]}],"result":"2","view":{"s":{"ptr":["i"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"dp[i] = 前 i 個字元的解碼方式數。最後一段若是一位數（不能是 '0'），方法數 + dp[i−1]；若是兩位數（10~26），方法數 + dp[i−2]。"}</script>
 </section>
-<h3 id="s7">解法二：記憶化遞迴（補充解法）</h3>
+<h3 id="s6">解法二：記憶化遞迴（補充解法）</h3>
 <p>從前往後：<code>ways(i)</code> = 從位置 i 開始的後綴解碼數。<code>s[i] == '0'</code> 時直接 0；否則 <code>ways(i+1)</code> 加上（若兩位合法）<code>ways(i+2)</code>。</p>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">記憶化遞迴</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">numDecodings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -700,6 +663,19 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">ways</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </code></pre></figure>
 <p>這個版本把「不能以 0 開頭」放在最前面檢查，兩位數只需檢查 ≤ 26——因為開頭非 0 已經保證 ≥ 10。</p>
+<h3 id="s7">互動 Dry Run：記憶化遞迴</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">記憶化遞迴</span><span class="dr-n">32 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().numDecodings(&quot;1026&quot;)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">numDecodings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">def</span><span class="w"> </span><span class="nf">ways</span><span class="p">(</span><span class="n">i</span><span class="p">):</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">):</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>                <span class="k">return</span> <span class="mi">1</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>            <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"0"</span><span class="p">:</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="k">return</span> <span class="mi">0</span>                           <span class="c1"># 0 不能作為一段的開頭</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>            <span class="n">res</span> <span class="o">=</span> <span class="n">ways</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span></span><span class="ln" data-l="10"><span class="no" aria-hidden="true">10</span>            <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="mi">26</span><span class="p">:</span></span><span class="ln" data-l="11"><span class="no" aria-hidden="true">11</span>                <span class="n">res</span> <span class="o">+=</span> <span class="n">ways</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span></span><span class="ln" data-l="12"><span class="no" aria-hidden="true">12</span>            <span class="k">return</span> <span class="n">res</span></span><span class="ln" data-l="13"><span class="no" aria-hidden="true">13</span>        <span class="k">return</span> <span class="n">ways</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 32 步，輸出 <code>2</code>）。</p><ol><li><span class="dr-k k-prune">剪枝</span> <small>步驟 11・第 8 行</small> s[1] = &#x27;0&#x27;：0 不能當一段的開頭，這條路 0 種。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 12・第 9 行</small> ways(i) = 一位一段的 ways(i + 1) + 兩位一段的 ways(i + 2)：每一步只有兩種選擇。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 32・第 13 行</small> 總解碼數 2。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>自頂向下：ways(i) = ways(i + 1) + [兩位合法] · ways(i + 2)。</li><li>&#x27;0&#x27; 開頭的段一律 0 種；兩位數要 ≤ 26（開頭為 0 的已在前面被擋掉）。</li><li>記憶化後 O(n)，與自底向上的 DP 相同。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":["1026",[1,"numDecodings",["s"],[["s",0]]],0,[2,"ways",["i"],[["i",2]]],1,[3,"ways",["i"],[["i",4]]],[2,"ways",["i"],[["i",2],["res",2]]],2,[4,"ways",["i"],[["i",7]]],3,[5,"ways",["i"],[["i",9]]],4,[6,"ways",["i"],[["i",11]]],[5,"ways",["i"],[["i",9],["res",4]]],[4,"ways",["i"],[["i",7],["res",4]]],[4,"ways",["i"],[["i",7],["res",7]]],[2,"ways",["i"],[["i",2],["res",7]]]],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[]},{"l":4,"k":1,"d":1,"s":[1],"h":[]},{"l":3,"k":1,"d":1,"s":[1],"h":[]},{"l":4,"k":1,"d":1,"s":[1],"h":[]},{"l":13,"k":1,"d":1,"s":[1,3],"h":[],"e":"call"},{"l":5,"k":2,"d":2,"s":[1,3],"h":[]},{"l":7,"k":2,"d":2,"s":[1,3],"h":[]},{"l":9,"k":2,"d":2,"s":[1,3,5],"h":[],"e":"call"},{"l":5,"k":3,"d":3,"s":[1,3,5],"h":[]},{"l":7,"k":3,"d":3,"s":[1,3,5],"h":[]},{"l":8,"k":3,"d":3,"s":[1,3,5],"h":[],"r":2,"n":[["prune","s[1] = '0'：0 不能當一段的開頭，這條路 0 種。"]]},{"l":9,"k":2,"d":2,"s":[1,6],"h":[],"e":"done","n":[["insight","ways(i) = 一位一段的 ways(i + 1) + 兩位一段的 ways(i + 2)：每一步只有兩種選擇。"]]},{"l":10,"k":2,"d":2,"s":[1,6],"h":[],"q":{"q":"s[0:2] = '10'。可以把 '10' 當成一段嗎？","o":["可以","不可以"],"a":0,"w":"10 ≤ 26，而且開頭不是 0。"}},{"l":11,"k":2,"d":2,"s":[1,6,8],"h":[],"e":"call"},{"l":5,"k":4,"d":3,"s":[1,6,8],"h":[]},{"l":7,"k":4,"d":3,"s":[1,6,8],"h":[]},{"l":9,"k":4,"d":3,"s":[1,6,8,10],"h":[],"e":"call"},{"l":5,"k":5,"d":4,"s":[1,6,8,10],"h":[]},{"l":7,"k":5,"d":4,"s":[1,6,8,10],"h":[]},{"l":9,"k":5,"d":4,"s":[1,6,8,10,12],"h":[],"e":"call"},{"l":5,"k":6,"d":5,"s":[1,6,8,10,12],"h":[]},{"l":6,"k":6,"d":5,"s":[1,6,8,10,12],"h":[],"r":4,"n":[["","走到字串結尾：這是一種完整的切法。"]]},{"l":9,"k":5,"d":4,"s":[1,6,8,13],"h":[],"e":"done"},{"l":10,"k":5,"d":4,"s":[1,6,8,13],"h":[]},{"l":12,"k":5,"d":4,"s":[1,6,8,13],"h":[],"r":4,"n":[["","ways(3) = 1。"]]},{"l":9,"k":4,"d":3,"s":[1,6,14],"h":[],"e":"done"},{"l":10,"k":4,"d":3,"s":[1,6,14],"h":[]},{"l":11,"k":4,"d":3,"s":[1,6,15],"h":[],"n":[["","'26' 也能當一段：加上 ways(4)。"]]},{"l":12,"k":4,"d":3,"s":[1,6,15],"h":[],"r":7,"n":[["","ways(2) = 2。"]]},{"l":11,"k":2,"d":2,"s":[1,16],"h":[],"e":"done","n":[["","'10' 也能當一段：加上 ways(2)。"]]},{"l":12,"k":2,"d":2,"s":[1,16],"h":[],"r":7,"n":[["","ways(0) = 2。"]]},{"l":13,"k":1,"d":1,"s":[1],"h":[],"e":"ret","r":7,"n":[["decision","總解碼數 2。"]]}],"result":"2","view":{"s":{"ptr":["i"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"ways(i) = 從位置 i 開始的解碼方式數：取一位當一段（ways(i + 1)），或在合法時取兩位當一段（ways(i + 2)）。"}</script>
+</section>
 <h2 id="s8">知識遷移</h2>
 <ul>
 <li><strong>條件轉移</strong>：DP 的轉移不一定總是存在；寫下每個轉移的<strong>合法條件</strong>，並用例子（尤其是含 0 的）驗證。</li>

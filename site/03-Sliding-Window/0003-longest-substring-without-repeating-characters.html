@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從枚舉子字串到滑動視窗</a></li><li><a href="#s4">解法一：集合 + 收縮迴圈（核心解法）</a></li><li><a href="#s5">互動 Dry Run：集合 + while 收縮</a></li><li><a href="#s6">解法二：記錄最後出現位置，左端直接跳躍（核心解法：優化收縮）</a></li><li><a href="#s10">互動 Dry Run：最後出現位置 + 跳躍</a></li></ol></li><li><a href="#s11">解法比較</a></li><li><a href="#s12">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從枚舉子字串到滑動視窗</a></li><li><a href="#s4">解法一：集合 + 收縮迴圈（核心解法）</a></li><li><a href="#s5">互動 Dry Run：集合 + while 收縮</a></li><li><a href="#s6">解法二：記錄最後出現位置，左端直接跳躍（核心解法：優化收縮）</a></li><li><a href="#s9">互動 Dry Run：最後出現位置 + 跳躍</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Sliding Window（6 題）</div>
     <ul class="catlist"><li><a href="0121-best-time-to-buy-and-sell-stock.html"><span class="n">121</span><span>Best Time to Buy and Sell Stock</span></a></li><li><a href="0003-longest-substring-without-repeating-characters.html" aria-current="page"><span class="n">3</span><span>Longest Substring Without Repeating Characters</span></a></li><li><a href="0424-longest-repeating-character-replacement.html"><span class="n">424</span><span>Longest Repeating Character Replacement</span></a></li><li><a href="0567-permutation-in-string.html"><span class="n">567</span><span>Permutation in String</span></a></li><li><a href="0076-minimum-window-substring.html"><span class="n">76</span><span>Minimum Window Substring</span></a></li><li><a href="0239-sliding-window-maximum.html"><span class="n">239</span><span>Sliding Window Maximum</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　「無重複」對子字串是單調的——合法視窗的子視窗也合法；所以右端擴張、遇重複就把左端推過上一次出現的位置，每個字元進出視窗各一次。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從枚舉子字串到滑動視窗</a></li><li><a href="#s4">解法一：集合 + 收縮迴圈（核心解法）</a></li><li><a href="#s5">互動 Dry Run：集合 + while 收縮</a></li><li><a href="#s6">解法二：記錄最後出現位置，左端直接跳躍（核心解法：優化收縮）</a></li><li><a href="#s10">互動 Dry Run：最後出現位置 + 跳躍</a></li></ol></li><li><a href="#s11">解法比較</a></li><li><a href="#s12">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">從枚舉子字串到滑動視窗</a></li><li><a href="#s4">解法一：集合 + 收縮迴圈（核心解法）</a></li><li><a href="#s5">互動 Dry Run：集合 + while 收縮</a></li><li><a href="#s6">解法二：記錄最後出現位置，左端直接跳躍（核心解法：優化收縮）</a></li><li><a href="#s9">互動 Dry Run：最後出現位置 + 跳躍</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>求字串 <code>s</code> 中<strong>不含重複字元</strong>的最長子字串（連續）長度。</p>
@@ -660,64 +660,8 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </code></pre></figure>
 <h4 id="s8">反例（為何需要 <code>last[ch] &gt;= l</code>）</h4>
 <p><code>"abba"</code>：處理到最後的 <code>a</code>（r=3）時，<code>l</code> 已因第二個 b 跳到 2；<code>last['a'] = 0 &lt; l</code>。若不檢查就設 <code>l = 1</code>，視窗變成 <code>"bba"</code>，長度 3，錯誤（正確為 2）。</p>
-<h4 id="s9">Dry Run（<code>"pwwkew"</code>）</h4>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>r</th>
-<th>ch</th>
-<th>l（更新後）</th>
-<th>視窗</th>
-<th>best</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td>p</td>
-<td>0</td>
-<td>p</td>
-<td>1</td>
-</tr>
-<tr>
-<td>1</td>
-<td>w</td>
-<td>0</td>
-<td>pw</td>
-<td>2</td>
-</tr>
-<tr>
-<td>2</td>
-<td>w</td>
-<td>2</td>
-<td>w</td>
-<td>2</td>
-</tr>
-<tr>
-<td>3</td>
-<td>k</td>
-<td>2</td>
-<td>wk</td>
-<td>2</td>
-</tr>
-<tr>
-<td>4</td>
-<td>e</td>
-<td>2</td>
-<td>wke</td>
-<td>3</td>
-</tr>
-<tr>
-<td>5</td>
-<td>w</td>
-<td>3</td>
-<td>kew</td>
-<td>3</td>
-</tr>
-</tbody>
-</table></div>
 <p>時間 O(n)，空間 O(min(n, Σ))。</p>
-<h3 id="s10">互動 Dry Run：最後出現位置 + 跳躍</h3>
+<h3 id="s9">互動 Dry Run：最後出現位置 + 跳躍</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">最後出現位置 + 跳躍</span><span class="dr-n">21 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().lengthOfLongestSubstring(&quot;abba&quot;)</pre></div>
@@ -730,7 +674,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="dr-sum"><b>本題關鍵洞察</b><ol><li>記錄最後出現位置，讓左端一次跳到位，每個字元只處理一次。</li><li>只有在視窗內的重複才需要跳：條件 <code>last[ch] &gt;= l</code>，否則左端可能往回走。</li><li>O(n) 時間，額外空間 O(字元種類數)。</li></ol></div>
 <script type="application/json" class="dr-data">{"pool":["abba",{"D":[]},[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",1]]],0,[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",1],["l",3],["best",3]]],"a",[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",1],["l",3],["best",3],["r",3],["ch",5]]],{"D":[["a",0]]},[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",7],["l",3],["best",3],["r",3],["ch",5]]],1,[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",7],["l",3],["best",9],["r",3],["ch",5]]],"b",[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",7],["l",3],["best",9],["r",9],["ch",11]]],{"D":[["a",0],["b",1]]},[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",13],["l",3],["best",9],["r",9],["ch",11]]],2,[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",13],["l",3],["best",15],["r",9],["ch",11]]],[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",13],["l",3],["best",15],["r",15],["ch",11]]],[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",13],["l",15],["best",15],["r",15],["ch",11]]],{"D":[["a",0],["b",2]]},[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",19],["l",15],["best",15],["r",15],["ch",11]]],3,[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",19],["l",15],["best",15],["r",21],["ch",5]]],{"D":[["a",3],["b",2]]},[1,"lengthOfLongestSubstring",["s"],[["s",0],["last",23],["l",15],["best",15],["r",21],["ch",5]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"n":[["","last[ch] = 字元 ch 最後出現的索引。"]]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[6],"h":[],"n":[["","右端 r = 0，字元 'a'。"]]},{"l":6,"k":1,"d":1,"s":[6],"h":[]},{"l":8,"k":1,"d":1,"s":[8],"h":[],"n":[["","更新 last['a'] = 0。"]]},{"l":9,"k":1,"d":1,"s":[10],"h":[],"n":[["","視窗 s[0..0] = 'a'，長度 1，best = 1。"]]},{"l":5,"k":1,"d":1,"s":[12],"h":[],"n":[["","右端 r = 1，字元 'b'。"]]},{"l":6,"k":1,"d":1,"s":[12],"h":[]},{"l":8,"k":1,"d":1,"s":[14],"h":[],"n":[["","更新 last['b'] = 1。"]]},{"l":9,"k":1,"d":1,"s":[16],"h":[],"n":[["","視窗 s[0..1] = 'ab'，長度 2，best = 2。"]]},{"l":5,"k":1,"d":1,"s":[17],"h":[],"n":[["","右端 r = 2，字元 'b'。"]]},{"l":6,"k":1,"d":1,"s":[17],"h":[]},{"l":7,"k":1,"d":1,"s":[18],"h":[],"n":[["decision","'b' 上次在 1，而且在視窗內：左端直接跳到 2。"]]},{"l":8,"k":1,"d":1,"s":[20],"h":[],"n":[["","更新 last['b'] = 2。"]]},{"l":9,"k":1,"d":1,"s":[20],"h":[],"n":[["","視窗 s[2..2] = 'b'，長度 1，best = 2。"]]},{"l":5,"k":1,"d":1,"s":[22],"h":[],"n":[["","右端 r = 3，字元 'a'。"]]},{"l":6,"k":1,"d":1,"s":[22],"h":[],"n":[["pitfall","`last[ch] >= l` 是本解法的關鍵：last 記錄的是全域最後位置，可能落在視窗左邊。左端只能往右走，絕不能往回跳。"]],"q":{"q":"r = 3 讀到 'a'，last['a'] = 0，但 l = 2。左端要跳嗎？","o":["跳到 1","不跳"],"a":1,"w":"上一個 'a' 在索引 0，早已不在視窗 [2, 3) 內。若不檢查 last[ch] >= l，左端會往回跳到 1，視窗裡就有兩個 b 了。"}},{"l":8,"k":1,"d":1,"s":[24],"h":[],"n":[["","更新 last['a'] = 3。"]]},{"l":9,"k":1,"d":1,"s":[24],"h":[],"n":[["","視窗 s[2..3] = 'ba'，長度 2，best = 2。"]]},{"l":5,"k":1,"d":1,"s":[24],"h":[],"n":[["","右端 r = 3，字元 'a'。"]]},{"l":10,"k":1,"d":1,"s":[24],"h":[],"r":15,"n":[["","最長長度 2。"]]}],"result":"2","view":{"s":{"ptr":["l","r"],"win":["l","r"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"記住每個字元最後出現的位置：遇到重複時，左端直接跳到上次位置的下一格，不用一格一格收縮。`abba` 藏了一個陷阱：重複的字元可能已經不在視窗內了。"}</script>
 </section>
-<h2 id="s11">解法比較</h2>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -762,7 +706,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tbody>
 </table></div>
 <p>解法一是<strong>可套用到大多數滑動視窗題的模板</strong>；解法二利用本題特殊結構（違規原因可精確定位到一個索引）。</p>
-<h2 id="s12">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <p><strong>可變長度滑動視窗模板（求最長合法視窗）</strong></p>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">最長合法視窗模板</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="n">l</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>

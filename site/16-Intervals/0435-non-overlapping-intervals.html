@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">轉換目標</a></li><li><a href="#s4">該優先保留哪一個？</a></li><li><a href="#s5">解法一：按結束時間排序的貪婪（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：按起點排序，衝突時丟掉結束較晚的（補充解法）</a></li><li><a href="#s8">過渡：DP</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">轉換目標</a></li><li><a href="#s4">該優先保留哪一個？</a></li><li><a href="#s5">解法一：按結束時間排序的貪婪（核心解法）</a></li><li><a href="#s6">互動 Dry Run：按終點排序 O(n log n)</a></li><li><a href="#s7">解法二：按起點排序，衝突時丟掉結束較晚的（補充解法）</a></li><li><a href="#s8">互動 Dry Run：按起點排序 + 衝突時保留較早結束者</a></li><li><a href="#s9">過渡：DP</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Intervals（6 題）</div>
     <ul class="catlist"><li><a href="0057-insert-interval.html"><span class="n">57</span><span>Insert Interval</span></a></li><li><a href="0056-merge-intervals.html"><span class="n">56</span><span>Merge Intervals</span></a></li><li><a href="0435-non-overlapping-intervals.html" aria-current="page"><span class="n">435</span><span>Non-overlapping Intervals</span></a></li><li><a href="0252-meeting-rooms.html"><span class="n">252</span><span>Meeting Rooms</span></a></li><li><a href="0253-meeting-rooms-ii.html"><span class="n">253</span><span>Meeting Rooms II</span></a></li><li><a href="1851-minimum-interval-to-include-each-query.html"><span class="n">1851</span><span>Minimum Interval to Include Each Query</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　最少刪除數 = 總數 − 最多能保留的不重疊區間數；保留最多的貪婪策略是「每次選結束最早的區間」，因為它為後面留下最多空間（交換論證）。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">轉換目標</a></li><li><a href="#s4">該優先保留哪一個？</a></li><li><a href="#s5">解法一：按結束時間排序的貪婪（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：按起點排序，衝突時丟掉結束較晚的（補充解法）</a></li><li><a href="#s8">過渡：DP</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">轉換目標</a></li><li><a href="#s4">該優先保留哪一個？</a></li><li><a href="#s5">解法一：按結束時間排序的貪婪（核心解法）</a></li><li><a href="#s6">互動 Dry Run：按終點排序 O(n log n)</a></li><li><a href="#s7">解法二：按起點排序，衝突時丟掉結束較晚的（補充解法）</a></li><li><a href="#s8">互動 Dry Run：按起點排序 + 衝突時保留較早結束者</a></li><li><a href="#s9">過渡：DP</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>移除最少數量的區間，使剩下的區間互不重疊。回傳要移除的數量。</p>
@@ -635,7 +635,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">intervals</span><span class="p">)</span> <span class="o">-</span> <span class="n">kept</span>
 </code></pre></figure>
 <p>時間 O(n log n)，空間 O(1)（不計排序）。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：按終點排序 O(n log n)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">按終點排序 O(n log n)</span><span class="dr-n">21 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().eraseOverlapIntervals([[1, 2], [2, 3], [3, 4], [1, 3], [2, 5]])</pre></div>
@@ -663,9 +663,22 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
                 <span class="n">prev_end</span> <span class="o">=</span> <span class="n">b</span>
         <span class="k">return</span> <span class="n">removed</span>
 </code></pre></figure>
-<h3 id="s8">過渡：DP</h3>
+<h3 id="s8">互動 Dry Run：按起點排序 + 衝突時保留較早結束者</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">按起點排序 + 衝突時保留較早結束者</span><span class="dr-n">15 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().eraseOverlapIntervals([[1, 2], [2, 3], [3, 4], [1, 3]])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">eraseOverlapIntervals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">intervals</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">intervals</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="n">removed</span> <span class="o">=</span> <span class="mi">0</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="n">prev_end</span> <span class="o">=</span> <span class="n">intervals</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">intervals</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>            <span class="k">if</span> <span class="n">a</span> <span class="o">&lt;</span> <span class="n">prev_end</span><span class="p">:</span>                  <span class="c1"># 重疊：移除一個</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="n">removed</span> <span class="o">+=</span> <span class="mi">1</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>                <span class="n">prev_end</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">prev_end</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>   <span class="c1"># 保留結束較早的</span></span><span class="ln" data-l="10"><span class="no" aria-hidden="true">10</span>            <span class="k">else</span><span class="p">:</span></span><span class="ln" data-l="11"><span class="no" aria-hidden="true">11</span>                <span class="n">prev_end</span> <span class="o">=</span> <span class="n">b</span></span><span class="ln" data-l="12"><span class="no" aria-hidden="true">12</span>        <span class="k">return</span> <span class="n">removed</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 15 步，輸出 <code>1</code>）。</p><ol><li><span class="dr-k k-decision">決策</span> <small>步驟 7・第 9 行</small> 保留結束較早的那個：prev_end = 2。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 7・第 9 行</small> 兩個重疊的區間只能留一個；留結束較早的，給後面留下最多空間——這個選擇不會比留另一個差。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>按起點排序也可以：衝突時保留終點較小者，等價於按終點排序的貪婪。</li><li>端點相接（a == prev_end）不算重疊。</li><li>O(n log n)。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[{"L":[1,2]},{"L":[1,3]},{"L":[2,3]},{"L":[3,4]}]},[1,"eraseOverlapIntervals",["intervals"],[["intervals",0]]],0,[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",2]]],2,[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",2],["prev_end",4]]],1,3,[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",2],["prev_end",4],["a",6],["b",7]]],[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",6],["prev_end",4],["a",6],["b",7]]],[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",6],["prev_end",4],["a",4],["b",7]]],[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",6],["prev_end",7],["a",4],["b",7]]],4,[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",6],["prev_end",7],["a",7],["b",12]]],[1,"eraseOverlapIntervals",["intervals"],[["intervals",0],["removed",6],["prev_end",12],["a",7],["b",12]]]],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[],"n":[["","按起點排序：[[1, 2], [1, 3], [2, 3], [3, 4]]。"]]},{"l":4,"k":1,"d":1,"s":[3],"h":[]},{"l":5,"k":1,"d":1,"s":[5],"h":[]},{"l":6,"k":1,"d":1,"s":[8],"h":[]},{"l":7,"k":1,"d":1,"s":[8],"h":[],"q":{"q":"[1, 3] 的起點 1 < 前一個的終點 2。要移除一個嗎？","o":["要","不要"],"a":0,"w":"兩者在 [1, 2) 重疊。"}},{"l":8,"k":1,"d":1,"s":[9],"h":[],"n":[["","[1, 3] 與前一個重疊：必須移除其中一個，removed = 1。"]]},{"l":9,"k":1,"d":1,"s":[9],"h":[],"n":[["decision","保留結束較早的那個：prev_end = 2。"],["insight","兩個重疊的區間只能留一個；留結束較早的，給後面留下最多空間——這個選擇不會比留另一個差。"]]},{"l":6,"k":1,"d":1,"s":[10],"h":[]},{"l":7,"k":1,"d":1,"s":[10],"h":[]},{"l":11,"k":1,"d":1,"s":[11],"h":[],"n":[["","不重疊：保留 [2, 3]，prev_end = 3。"]]},{"l":6,"k":1,"d":1,"s":[13],"h":[]},{"l":7,"k":1,"d":1,"s":[13],"h":[]},{"l":11,"k":1,"d":1,"s":[14],"h":[],"n":[["","不重疊：保留 [3, 4]，prev_end = 4。"]]},{"l":6,"k":1,"d":1,"s":[14],"h":[]},{"l":12,"k":1,"d":1,"s":[14],"h":[],"r":6,"n":[["","最少移除 1 個。"]]}],"result":"1","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"按起點排序後逐一檢查：與前一個保留的區間重疊時，一定要移除其中一個——保留結束較早的那個。"}</script>
+</section>
+<h3 id="s9">過渡：DP</h3>
 <p>按起點排序後，<code>dp[i]</code> = 以第 i 個區間為最後一個時最多能保留幾個，<code>dp[i] = 1 + max(dp[j] : end[j] ≤ start[i])</code>。O(n²)，或配合二分 O(n log n)。這是「<strong>加權</strong>區間排程」（每個區間有權重）的正確做法——貪婪只在權重都相同時成立。</p>
-<h2 id="s9">解法比較</h2>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -692,7 +705,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s10">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <ul>
 <li><strong>區間排程 = 按結束時間貪婪</strong>：</li>
 <li>用最少數量的箭引爆氣球（LeetCode 452）：答案 = 最多不重疊區間數（端點相接算重疊）。</li>

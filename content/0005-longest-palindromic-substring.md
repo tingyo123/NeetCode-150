@@ -76,6 +76,27 @@ class Solution:
 
 在字元之間插入分隔符（統一奇偶），利用已知回文的**對稱性**：若 i 在某個已知回文的右半部，則 i 的回文半徑至少是它的鏡像位置的半徑（受限於已知回文的邊界）。每個位置的擴展都從這個下界開始，右邊界只會往右推進，總時間 O(n)。面試中少見，知道其思想即可。
 
+```python solution title="Manacher O(n)"
+class Solution:
+    def longestPalindrome(self, s: str) -> str:
+        t = "#" + "#".join(s) + "#"           # 插入分隔符：奇偶長度的回文都變成奇數長度
+        n = len(t)
+        p = [0] * n                           # p[i]：以 t[i] 為中心的回文半徑 = 原字串中的回文長度
+        center = right = 0                    # 目前右端最遠的回文：中心與右端
+        for i in range(n):
+            if i < right:
+                p[i] = min(right - i, p[2 * center - i])    # 鏡像位置給出的下界
+            while i - p[i] - 1 >= 0 and i + p[i] + 1 < n and t[i - p[i] - 1] == t[i + p[i] + 1]:
+                p[i] += 1                     # 從下界繼續擴展
+            if i + p[i] > right:
+                center, right = i, i + p[i]
+        best = max(range(n), key=lambda i: p[i])
+        start = (best - p[best]) // 2         # 換算回原字串的起點
+        return s[start:start + p[best]]
+```
+
+右端 `right` 只會往右推進，`while` 的每次成功擴展都會推進它，所以總時間 O(n)。
+
 ## 解法比較
 
 | 解法 | 時間 | 空間 | 特點 |

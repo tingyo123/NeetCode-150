@@ -70,6 +70,43 @@ class Solution:
 
 [[0200]] 的併查集版本加上 `size` 陣列：合併時 `size[root] += size[other]`，答案為最大的 size。在需要「動態加入陸地並隨時查詢最大島」時特別有用。
 
+```python solution title="併查集 + 分量大小"
+class Solution:
+    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        parent = list(range(m * n))           # 格子 (r, c) 編號為 r * n + c
+        size = [1] * (m * n)
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]     # 路徑減半
+                x = parent[x]
+            return x
+
+        def union(a, b):
+            ra, rb = find(a), find(b)
+            if ra == rb:
+                return
+            if size[ra] < size[rb]:
+                ra, rb = rb, ra
+            parent[rb] = ra                   # 小的接到大的底下
+            size[ra] += size[rb]              # 分量大小跟著合併
+
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == 1:
+                    if r + 1 < m and grid[r + 1][c] == 1:
+                        union(r * n + c, (r + 1) * n + c)
+                    if c + 1 < n and grid[r][c + 1] == 1:
+                        union(r * n + c, r * n + c + 1)
+        best = 0
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == 1:
+                    best = max(best, size[find(r * n + c)])
+        return best
+```
+
 ## 知識遷移
 
 - **分量統計**：島嶼周長（LeetCode 463：每塊陸地貢獻 4，減去相鄰陸地對的 2）、封閉島嶼數（LeetCode 1254：不碰邊界的島）、[[0130]]。

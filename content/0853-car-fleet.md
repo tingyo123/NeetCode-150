@@ -71,6 +71,17 @@ class Solution:
 
 NeetCode 的寫法是近到遠掃描，每輛車都把時間推入堆疊，若新推入的時間 ≤ 次頂（前方車隊），就把它彈掉（併入前方車隊）。這等同於上面的「堆疊只保留嚴格遞增的領頭時間」——堆疊中的時間從底到頂嚴格遞增，是一個**單調堆疊**，與 [[0739]] 同構。由於只需要和最近的領頭比較，堆疊可以壓縮成一個變數。
 
+```python solution title="單調堆疊寫法"
+class Solution:
+    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+        stack = []                            # 各車隊領頭的到達時間（由底到頂嚴格遞增）
+        for p, s in sorted(zip(position, speed), reverse=True):   # 由近到遠
+            stack.append((target - p) / s)
+            if len(stack) >= 2 and stack[-1] <= stack[-2]:
+                stack.pop()                   # 會追上前方車隊：併入，不成為新車隊
+        return len(stack)
+```
+
 ## 知識遷移
 
 - **化繁為簡：找出決定結果的單一量**。複雜的追車物理被化簡為「抵達時間」的比較，與 [[0011]] 中把容器化簡為「寬 × 短板」相似。

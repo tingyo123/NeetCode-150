@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位彈出與推入</a></li><li><a href="#s4">溢位必須在發生之前檢查</a></li><li><a href="#s5">Python 的負數陷阱</a></li><li><a href="#s6">解法一：符號分離 + 事前檢查溢位（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">補充：字串反轉</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位彈出與推入</a></li><li><a href="#s4">溢位必須在發生之前檢查</a></li><li><a href="#s5">Python 的負數陷阱</a></li><li><a href="#s6">解法一：符號分離 + 事前檢查溢位（核心解法）</a></li><li><a href="#s7">互動 Dry Run：逐位反轉 + 溢位檢查</a></li><li><a href="#s8">補充：字串反轉</a></li><li><a href="#s9">互動 Dry Run：字串反轉（Python 寫法）</a></li></ol></li><li><a href="#s10">知識遷移</a></li></ol></nav>
     <div class="side-h">Bit Manipulation（7 題）</div>
     <ul class="catlist"><li><a href="0136-single-number.html"><span class="n">136</span><span>Single Number</span></a></li><li><a href="0191-number-of-1-bits.html"><span class="n">191</span><span>Number of 1 Bits</span></a></li><li><a href="0338-counting-bits.html"><span class="n">338</span><span>Counting Bits</span></a></li><li><a href="0190-reverse-bits.html"><span class="n">190</span><span>Reverse Bits</span></a></li><li><a href="0268-missing-number.html"><span class="n">268</span><span>Missing Number</span></a></li><li><a href="0371-sum-of-two-integers.html"><span class="n">371</span><span>Sum of Two Integers</span></a></li><li><a href="0007-reverse-integer.html" aria-current="page"><span class="n">7</span><span>Reverse Integer</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　逐位彈出最後一位、推入結果；關鍵是在「推入之前」判斷 res·10 + digit 是否會超出 32 位元範圍。Python 要特別處理負數的取餘與整除方向。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位彈出與推入</a></li><li><a href="#s4">溢位必須在發生之前檢查</a></li><li><a href="#s5">Python 的負數陷阱</a></li><li><a href="#s6">解法一：符號分離 + 事前檢查溢位（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">補充：字串反轉</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位彈出與推入</a></li><li><a href="#s4">溢位必須在發生之前檢查</a></li><li><a href="#s5">Python 的負數陷阱</a></li><li><a href="#s6">解法一：符號分離 + 事前檢查溢位（核心解法）</a></li><li><a href="#s7">互動 Dry Run：逐位反轉 + 溢位檢查</a></li><li><a href="#s8">補充：字串反轉</a></li><li><a href="#s9">互動 Dry Run：字串反轉（Python 寫法）</a></li></ol></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>反轉 32 位元有號整數 x 的十進位數字。若反轉後超出 <code>[−2³¹, 2³¹ − 1]</code>，回傳 0。<strong>假設環境不能儲存 64 位元整數</strong>。</p>
@@ -638,7 +638,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </code></pre></figure>
 <p><strong>實際上會發生 <code>res == limit // 10</code> 的邊界嗎？</strong> 輸入本身在 32 位元內，若反轉後的前九位等於 214748364，原數的最高位只能是 1 或 2（輸入最多 10 位、且 ≤ 2147483647），所以最後推入的 digit ≤ 2，不會觸發第二個條件。但寫出完整的檢查是好習慣，也讓函式對任何輸入都正確。</p>
 <p>時間 O(log₁₀ |x|)，空間 O(1)。</p>
-<h3 id="s7">互動 Dry Run</h3>
+<h3 id="s7">互動 Dry Run：逐位反轉 + 溢位檢查</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">逐位反轉 + 溢位檢查</span><span class="dr-n">55 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().reverse(1534236469)</pre></div>
@@ -659,7 +659,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="n">r</span> <span class="o">=</span> <span class="n">sign</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">r</span> <span class="k">if</span> <span class="o">-</span><span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">&lt;=</span> <span class="n">r</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">0</span>
 </code></pre></figure>
-<h2 id="s9">知識遷移</h2>
+<h3 id="s9">互動 Dry Run：字串反轉（Python 寫法）</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">字串反轉（Python 寫法）</span><span class="dr-n">3 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().reverse(-120)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">reverse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">sign</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="n">r</span> <span class="o">=</span> <span class="n">sign</span> <span class="o">*</span> <span class="nb">int</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">))[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="k">return</span> <span class="n">r</span> <span class="k">if</span> <span class="o">-</span><span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">&lt;=</span> <span class="n">r</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="o">**</span><span class="mi">31</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">else</span> <span class="mi">0</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 3 步，輸出 <code>-21</code>）。</p><ol><li><span class="dr-k k-insight">關鍵</span> <small>步驟 2・第 4 行</small> 先取絕對值再反轉：避免負號被翻到尾端。</li><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 3・第 5 行</small> Python 整數不會溢位：題目要求「超出 32 位元就回傳 0」，必須自己檢查。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 3・第 5 行</small> 回傳 -21。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>字串反轉最簡潔，但不符合「不能使用 64 位元整數」的精神。</li><li>負號與結尾的 0 都要處理：取絕對值、int() 自動去前導 0。</li><li>嚴格的 32 位元環境要在每一步乘 10 之前檢查溢位。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[-120,-1,[1,"reverse",["x"],[["x",0],["sign",1]]],-21,[1,"reverse",["x"],[["x",0],["sign",1],["r",3]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"n":[["","x = -120：符號 -1。"]]},{"l":4,"k":1,"d":1,"s":[4],"h":[],"n":[["","'120' 反轉成 '021'，int() 去掉開頭的 0，加回符號：r = -21。"],["insight","先取絕對值再反轉：避免負號被翻到尾端。"]]},{"l":5,"k":1,"d":1,"s":[4],"h":[],"r":3,"n":[["pitfall","Python 整數不會溢位：題目要求「超出 32 位元就回傳 0」，必須自己檢查。"],["decision","回傳 -21。"]],"q":{"q":"r = -21，在 32 位元範圍 [−2³¹, 2³¹ − 1] 內嗎？","o":["在","不在"],"a":0,"w":"−21 遠小於範圍的邊界。"}}],"result":"-21","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"Python 的寫法：取絕對值轉成字串反轉，再轉回整數、加回符號。Python 整數不會溢位，所以最後要自己檢查 32 位元範圍。"}</script>
+</section>
+<h2 id="s10">知識遷移</h2>
 <ul>
 <li><strong>溢位的事前檢查</strong>：字串轉整數（LeetCode 8，atoi）用完全相同的條件；任何「累積乘以 10 再加上一位數」的過程都要注意。</li>
 <li><strong>逐位處理</strong>：回文數（LeetCode 9，只反轉一半避免溢位）、<a href="../18-Math-and-Geometry/0202-happy-number.html">202. Happy Number</a>（數位平方和）、<a href="../18-Math-and-Geometry/0066-plus-one.html">66. Plus One</a>（逐位加一）。</li>

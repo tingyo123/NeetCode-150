@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">貪婪為什麼不行</a></li><li><a href="#s4">對最後一間做決策</a></li><li><a href="#s5">解法一：滾動變數（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：兩個狀態（補充寫法：更顯式）</a></li><li><a href="#s8">過渡：記憶化遞迴</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">貪婪為什麼不行</a></li><li><a href="#s4">對最後一間做決策</a></li><li><a href="#s5">解法一：滾動變數（核心解法）</a></li><li><a href="#s6">互動 Dry Run：DP O(1) 空間</a></li><li><a href="#s7">解法二：兩個狀態（補充寫法：更顯式）</a></li><li><a href="#s8">互動 Dry Run：take / skip 兩狀態</a></li><li><a href="#s9">過渡：記憶化遞迴</a></li></ol></li><li><a href="#s10">知識遷移</a></li></ol></nav>
     <div class="side-h">1-D Dynamic Programming（12 題）</div>
     <ul class="catlist"><li><a href="0070-climbing-stairs.html"><span class="n">70</span><span>Climbing Stairs</span></a></li><li><a href="0746-min-cost-climbing-stairs.html"><span class="n">746</span><span>Min Cost Climbing Stairs</span></a></li><li><a href="0198-house-robber.html" aria-current="page"><span class="n">198</span><span>House Robber</span></a></li><li><a href="0213-house-robber-ii.html"><span class="n">213</span><span>House Robber II</span></a></li><li><a href="0005-longest-palindromic-substring.html"><span class="n">5</span><span>Longest Palindromic Substring</span></a></li><li><a href="0647-palindromic-substrings.html"><span class="n">647</span><span>Palindromic Substrings</span></a></li><li><a href="0091-decode-ways.html"><span class="n">91</span><span>Decode Ways</span></a></li><li><a href="0322-coin-change.html"><span class="n">322</span><span>Coin Change</span></a></li><li><a href="0152-maximum-product-subarray.html"><span class="n">152</span><span>Maximum Product Subarray</span></a></li><li><a href="0139-word-break.html"><span class="n">139</span><span>Word Break</span></a></li><li><a href="0300-longest-increasing-subsequence.html"><span class="n">300</span><span>Longest Increasing Subsequence</span></a></li><li><a href="0416-partition-equal-subset-sum.html"><span class="n">416</span><span>Partition Equal Subset Sum</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　對第 i 間房子只有兩種選擇：不搶（答案同前 i−1 間）、搶（不能動第 i−1 間，答案為前 i−2 間 + nums[i]），取較大者；只依賴前兩項。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">貪婪為什麼不行</a></li><li><a href="#s4">對最後一間做決策</a></li><li><a href="#s5">解法一：滾動變數（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：兩個狀態（補充寫法：更顯式）</a></li><li><a href="#s8">過渡：記憶化遞迴</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">貪婪為什麼不行</a></li><li><a href="#s4">對最後一間做決策</a></li><li><a href="#s5">解法一：滾動變數（核心解法）</a></li><li><a href="#s6">互動 Dry Run：DP O(1) 空間</a></li><li><a href="#s7">解法二：兩個狀態（補充寫法：更顯式）</a></li><li><a href="#s8">互動 Dry Run：take / skip 兩狀態</a></li><li><a href="#s9">過渡：記憶化遞迴</a></li></ol></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>一排房子，<code>nums[i]</code> 是第 i 間的金額。<strong>不能搶相鄰的兩間</strong>，求能搶到的最大金額。</p>
@@ -626,7 +626,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">prev1</span>
 </code></pre></figure>
 <p>用「空前綴」作為基底，省去 n = 1、n = 2 的特判。時間 O(n)，空間 O(1)。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：DP O(1) 空間</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">DP O(1) 空間</span><span class="dr-n">13 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().rob([2, 7, 9, 3, 1])</pre></div>
@@ -653,9 +653,22 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">take</span><span class="p">,</span> <span class="n">skip</span><span class="p">)</span>
 </code></pre></figure>
 <p>這種寫法在狀態更多時（例如 <a href="../14-2-D-Dynamic-Programming/0309-best-time-to-buy-and-sell-stock-with-cooldown.html">309. Best Time to Buy and Sell Stock with Cooldown</a> 的冷凍期）更容易擴展：<strong>明確列出每個狀態的意義與轉移</strong>。</p>
-<h3 id="s8">過渡：記憶化遞迴</h3>
+<h3 id="s8">互動 Dry Run：take / skip 兩狀態</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">take / skip 兩狀態</span><span class="dr-n">13 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().rob([2, 7, 9, 3, 1])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">rob</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">take</span><span class="p">,</span> <span class="n">skip</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">:</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="n">take</span><span class="p">,</span> <span class="n">skip</span> <span class="o">=</span> <span class="n">skip</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">take</span><span class="p">,</span> <span class="n">skip</span><span class="p">)</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">take</span><span class="p">,</span> <span class="n">skip</span><span class="p">)</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 13 步，輸出 <code>12</code>）。</p><ol><li><span class="dr-k k-insight">關鍵</span> <small>步驟 1・第 3 行</small> 兩個狀態取代 dp 陣列：只需記住「上一間搶了」與「上一間沒搶」的最佳值。</li><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 3・第 5 行</small> 必須同時賦值：新的 take 用<b>舊的</b> skip、新的 skip 用舊的 take；分成兩行會用到剛更新的值。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 13・第 6 行</small> max(take, skip) = 12。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>狀態機 DP：take / skip 兩個狀態，轉移 take&#x27; = skip + x、skip&#x27; = max(take, skip)。</li><li>元組同時賦值保證用的是舊值。</li><li>O(n) 時間、O(1) 空間。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[2,7,9,3,1]},0,[1,"rob",["nums"],[["nums",0],["take",1],["skip",1]]],2,[1,"rob",["nums"],[["nums",0],["take",1],["skip",1],["x",3]]],[1,"rob",["nums"],[["nums",0],["take",3],["skip",1],["x",3]]],7,[1,"rob",["nums"],[["nums",0],["take",3],["skip",1],["x",6]]],[1,"rob",["nums"],[["nums",0],["take",6],["skip",3],["x",6]]],9,[1,"rob",["nums"],[["nums",0],["take",6],["skip",3],["x",9]]],11,[1,"rob",["nums"],[["nums",0],["take",11],["skip",6],["x",9]]],3,[1,"rob",["nums"],[["nums",0],["take",11],["skip",6],["x",13]]],10,[1,"rob",["nums"],[["nums",0],["take",15],["skip",11],["x",13]]],1,[1,"rob",["nums"],[["nums",0],["take",15],["skip",11],["x",17]]],12,[1,"rob",["nums"],[["nums",0],["take",19],["skip",11],["x",17]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"n":[["insight","兩個狀態取代 dp 陣列：只需記住「上一間搶了」與「上一間沒搶」的最佳值。"]]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[5],"h":[],"n":[["","x = 2：take（搶這間）= 2，skip（不搶）= 0。"],["pitfall","必須同時賦值：新的 take 用**舊的** skip、新的 skip 用舊的 take；分成兩行會用到剛更新的值。"]]},{"l":4,"k":1,"d":1,"s":[7],"h":[]},{"l":5,"k":1,"d":1,"s":[8],"h":[],"n":[["","x = 7：take（搶這間）= 7，skip（不搶）= 2。"]]},{"l":4,"k":1,"d":1,"s":[10],"h":[]},{"l":5,"k":1,"d":1,"s":[12],"h":[],"n":[["","x = 9：take（搶這間）= 11，skip（不搶）= 7。"]],"q":{"q":"上一輪 take = 7、skip = 2。搶 9 這間之後 take 是？","o":["9","11","16"],"a":1,"w":"搶這間代表上一間沒搶：2 + 9 = 11。"}},{"l":4,"k":1,"d":1,"s":[14],"h":[]},{"l":5,"k":1,"d":1,"s":[16],"h":[],"n":[["","x = 3：take（搶這間）= 10，skip（不搶）= 11。"]]},{"l":4,"k":1,"d":1,"s":[18],"h":[]},{"l":5,"k":1,"d":1,"s":[20],"h":[],"n":[["","x = 1：take（搶這間）= 12，skip（不搶）= 11。"]]},{"l":4,"k":1,"d":1,"s":[20],"h":[]},{"l":6,"k":1,"d":1,"s":[20],"h":[],"r":19,"n":[["decision","max(take, skip) = 12。"]]}],"result":"12","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"每間房子結束後只需要兩個數：take = 搶了這一間的最佳值，skip = 沒搶這一間的最佳值。"}</script>
+</section>
+<h3 id="s9">過渡：記憶化遞迴</h3>
 <p><code>best(i) = max(best(i+1), nums[i] + best(i+2))</code>，從前往後決策。思路相同，只是方向與實作方式不同。</p>
-<h2 id="s9">知識遷移</h2>
+<h2 id="s10">知識遷移</h2>
 <ul>
 <li><strong>選 / 不選 + 相鄰限制</strong>：</li>
 <li><a href="0213-house-robber-ii.html">213. House Robber II</a>：房子圍成環——首尾不能同時搶，拆成兩個線性問題。</li>

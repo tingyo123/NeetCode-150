@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位檢查</a></li><li><a href="#s4">跳過所有的 0：n &amp; (n − 1)</a></li><li><a href="#s5">解法一：Brian Kernighan（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：逐位檢查（補充解法）</a></li><li><a href="#s8">補充：內建與查表</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位檢查</a></li><li><a href="#s4">跳過所有的 0：n &amp; (n − 1)</a></li><li><a href="#s5">解法一：Brian Kernighan（核心解法）</a></li><li><a href="#s6">互動 Dry Run：n &amp; (n − 1)</a></li><li><a href="#s7">解法二：逐位檢查（補充解法）</a></li><li><a href="#s8">互動 Dry Run：逐位右移</a></li><li><a href="#s9">補充：內建與查表</a></li><li><a href="#s10">互動 Dry Run：內建 bit_count</a></li></ol></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Bit Manipulation（7 題）</div>
     <ul class="catlist"><li><a href="0136-single-number.html"><span class="n">136</span><span>Single Number</span></a></li><li><a href="0191-number-of-1-bits.html" aria-current="page"><span class="n">191</span><span>Number of 1 Bits</span></a></li><li><a href="0338-counting-bits.html"><span class="n">338</span><span>Counting Bits</span></a></li><li><a href="0190-reverse-bits.html"><span class="n">190</span><span>Reverse Bits</span></a></li><li><a href="0268-missing-number.html"><span class="n">268</span><span>Missing Number</span></a></li><li><a href="0371-sum-of-two-integers.html"><span class="n">371</span><span>Sum of Two Integers</span></a></li><li><a href="0007-reverse-integer.html"><span class="n">7</span><span>Reverse Integer</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　逐位檢查需要 32 次；n &amp; (n − 1) 會清除最低位的 1，所以只需迴圈「1 的個數」次（Brian Kernighan 演算法）。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位檢查</a></li><li><a href="#s4">跳過所有的 0：n &amp; (n − 1)</a></li><li><a href="#s5">解法一：Brian Kernighan（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：逐位檢查（補充解法）</a></li><li><a href="#s8">補充：內建與查表</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐位檢查</a></li><li><a href="#s4">跳過所有的 0：n &amp; (n − 1)</a></li><li><a href="#s5">解法一：Brian Kernighan（核心解法）</a></li><li><a href="#s6">互動 Dry Run：n &amp; (n − 1)</a></li><li><a href="#s7">解法二：逐位檢查（補充解法）</a></li><li><a href="#s8">互動 Dry Run：逐位右移</a></li><li><a href="#s9">補充：內建與查表</a></li><li><a href="#s10">互動 Dry Run：內建 bit_count</a></li></ol></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>回傳正整數 n 的二進位表示中 <code>1</code> 的個數（漢明重量，Hamming weight / popcount）。</p>
@@ -628,7 +628,7 @@ n &amp; (n−1) = 1011 0000    ← 最低位的 1 被清除，其他不變
         <span class="k">return</span> <span class="n">count</span>
 </code></pre></figure>
 <p>時間 O(k)，k 為 1 的個數（≤ 31）；空間 O(1)。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：n &amp; (n − 1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">n &amp; (n − 1)</span><span class="dr-n">12 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().hammingWeight(44)   # 44 = 0b101100</pre></div>
@@ -650,7 +650,20 @@ n &amp; (n−1) = 1011 0000    ← 最低位的 1 被清除，其他不變
             <span class="n">n</span> <span class="o">&gt;&gt;=</span> <span class="mi">1</span>
         <span class="k">return</span> <span class="n">count</span>
 </code></pre></figure>
-<h3 id="s8">補充：內建與查表</h3>
+<h3 id="s8">互動 Dry Run：逐位右移</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">逐位右移</span><span class="dr-n">15 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().hammingWeight(11)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">hammingWeight</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">while</span> <span class="n">n</span><span class="p">:</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="n">count</span> <span class="o">+=</span> <span class="n">n</span> <span class="o">&amp;</span> <span class="mi">1</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>            <span class="n">n</span> <span class="o">&gt;&gt;=</span> <span class="mi">1</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>        <span class="k">return</span> <span class="n">count</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 15 步，輸出 <code>3</code>）。</p><ol><li><span class="dr-k k-insight">關鍵</span> <small>步驟 4・第 6 行</small> 迴圈次數 = 最高位的位置（最多 32 次），與 1 的個數無關；n &amp; (n − 1) 則只跑「1 的個數」次。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 15・第 7 行</small> 共 3 個 1。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>逐位檢查：<code>n &amp; 1</code> 取最低位、<code>n &gt;&gt;= 1</code> 丟掉它。</li><li>迴圈次數由最高位決定。</li><li>Brian Kernighan 的 n &amp; (n − 1) 只看 1 的位元，更快。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[11,0,[1,"hammingWeight",["n"],[["n",0],["count",1]]],1,[1,"hammingWeight",["n"],[["n",0],["count",3]]],5,[1,"hammingWeight",["n"],[["n",5],["count",3]]],2,[1,"hammingWeight",["n"],[["n",5],["count",7]]],[1,"hammingWeight",["n"],[["n",7],["count",7]]],[1,"hammingWeight",["n"],[["n",3],["count",7]]],3,[1,"hammingWeight",["n"],[["n",3],["count",11]]],[1,"hammingWeight",["n"],[["n",1],["count",11]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[]},{"l":4,"k":1,"d":1,"s":[2],"h":[]},{"l":5,"k":1,"d":1,"s":[4],"h":[],"n":[["","n = 11（0b1011），最低位 1，count = 1。"]]},{"l":6,"k":1,"d":1,"s":[6],"h":[],"n":[["","右移一位：n = 5。"],["insight","迴圈次數 = 最高位的位置（最多 32 次），與 1 的個數無關；n & (n − 1) 則只跑「1 的個數」次。"]]},{"l":4,"k":1,"d":1,"s":[6],"h":[]},{"l":5,"k":1,"d":1,"s":[8],"h":[],"n":[["","n = 5（0b101），最低位 1，count = 2。"]]},{"l":6,"k":1,"d":1,"s":[9],"h":[],"n":[["","右移一位：n = 2。"]]},{"l":4,"k":1,"d":1,"s":[9],"h":[]},{"l":5,"k":1,"d":1,"s":[9],"h":[],"n":[["","n = 2（0b10），最低位 0，count = 2。"]],"q":{"q":"n = 2（0b10），最低位是？","o":["0","1"],"a":0,"w":"11 = 1011₂，右移兩次後是 10₂。"}},{"l":6,"k":1,"d":1,"s":[10],"h":[],"n":[["","右移一位：n = 1。"]]},{"l":4,"k":1,"d":1,"s":[10],"h":[]},{"l":5,"k":1,"d":1,"s":[12],"h":[],"n":[["","n = 1（0b1），最低位 1，count = 3。"]]},{"l":6,"k":1,"d":1,"s":[13],"h":[],"n":[["","右移一位：n = 0。"]]},{"l":4,"k":1,"d":1,"s":[13],"h":[]},{"l":7,"k":1,"d":1,"s":[13],"h":[],"r":11,"n":[["decision","共 3 個 1。"]]}],"result":"3","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"每次看最低位是不是 1，然後右移一位，直到 n 變成 0。"}</script>
+</section>
+<h3 id="s9">補充：內建與查表</h3>
 <ul>
 <li>Python 3.10+：<code>n.bit_count()</code>；或 <code>bin(n).count("1")</code>。</li>
 <li>查表法：預先計算 0–255 的 popcount，把 32 位元拆成 4 個位元組查表相加。</li>
@@ -660,7 +673,20 @@ n &amp; (n−1) = 1011 0000    ← 最低位的 1 被清除，其他不變
     <span class="k">def</span><span class="w"> </span><span class="nf">hammingWeight</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">bin</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"1"</span><span class="p">)</span>
 </code></pre></figure>
-<h2 id="s9">知識遷移</h2>
+<h3 id="s10">互動 Dry Run：內建 bit_count</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">內建 bit_count</span><span class="dr-n">1 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().hammingWeight(11)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">hammingWeight</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="k">return</span> <span class="nb">bin</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"1"</span><span class="p">)</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 1 步，輸出 <code>3</code>）。</p><ol><li><span class="dr-k k-decision">決策</span> <small>步驟 1・第 3 行</small> bin(11) = &#x27;0b1011&#x27;，數 &#x27;1&#x27; → 3。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 1・第 3 行</small> Python 3.10 起也可以直接用 <code>n.bit_count()</code>；面試時仍要能說出位元運算的做法。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li><code>bin(n).count(&#x27;1&#x27;)</code>：簡潔，實務上很常用。</li><li><code>int.bit_count()</code>（3.10+）是最直接的內建方法。</li><li>面試題通常期待你寫出 n &amp; (n − 1) 或逐位檢查。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[11,[1,"hammingWeight",["n"],[["n",0]]],3],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[],"r":2,"n":[["decision","bin(11) = '0b1011'，數 '1' → 3。"],["insight","Python 3.10 起也可以直接用 `n.bit_count()`；面試時仍要能說出位元運算的做法。"]],"q":{"q":"bin(11) = '0b1011'。其中有幾個 '1'？","o":["2","3","4"],"a":1,"w":"1011 有三個 1。"}}],"result":"3","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"Python 的寫法：轉成二進位字串，數 '1' 的個數。"}</script>
+</section>
+<h2 id="s11">知識遷移</h2>
 <p><strong><code>n &amp; (n − 1)</code> 與 <code>n &amp; −n</code> 是兩個最常用的位元技巧</strong>：</p>
 <div class="tw"><table>
 <thead>

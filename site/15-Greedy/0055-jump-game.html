@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">DP 的想法</a></li><li><a href="#s4">可達集合的結構</a></li><li><a href="#s5">解法一：最遠可達位置（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：從終點往回推（補充解法）</a></li><li><a href="#s8">過渡：O(n²) DP</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">DP 的想法</a></li><li><a href="#s4">可達集合的結構</a></li><li><a href="#s5">解法一：最遠可達位置（核心解法）</a></li><li><a href="#s6">互動 Dry Run：貪婪 O(n) / O(1)</a></li><li><a href="#s7">解法二：從終點往回推（補充解法）</a></li><li><a href="#s8">互動 Dry Run：反向更新目標</a></li><li><a href="#s9">過渡：O(n²) DP</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Greedy（8 題）</div>
     <ul class="catlist"><li><a href="0053-maximum-subarray.html"><span class="n">53</span><span>Maximum Subarray</span></a></li><li><a href="0055-jump-game.html" aria-current="page"><span class="n">55</span><span>Jump Game</span></a></li><li><a href="0045-jump-game-ii.html"><span class="n">45</span><span>Jump Game II</span></a></li><li><a href="0134-gas-station.html"><span class="n">134</span><span>Gas Station</span></a></li><li><a href="0846-hand-of-straights.html"><span class="n">846</span><span>Hand of Straights</span></a></li><li><a href="1899-merge-triplets-to-form-target-triplet.html"><span class="n">1899</span><span>Merge Triplets to Form Target Triplet</span></a></li><li><a href="0763-partition-labels.html"><span class="n">763</span><span>Partition Labels</span></a></li><li><a href="0678-valid-parenthesis-string.html"><span class="n">678</span><span>Valid Parenthesis String</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　能到達的位置一定是一段從 0 開始的連續前綴；只要維護「目前最遠可達位置」，掃描時若某個 i 超出它就卡住了，否則用 i + nums[i] 擴展。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">DP 的想法</a></li><li><a href="#s4">可達集合的結構</a></li><li><a href="#s5">解法一：最遠可達位置（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：從終點往回推（補充解法）</a></li><li><a href="#s8">過渡：O(n²) DP</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">DP 的想法</a></li><li><a href="#s4">可達集合的結構</a></li><li><a href="#s5">解法一：最遠可達位置（核心解法）</a></li><li><a href="#s6">互動 Dry Run：貪婪 O(n) / O(1)</a></li><li><a href="#s7">解法二：從終點往回推（補充解法）</a></li><li><a href="#s8">互動 Dry Run：反向更新目標</a></li><li><a href="#s9">過渡：O(n²) DP</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>從索引 0 出發，<code>nums[i]</code> 是在位置 i 時<strong>最多</strong>可以往前跳的步數。判斷能否到達最後一個索引。</p>
@@ -633,7 +633,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="kc">True</span>
 </code></pre></figure>
 <p>時間 O(n)，空間 O(1)。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：貪婪 O(n) / O(1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">貪婪 O(n) / O(1)</span><span class="dr-n">20 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().canJump([3, 2, 1, 0, 4])</pre></div>
@@ -657,7 +657,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">goal</span> <span class="o">==</span> <span class="mi">0</span>
 </code></pre></figure>
 <p>正確性：位置 i 是「好位置」⇔ 從 i 能跳到某個好位置。從 i 能到達的是區間 <code>[i, i + nums[i]]</code>，而 goal 是 i 右側最近的好位置，所以 i 是好位置 ⇔ <code>i + nums[i] ≥ goal</code>。這個「從終點往回推」的視角與 <a href="0134-gas-station.html">134. Gas Station</a> 找起點的方式相似。</p>
-<h3 id="s8">過渡：O(n²) DP</h3>
+<h3 id="s8">互動 Dry Run：反向更新目標</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">反向更新目標</span><span class="dr-n">13 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().canJump([2, 0, 2, 0, 1])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">canJump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">goal</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">goal</span><span class="p">:</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>                <span class="n">goal</span> <span class="o">=</span> <span class="n">i</span>                         <span class="c1"># 能到 i 就能到終點</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>        <span class="k">return</span> <span class="n">goal</span> <span class="o">==</span> <span class="mi">0</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 13 步，輸出 <code>True</code>）。</p><ol><li><span class="dr-k k-decision">決策</span> <small>步驟 6・第 6 行</small> 能到 2 就能到終點：目標往左移到 2。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 6・第 6 行</small> 「能到終點」的位置可以只用最左的那個代表：只要能到它，就能接力到終點。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 11・第 6 行</small> 能到 0 就能到終點：目標往左移到 0。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>反向貪婪：目標 goal 從終點往左推。</li><li>goal 推到 0 代表起點能到終點。</li><li>O(n)、O(1)；與「維護最遠可達位置」是同一件事的兩個方向。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[2,0,2,0,1]},4,[1,"canJump",["nums"],[["nums",0],["goal",1]]],3,[1,"canJump",["nums"],[["nums",0],["goal",1],["i",3]]],2,[1,"canJump",["nums"],[["nums",0],["goal",1],["i",5]]],[1,"canJump",["nums"],[["nums",0],["goal",5],["i",5]]],1,[1,"canJump",["nums"],[["nums",0],["goal",5],["i",8]]],0,[1,"canJump",["nums"],[["nums",0],["goal",5],["i",10]]],[1,"canJump",["nums"],[["nums",0],["goal",10],["i",10]]],true],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[4],"h":[],"n":[["","從 3 最遠到 3，目標 4：到不了。"]]},{"l":4,"k":1,"d":1,"s":[6],"h":[]},{"l":5,"k":1,"d":1,"s":[6],"h":[],"n":[["","從 2 最遠到 4，目標 4：到得了。"]]},{"l":6,"k":1,"d":1,"s":[7],"h":[],"n":[["decision","能到 2 就能到終點：目標往左移到 2。"],["insight","「能到終點」的位置可以只用最左的那個代表：只要能到它，就能接力到終點。"]]},{"l":4,"k":1,"d":1,"s":[9],"h":[]},{"l":5,"k":1,"d":1,"s":[9],"h":[],"n":[["","從 1 最遠到 1，目標 2：到不了。"]],"q":{"q":"位置 1 最遠跳到 1，目標是 2。到得了嗎？","o":["到得了","到不了"],"a":1,"w":"nums[1] = 0：原地不動。"}},{"l":4,"k":1,"d":1,"s":[11],"h":[]},{"l":5,"k":1,"d":1,"s":[11],"h":[],"n":[["","從 0 最遠到 2，目標 2：到得了。"]]},{"l":6,"k":1,"d":1,"s":[12],"h":[],"n":[["decision","能到 0 就能到終點：目標往左移到 0。"]]},{"l":4,"k":1,"d":1,"s":[12],"h":[]},{"l":7,"k":1,"d":1,"s":[12],"h":[],"r":13,"n":[["","目標移到了 0 → True。"]]}],"result":"True","view":{"nums":{"ptr":["i","goal"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"從終點往回看：維護「目前最左邊、能接力到終點的位置」goal。若從 i 跳得到 goal，i 就成為新的 goal。"}</script>
+</section>
+<h3 id="s9">過渡：O(n²) DP</h3>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">DP O(n²)（對照用）</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">canJump</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
         <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
@@ -670,7 +683,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
                 <span class="n">can</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">return</span> <span class="n">can</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 </code></pre></figure>
-<h2 id="s9">解法比較</h2>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -697,7 +710,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s10">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <ul>
 <li><strong>貪婪 = 發現狀態可以被壓縮</strong>：DP 的 n 個布林值被壓縮成一個數字 <code>reach</code>，因為它們有「前綴」結構。</li>
 <li><a href="0045-jump-game-ii.html">45. Jump Game II</a>：求最少跳躍次數——在「最遠可達」上加入分層（BFS 的視角）。</li>

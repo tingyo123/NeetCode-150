@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">先生成全部再過濾？</a></li><li><a href="#s4">有效性的前綴條件</a></li><li><a href="#s5">解法一：回溯（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">解法二：依「第一個 ( 的配對位置」分解（補充解法）</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">先生成全部再過濾？</a></li><li><a href="#s4">有效性的前綴條件</a></li><li><a href="#s5">解法一：回溯（核心解法）</a></li><li><a href="#s7">互動 Dry Run：計數約束回溯</a></li><li><a href="#s8">解法二：依「第一個 ( 的配對位置」分解（補充解法）</a></li><li><a href="#s9">互動 Dry Run：遞迴分解 + 記憶化</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Backtracking（10 題）</div>
     <ul class="catlist"><li><a href="0078-subsets.html"><span class="n">78</span><span>Subsets</span></a></li><li><a href="0039-combination-sum.html"><span class="n">39</span><span>Combination Sum</span></a></li><li><a href="0040-combination-sum-ii.html"><span class="n">40</span><span>Combination Sum II</span></a></li><li><a href="0046-permutations.html"><span class="n">46</span><span>Permutations</span></a></li><li><a href="0090-subsets-ii.html"><span class="n">90</span><span>Subsets II</span></a></li><li><a href="0022-generate-parentheses.html" aria-current="page"><span class="n">22</span><span>Generate Parentheses</span></a></li><li><a href="0079-word-search.html"><span class="n">79</span><span>Word Search</span></a></li><li><a href="0131-palindrome-partitioning.html"><span class="n">131</span><span>Palindrome Partitioning</span></a></li><li><a href="0017-letter-combinations-of-a-phone-number.html"><span class="n">17</span><span>Letter Combinations of a Phone Number</span></a></li><li><a href="0051-n-queens.html"><span class="n">51</span><span>N-Queens</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　一個括號字串有效 ⇔ 任何前綴中右括號都不多於左括號、且總數各為 n；回溯時只在「左括號還有剩」時放左、「右括號少於左括號」時放右，每條路徑都必然有效。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">先生成全部再過濾？</a></li><li><a href="#s4">有效性的前綴條件</a></li><li><a href="#s5">解法一：回溯（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">解法二：依「第一個 ( 的配對位置」分解（補充解法）</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">先生成全部再過濾？</a></li><li><a href="#s4">有效性的前綴條件</a></li><li><a href="#s5">解法一：回溯（核心解法）</a></li><li><a href="#s7">互動 Dry Run：計數約束回溯</a></li><li><a href="#s8">解法二：依「第一個 ( 的配對位置」分解（補充解法）</a></li><li><a href="#s9">互動 Dry Run：遞迴分解 + 記憶化</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>給定 <code>n</code> 對括號，生成所有<strong>有效</strong>的括號組合。</p>
@@ -644,7 +644,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </code></pre></figure>
 <h4 id="s6">複雜度</h4>
 <p>答案數是第 n 個卡特蘭數 <code>Cₙ = C(2n, n)/(n+1)</code>，漸近約 <code>4ⁿ / (n^1.5 √π)</code>。因為不會走進死路，搜尋樹的節點數與輸出量同階，時間 O(Cₙ · n)（每個答案建構字串 O(n)）。空間 O(n)。</p>
-<h3 id="s7">互動 Dry Run</h3>
+<h3 id="s7">互動 Dry Run：計數約束回溯</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">計數約束回溯</span><span class="dr-n">57 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().generateParenthesis(2)</pre></div>
@@ -672,7 +672,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">gen</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
 </code></pre></figure>
 <p>這個分解正是卡特蘭數遞推式 <code>Cₙ = Σ Cₖ·Cₙ₋₁₋ₖ</code> 的由來，也揭示了括號序列與二元樹（A 為左子樹、B 為右子樹）的一一對應。</p>
-<h2 id="s9">解法比較</h2>
+<h3 id="s9">互動 Dry Run：遞迴分解 + 記憶化</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">遞迴分解 + 記憶化</span><span class="dr-n">22 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().generateParenthesis(3)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">generateParenthesis</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">def</span><span class="w"> </span><span class="nf">gen</span><span class="p">(</span><span class="n">m</span><span class="p">):</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="k">if</span> <span class="n">m</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>                <span class="k">return</span> <span class="p">(</span><span class="s2">""</span><span class="p">,)</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>            <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="s2">"("</span> <span class="o">+</span> <span class="n">a</span> <span class="o">+</span> <span class="s2">")"</span> <span class="o">+</span> <span class="n">b</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                         <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">)</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>                         <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">gen</span><span class="p">(</span><span class="n">k</span><span class="p">)</span></span><span class="ln" data-l="10"><span class="no" aria-hidden="true">10</span>                         <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">gen</span><span class="p">(</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">k</span><span class="p">))</span></span><span class="ln" data-l="11"><span class="no" aria-hidden="true">11</span>        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">gen</span><span class="p">(</span><span class="n">n</span><span class="p">))</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 22 步，輸出 <code>[&#x27;()()()&#x27;, &#x27;()(())&#x27;, &#x27;(())()&#x27;, &#x27;(()())&#x27;, &#x27;((()))&#x27;]</code>）。</p><ol><li><span class="dr-k k-insight">關鍵</span> <small>步驟 19・第 7 行</small> 分解是唯一的：第一個 &#x27;(&#x27; 配對的 &#x27;)&#x27; 位置決定 k，所以不同的 (k, a, b) 產生不同的字串，不會重複。</li><li><span class="dr-k k-prune">剪枝</span> <small>步驟 20・第 7 行</small> gen(2) 要用到的 gen(0)、gen(1) 已經在快取中：直接取值，追蹤中看不到它們的函式本體再次執行。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 22・第 11 行</small> 結果：[&#x27;()()()&#x27;, &#x27;()(())&#x27;, &#x27;(())()&#x27;, &#x27;(()())&#x27;, &#x27;((()))&#x27;]。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>結構分解：&#x27;(&#x27; + a + &#x27;)&#x27; + b，a 與 b 都是更小的合法字串。</li><li>記憶化讓每個 gen(k) 只算一次；組合數是卡特蘭數。</li><li>與「左右括號計數」的回溯產生同一組字串，只是從結構而不是逐字元建構。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[3,[1,"generateParenthesis",["n"],[["n",0]]],[2,"gen",["m"],[["m",0]]],0,[3,"gen",["m"],[["m",3]]],{"T":[""]},2,[4,"gen",["m"],[["m",6]]],1,[5,"gen",["m"],[["m",8]]],{"T":["()"]},{"T":["()()","(())"]},{"T":["()()()","()(())","(())()","(()())","((()))"]},{"L":["()()()","()(())","(())()","(()())","((()))"]}],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[]},{"l":4,"k":1,"d":1,"s":[1],"h":[]},{"l":3,"k":1,"d":1,"s":[1],"h":[]},{"l":4,"k":1,"d":1,"s":[1],"h":[]},{"l":11,"k":1,"d":1,"s":[1,2],"h":[],"e":"call"},{"l":5,"k":2,"d":2,"s":[1,2],"h":[]},{"l":7,"k":2,"d":2,"s":[1,2],"h":[]},{"l":8,"k":2,"d":2,"s":[1,2],"h":[]},{"l":7,"k":2,"d":2,"s":[1,2,4],"h":[],"e":"call"},{"l":5,"k":3,"d":3,"s":[1,2,4],"h":[]},{"l":6,"k":3,"d":3,"s":[1,2,4],"h":[],"r":5,"n":[["","gen(0) = 空字串：0 對括號只有一種組合。"]]},{"l":5,"k":4,"d":3,"s":[1,2,7],"h":[]},{"l":7,"k":4,"d":3,"s":[1,2,7],"h":[]},{"l":8,"k":4,"d":3,"s":[1,2,7],"h":[]},{"l":7,"k":4,"d":3,"s":[1,2,7,9],"h":[],"e":"call"},{"l":5,"k":5,"d":4,"s":[1,2,7,9],"h":[]},{"l":7,"k":5,"d":4,"s":[1,2,7,9],"h":[]},{"l":8,"k":5,"d":4,"s":[1,2,7,9],"h":[]},{"l":7,"k":5,"d":4,"s":[1,2,7,9],"h":[],"r":10,"n":[["","gen(1) = ['()']。"],["insight","分解是唯一的：第一個 '(' 配對的 ')' 位置決定 k，所以不同的 (k, a, b) 產生不同的字串，不會重複。"]]},{"l":7,"k":4,"d":3,"s":[1,2,7],"h":[],"e":"ret","r":11,"n":[["","gen(2) = ['()()', '(())']。"],["prune","gen(2) 要用到的 gen(0)、gen(1) 已經在快取中：直接取值，追蹤中看不到它們的函式本體再次執行。"]]},{"l":7,"k":2,"d":2,"s":[1,2],"h":[],"e":"ret","r":12,"n":[["","gen(3) = ['()()()', '()(())', '(())()', '(()())', '((()))']。"]]},{"l":11,"k":1,"d":1,"s":[1],"h":[],"e":"ret","r":13,"n":[["decision","結果：['()()()', '()(())', '(())()', '(()())', '((()))']。"]],"q":{"q":"gen(3) 共有幾個合法字串？","o":["2","5","6"],"a":1,"w":"卡特蘭數 C₃ = 5。"}}],"result":"['()()()', '()(())', '(())()', '(()())', '((()))']","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"任何合法字串都能唯一寫成 '(' + a + ')' + b：a 是第一個 '(' 裡面的部分（k 對），b 是它後面的部分（m − 1 − k 對）。枚舉 k 就枚舉了所有組合。"}</script>
+</section>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -699,7 +712,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s10">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <ul>
 <li><strong>把有效性條件轉成「前綴約束」</strong>，用作回溯剪枝：路徑上每一步都保持「仍有可能完成」，就不會浪費搜尋。</li>
 <li><strong>卡特蘭數家族</strong>：n 個節點的二元樹形狀數（LeetCode 96）、出入堆疊序列數、凸多邊形三角剖分數都是 Cₙ。</li>

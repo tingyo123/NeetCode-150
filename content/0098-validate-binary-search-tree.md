@@ -90,6 +90,20 @@ class Solution:
 
 後序遞迴回傳子樹的最小值與最大值，在節點處檢查 `max(left) < v < min(right)`。也是 O(n)，展示了與解法一相反的資訊流向；在「找最大的 BST 子樹」（LeetCode 333）這類需要合併子樹資訊的題目中更適用。
 
+```python solution title="後序回傳 (是否合法, 最小值, 最大值)"
+class Solution:
+    def isValidBST(self, root: Optional[TreeNode]) -> bool:
+        def walk(node):                       # 回傳 (子樹是否為 BST, 子樹最小值, 子樹最大值)
+            if not node:
+                return True, inf, -inf        # 空樹：最小 +∞、最大 −∞，任何比較都成立
+            lok, lmin, lmax = walk(node.left)
+            rok, rmin, rmax = walk(node.right)
+            ok = lok and rok and lmax < node.val < rmin
+            return ok, min(lmin, node.val), max(rmax, node.val)
+
+        return walk(root)[0]
+```
+
 ## 解法比較
 
 | 解法 | 資訊流向 | 特點 |

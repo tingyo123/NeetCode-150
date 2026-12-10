@@ -71,14 +71,6 @@ class Solution:
 - 記錄答案要在收縮**之前**（此時視窗仍覆蓋）。
 - 記錄起點與長度，最後再切片——在迴圈內反覆切片會造成 O(m²) 的字串複製。
 
-#### Dry Run（`s="ADOBECODEBANC", t="ABC"`，關鍵時刻）
-
-| r | 視窗 | 動作 | 記錄 |
-|---|---|---|---|
-| 5 | ADOBEC | 首次覆蓋 → 收縮：移出 A 後不覆蓋 | ADOBEC (6) |
-| 10 | DOBECODEBA | 再次覆蓋（A 回來）→ 收縮到 CODEBA（6，未更短），再移出 C 失效 | — |
-| 12 | …BANC | 覆蓋 → 收縮至 BANC，再移出 B 失效 | BANC (4) |
-
 #### 複雜度
 
 時間 O(m + n)：每個字元被 r 經過一次、被 l 經過最多一次。空間 O(Σ)。
@@ -86,6 +78,30 @@ class Solution:
 ### 補充：過濾後的視窗（常數優化）
 
 若 s 中大量字元不在 t 裡，可以先建立 `filtered = [(i, ch) for i, ch in enumerate(s) if ch in need]`，在這個較短的序列上滑動，用原索引計算長度。漸近複雜度不變，但當 |filtered| ≪ |s| 時明顯更快。
+
+```python solution title="只在相關字元上滑動"
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        need = Counter(t)
+        filtered = [(i, ch) for i, ch in enumerate(s) if ch in need]   # 只保留 t 裡有的字元與原索引
+        window = Counter()
+        missing = len(t)                      # 還缺幾個字元才覆蓋 t
+        best = (inf, 0, 0)                    # (長度, 起點, 終點)
+        l = 0
+        for end, ch in filtered:
+            window[ch] += 1
+            if window[ch] <= need[ch]:
+                missing -= 1
+            while missing == 0:               # 已覆蓋：記錄後收縮左端
+                start, lch = filtered[l]
+                if end - start + 1 < best[0]:
+                    best = (end - start + 1, start, end)
+                window[lch] -= 1
+                if window[lch] < need[lch]:
+                    missing += 1
+                l += 1
+        return "" if best[0] == inf else s[best[1]:best[2] + 1]
+```
 
 ## 解法比較
 

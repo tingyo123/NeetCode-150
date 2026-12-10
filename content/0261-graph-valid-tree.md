@@ -81,6 +81,27 @@ class Solution:
 
 在無向圖中，每條邊會被兩端各看見一次，所以「遇到已造訪的鄰居」不一定是環——可能只是走回父節點。DFS 時記錄父節點，遇到**非父節點**的已造訪鄰居才是環。（題目保證無重邊，否則還需處理平行邊。）邊數檢查讓這些細節都不必處理。
 
+```python solution title="DFS 找無向環（記錄父節點）"
+class Solution:
+    def validTree(self, n: int, edges: List[List[int]]) -> bool:
+        graph = defaultdict(list)
+        for a, b in edges:
+            graph[a].append(b)
+            graph[b].append(a)
+        seen = set()
+
+        def has_cycle(u, parent):
+            seen.add(u)
+            for v in graph[u]:
+                if v == parent:
+                    continue                  # 走回父節點不是環
+                if v in seen or has_cycle(v, u):
+                    return True
+            return False
+
+        return not has_cycle(0, -1) and len(seen) == n   # 無環且連通
+```
+
 ## 解法比較
 
 | 解法 | 檢查內容 | 特點 |

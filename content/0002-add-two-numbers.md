@@ -58,6 +58,20 @@ class Solution:
 
 `add(l1, l2, carry)` 回傳「從這一位開始的和串列」：建立本位節點，`node.next = add(l1.next, l2.next, new_carry)`。結構與迭代完全對應，用遞迴深度 O(max(m,n)) 換取較短的程式碼。
 
+```python solution title="遞迴逐位相加"
+class Solution:
+    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        def add(a, b, carry):
+            if not a and not b and not carry:     # 兩串列都走完且沒有進位：結束
+                return None
+            total = carry + (a.val if a else 0) + (b.val if b else 0)
+            node = ListNode(total % 10)
+            node.next = add(a.next if a else None, b.next if b else None, total // 10)
+            return node
+
+        return add(l1, l2, 0)
+```
+
 ## 知識遷移
 
 - **正序儲存**（LeetCode 445）：最高位在頭。方法一：先反轉兩串列（[[0206]]）再套本題；方法二：用兩個堆疊把數字倒出來，從低位加起，並把新節點**插在結果頭部**。

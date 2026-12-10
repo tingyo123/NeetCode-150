@@ -184,7 +184,7 @@ def build_page(p, cats, probs, by_id, prog, specs):
         issues.append("缺少 Dry Run 規格")
     else:
         issues += [f"Dry Run：{x}" for d in dry for x in d[4]]
-        issues += [f"缺少核心解法的 Dry Run：{x}" for x in dryrun.coverage(p, specs[p["id"]])]
+        issues += [f"缺少 Dry Run 的解法：{x}" for x in dryrun.coverage(p, specs[p["id"]])]
     built = [q for q in probs if content_path(q).exists()]
     i = built.index(p)
     prev_q = built[i - 1] if i > 0 else None
@@ -247,7 +247,7 @@ def build_index(cats, probs, dry_count=0):
                         f'<ul class="plist">{"".join(lis)}</ul></section>')
     stats = (f'<span class="chip">共 {len(probs)} 題 · 18 類</span>'
              f'<span class="chip">已收錄 {total} 題</span>'
-             f'<span class="chip">互動 Dry Run {dry_count} 個核心解法</span>'
+             f'<span class="chip">互動 Dry Run {dry_count} 個解法</span>'
              f'<span class="chip d-Easy">Easy {diff["Easy"]}</span><span class="chip d-Medium">Medium {diff["Medium"]}</span>'
              f'<span class="chip d-Hard">Hard {diff["Hard"]}</span>')
     page = fill(INDEX_T, css=CSS, js=JS, stats=stats, catnav="".join(nav), cats="\n".join(sections), built=BUILT)

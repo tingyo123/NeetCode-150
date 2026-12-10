@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">刪除需要的是「前一個節點」</a></li><li><a href="#s4">兩次走訪</a></li><li><a href="#s5">一次走訪：固定間距的雙指標</a></li><li><a href="#s6">解法一：dummy + 間距雙指標（核心解法）</a></li><li><a href="#s9">互動 Dry Run</a></li><li><a href="#s10">解法二：先算長度（過渡解法）</a></li></ol></li><li><a href="#s11">解法比較</a></li><li><a href="#s12">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">刪除需要的是「前一個節點」</a></li><li><a href="#s4">兩次走訪</a></li><li><a href="#s5">一次走訪：固定間距的雙指標</a></li><li><a href="#s6">解法一：dummy + 間距雙指標（核心解法）</a></li><li><a href="#s8">互動 Dry Run</a></li><li><a href="#s9">解法二：先算長度（過渡解法）</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Linked List（11 題）</div>
     <ul class="catlist"><li><a href="0206-reverse-linked-list.html"><span class="n">206</span><span>Reverse Linked List</span></a></li><li><a href="0021-merge-two-sorted-lists.html"><span class="n">21</span><span>Merge Two Sorted Lists</span></a></li><li><a href="0141-linked-list-cycle.html"><span class="n">141</span><span>Linked List Cycle</span></a></li><li><a href="0143-reorder-list.html"><span class="n">143</span><span>Reorder List</span></a></li><li><a href="0019-remove-nth-node-from-end-of-list.html" aria-current="page"><span class="n">19</span><span>Remove Nth Node From End of List</span></a></li><li><a href="0138-copy-list-with-random-pointer.html"><span class="n">138</span><span>Copy List With Random Pointer</span></a></li><li><a href="0002-add-two-numbers.html"><span class="n">2</span><span>Add Two Numbers</span></a></li><li><a href="0287-find-the-duplicate-number.html"><span class="n">287</span><span>Find the Duplicate Number</span></a></li><li><a href="0146-lru-cache.html"><span class="n">146</span><span>LRU Cache</span></a></li><li><a href="0023-merge-k-sorted-lists.html"><span class="n">23</span><span>Merge k Sorted Lists</span></a></li><li><a href="0025-reverse-nodes-in-k-group.html"><span class="n">25</span><span>Reverse Nodes in k-Group</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　讓前指標先走 n 步，再兩指標同速前進；前指標到尾時，後指標恰好停在倒數第 n 個的前一個節點——一次走訪完成刪除。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">刪除需要的是「前一個節點」</a></li><li><a href="#s4">兩次走訪</a></li><li><a href="#s5">一次走訪：固定間距的雙指標</a></li><li><a href="#s6">解法一：dummy + 間距雙指標（核心解法）</a></li><li><a href="#s9">互動 Dry Run</a></li><li><a href="#s10">解法二：先算長度（過渡解法）</a></li></ol></li><li><a href="#s11">解法比較</a></li><li><a href="#s12">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">刪除需要的是「前一個節點」</a></li><li><a href="#s4">兩次走訪</a></li><li><a href="#s5">一次走訪：固定間距的雙指標</a></li><li><a href="#s6">解法一：dummy + 間距雙指標（核心解法）</a></li><li><a href="#s8">互動 Dry Run</a></li><li><a href="#s9">解法二：先算長度（過渡解法）</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>刪除鏈結串列<strong>倒數</strong>第 <code>n</code> 個節點，回傳頭節點。</p>
@@ -631,38 +631,10 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="n">slow</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">slow</span><span class="o">.</span><span class="n">next</span><span class="o">.</span><span class="n">next</span>      <span class="c1"># slow 是待刪節點的前一個</span>
         <span class="k">return</span> <span class="n">dummy</span><span class="o">.</span><span class="n">next</span>
 </code></pre></figure>
-<h4 id="s7">Dry Run（<code>1→2→3→4→5, n=2</code>）</h4>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>階段</th>
-<th>slow</th>
-<th>fast</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>fast 先走 3 步</td>
-<td>dummy</td>
-<td>3</td>
-</tr>
-<tr>
-<td>同速前進</td>
-<td>1 → 2 → 3</td>
-<td>4 → 5 → None</td>
-</tr>
-<tr>
-<td>刪除</td>
-<td><code>3.next = 5</code></td>
-<td></td>
-</tr>
-</tbody>
-</table></div>
-<p>結果 <code>1→2→3→5</code>。</p>
 <p><strong>為何是 n+1 步？</strong> 若只走 n 步，<code>slow</code> 會停在待刪節點本身，無法修改其前驅。另一種等價寫法是走 n 步、迴圈條件改為 <code>while fast.next</code>。</p>
-<h4 id="s8">複雜度</h4>
+<h4 id="s7">複雜度</h4>
 <p>時間 O(sz)，空間 O(1)。</p>
-<h3 id="s9">互動 Dry Run</h3>
+<h3 id="s8">互動 Dry Run</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">一次走訪 O(sz) / O(1)</span><span class="dr-n">21 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().removeNthFromEnd(build_list([1, 2, 3, 4, 5]), 2)</pre></div>
@@ -675,7 +647,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="dr-sum"><b>本題關鍵洞察</b><ol><li>「倒數第 n 個」轉成「與尾端保持固定間距」：兩指標一起走，一次走訪完成。</li><li>間距是 n + 1 而不是 n：要停在待刪節點的<b>前一個</b>，才能修改它的 next。</li><li>dummy 讓刪除頭節點與一般情況使用相同程式碼。</li></ol></div>
 <script type="application/json" class="dr-data">{"pool":[{"R":1},2,{"R":6},[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2]]],{"c":"ListNode","a":[["val",1],["next",{"R":2}]]},{"c":"ListNode","a":[["val",2],["next",{"R":3}]]},{"c":"ListNode","a":[["val",3],["next",{"R":4}]]},{"c":"ListNode","a":[["val",4],["next",{"R":5}]]},{"c":"ListNode","a":[["val",5],["next",null]]},{"c":"ListNode","a":[["val",0],["next",{"R":1}]]},[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",2],["slow",2]]],0,[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",2],["slow",2],["_",11]]],[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",0],["slow",2],["_",11]]],1,[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",0],["slow",2],["_",14]]],{"R":2},[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",16],["slow",2],["_",14]]],[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",16],["slow",2],["_",1]]],{"R":3},[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",19],["slow",2],["_",1]]],{"R":4},[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",21],["slow",2],["_",1]]],[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",21],["slow",0],["_",1]]],{"R":5},[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",24],["slow",0],["_",1]]],[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",24],["slow",16],["_",1]]],null,[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",27],["slow",16],["_",1]]],[1,"removeNthFromEnd",["head","n"],[["head",0],["n",1],["dummy",2],["fast",27],["slow",19],["_",1]]],{"c":"ListNode","a":[["val",3],["next",{"R":5}]]}],"steps":[{"l":3,"k":1,"d":1,"s":[3],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","dummy 接在頭前面：若要刪的是頭節點，slow 也有「前一個節點」可停。"],["pitfall","沒有 dummy 時，刪除頭節點（例如 [1] 刪倒數第 1 個）需要特判。"]]},{"l":4,"k":1,"d":1,"s":[10],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":5,"k":1,"d":1,"s":[12],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":6,"k":1,"d":1,"s":[13],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","fast 先走：1。"]]},{"l":5,"k":1,"d":1,"s":[15],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":6,"k":1,"d":1,"s":[17],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","fast 先走：2。"]]},{"l":5,"k":1,"d":1,"s":[18],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":6,"k":1,"d":1,"s":[20],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","fast 先走：3。"],["invariant","fast 已領先 slow n + 1 = 3 步。這個間距之後保持不變。"]]},{"l":5,"k":1,"d":1,"s":[20],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":7,"k":1,"d":1,"s":[20],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","fast = 3 還沒走完，兩者一起前進。"]]},{"l":8,"k":1,"d":1,"s":[22],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":9,"k":1,"d":1,"s":[23],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","slow → 1，fast → 4。"]]},{"l":7,"k":1,"d":1,"s":[23],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","fast = 4 還沒走完，兩者一起前進。"]]},{"l":8,"k":1,"d":1,"s":[25],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":9,"k":1,"d":1,"s":[26],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","slow → 2，fast → 5。"]]},{"l":7,"k":1,"d":1,"s":[26],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","fast = 5 還沒走完，兩者一起前進。"]]},{"l":8,"k":1,"d":1,"s":[28],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":9,"k":1,"d":1,"s":[29],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]],"n":[["","slow → 3，fast → None。"]]},{"l":7,"k":1,"d":1,"s":[29],"h":[[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]]},{"l":10,"k":1,"d":1,"s":[29],"h":[[1,4],[2,5],[3,30],[5,8],[6,9]],"n":[["decision","跳過待刪節點：3 直接接到 5。結果 [1, 2, 3, 5]。"]],"q":{"q":"fast 已經是 None。slow 停在哪個節點？","o":["2","3","4"],"a":1,"w":"間距 n + 1 = 3：fast 在 None（位置 6）時，slow 在位置 3（節點 3），正好是倒數第 2 個（節點 4）的前一個。"}},{"l":11,"k":1,"d":1,"s":[29],"h":[[1,4],[2,5],[3,30],[5,8],[6,9]],"r":0,"n":[["","回傳 dummy.next：[1, 2, 3, 5]。"]]}],"result":"[1, 2, 3, 5]","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"先讓 fast 領先 slow n + 1 步，再一起前進；fast 走到 None 時，slow 剛好停在「待刪節點的前一個」。"}</script>
 </section>
-<h3 id="s10">解法二：先算長度（過渡解法）</h3>
+<h3 id="s9">解法二：先算長度（過渡解法）</h3>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">兩次走訪</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">removeNthFromEnd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">head</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ListNode</span><span class="p">],</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ListNode</span><span class="p">]:</span>
         <span class="n">length</span><span class="p">,</span> <span class="n">cur</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">head</span>
@@ -690,7 +662,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">dummy</span><span class="o">.</span><span class="n">next</span>
 </code></pre></figure>
 <p>時間同為 O(sz)，只是常數 2 倍。在實務上兩者差異很小；「一次走訪」的價值在於學會<strong>用相對距離表達位置</strong>。</p>
-<h2 id="s11">解法比較</h2>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -712,7 +684,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s12">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <ul>
 <li><strong>固定間距雙指標</strong>：找倒數第 k 個節點、旋轉串列（LeetCode 61，找到倒數第 k 個作為新頭）。</li>
 <li><strong>快慢指標</strong>（速度不同）vs. <strong>前後指標</strong>（速度相同、起點不同）：前者找中點與環（<a href="0141-linked-list-cycle.html">141. Linked List Cycle</a>、<a href="0143-reorder-list.html">143. Reorder List</a>），後者找相對位置。</li>

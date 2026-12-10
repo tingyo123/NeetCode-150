@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">陣列不再有序，二分還能用嗎？</a></li><li><a href="#s4">解法一：與末端比較的二分（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">補充：NeetCode 風格（記錄答案的閉區間版）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">陣列不再有序，二分還能用嗎？</a></li><li><a href="#s4">解法一：與末端比較的二分（核心解法）</a></li><li><a href="#s6">互動 Dry Run：二分 O(log n)</a></li><li><a href="#s7">補充：NeetCode 風格（記錄答案的閉區間版）</a></li><li><a href="#s8">互動 Dry Run：閉區間 + 提早結束</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
     <div class="side-h">Binary Search（7 題）</div>
     <ul class="catlist"><li><a href="0704-binary-search.html"><span class="n">704</span><span>Binary Search</span></a></li><li><a href="0074-search-a-2d-matrix.html"><span class="n">74</span><span>Search a 2D Matrix</span></a></li><li><a href="0875-koko-eating-bananas.html"><span class="n">875</span><span>Koko Eating Bananas</span></a></li><li><a href="0153-find-minimum-in-rotated-sorted-array.html" aria-current="page"><span class="n">153</span><span>Find Minimum in Rotated Sorted Array</span></a></li><li><a href="0033-search-in-rotated-sorted-array.html"><span class="n">33</span><span>Search in Rotated Sorted Array</span></a></li><li><a href="0981-time-based-key-value-store.html"><span class="n">981</span><span>Time Based Key Value Store</span></a></li><li><a href="0004-median-of-two-sorted-arrays.html"><span class="n">4</span><span>Median of Two Sorted Arrays</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　旋轉陣列中「是否 ≤ 最後一個元素」是單調的布林性質——最小值正是第一個滿足它的位置；拿 nums[m] 與 nums[r] 比較即可判斷 m 在哪一段。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">陣列不再有序，二分還能用嗎？</a></li><li><a href="#s4">解法一：與末端比較的二分（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">補充：NeetCode 風格（記錄答案的閉區間版）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">陣列不再有序，二分還能用嗎？</a></li><li><a href="#s4">解法一：與末端比較的二分（核心解法）</a></li><li><a href="#s6">互動 Dry Run：二分 O(log n)</a></li><li><a href="#s7">補充：NeetCode 風格（記錄答案的閉區間版）</a></li><li><a href="#s8">互動 Dry Run：閉區間 + 提早結束</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>升序、元素<strong>互異</strong>的陣列被旋轉了 1 到 n 次（例如 <code>[0,1,2,4,5,6,7]</code> → <code>[4,5,6,7,0,1,2]</code>），找出最小元素，要求 O(log n)。</p>
@@ -639,7 +639,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <p><strong>為什麼 <code>l &lt; r</code> 且 <code>r = m</code> 不會無窮迴圈？</strong> <code>m = (l+r)//2 &lt; r</code>，所以 <code>r = m</code> 一定縮小區間（見 <a href="0704-binary-search.html">704. Binary Search</a> 的終止性分析）。</p>
 <h4 id="s5">複雜度</h4>
 <p>時間 O(log n)，空間 O(1)。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：二分 O(log n)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">二分 O(log n)</span><span class="dr-n">15 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().findMin([4, 5, 6, 7, 0, 1, 2])</pre></div>
@@ -670,7 +670,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
                 <span class="n">r</span> <span class="o">=</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span>
         <span class="k">return</span> <span class="n">res</span>
 </code></pre></figure>
-<h2 id="s8">解法比較</h2>
+<h3 id="s8">互動 Dry Run：閉區間 + 提早結束</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">閉區間 + 提早結束</span><span class="dr-n">13 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().findMin([4, 5, 6, 7, 0, 1, 2])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">findMin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">res</span> <span class="o">=</span> <span class="n">nums</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="n">l</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="k">while</span> <span class="n">l</span> <span class="o">&lt;=</span> <span class="n">r</span><span class="p">:</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>            <span class="k">if</span> <span class="n">nums</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">nums</span><span class="p">[</span><span class="n">r</span><span class="p">]:</span>          <span class="c1"># 已有序</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>                <span class="n">res</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">nums</span><span class="p">[</span><span class="n">l</span><span class="p">])</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="k">break</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>            <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">l</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span></span><span class="ln" data-l="10"><span class="no" aria-hidden="true">10</span>            <span class="n">res</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="n">nums</span><span class="p">[</span><span class="n">m</span><span class="p">])</span></span><span class="ln" data-l="11"><span class="no" aria-hidden="true">11</span>            <span class="k">if</span> <span class="n">nums</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">nums</span><span class="p">[</span><span class="n">l</span><span class="p">]:</span>         <span class="c1"># m 在左段</span></span><span class="ln" data-l="12"><span class="no" aria-hidden="true">12</span>                <span class="n">l</span> <span class="o">=</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span></span><span class="ln" data-l="13"><span class="no" aria-hidden="true">13</span>            <span class="k">else</span><span class="p">:</span></span><span class="ln" data-l="14"><span class="no" aria-hidden="true">14</span>                <span class="n">r</span> <span class="o">=</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span></span><span class="ln" data-l="15"><span class="no" aria-hidden="true">15</span>        <span class="k">return</span> <span class="n">res</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 13 步，輸出 <code>0</code>）。</p><ol><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 6・第 10 行</small> 閉區間寫法下，下一輪的區間會排除 m（l = m + 1 或 r = m − 1）；若 m 恰好是最小值，不先記下就會遺失。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 8・第 12 行</small> nums[m] ≥ nums[l]：m 在左段（較大的那段），最小值在 m 右邊 → l = 4。</li><li><span class="dr-k k-prune">剪枝</span> <small>步驟 12・第 8 行</small> nums[4] = 0 &lt; nums[6]：這段已經有序，最小值就是 nums[l]，提早結束。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>旋轉陣列的任一區間：左端 &lt; 右端 ⇔ 完全有序，可以直接取左端。</li><li>閉區間寫法排除 m 前要先用 m 更新答案。</li><li>O(log n)；與「l &lt; r、r = m」的寫法本質相同。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[4,5,6,7,0,1,2]},4,[1,"findMin",["nums"],[["nums",0],["res",1]]],0,6,[1,"findMin",["nums"],[["nums",0],["res",1],["l",3],["r",4]]],3,[1,"findMin",["nums"],[["nums",0],["res",1],["l",3],["r",4],["m",6]]],[1,"findMin",["nums"],[["nums",0],["res",1],["l",1],["r",4],["m",6]]],[1,"findMin",["nums"],[["nums",0],["res",3],["l",1],["r",4],["m",6]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"n":[["","res = 4：目前看過的最小值。"]]},{"l":4,"k":1,"d":1,"s":[5],"h":[]},{"l":5,"k":1,"d":1,"s":[5],"h":[]},{"l":6,"k":1,"d":1,"s":[5],"h":[]},{"l":9,"k":1,"d":1,"s":[7],"h":[]},{"l":10,"k":1,"d":1,"s":[7],"h":[],"n":[["","m = 3，nums[m] = 7，res = 4。"],["pitfall","閉區間寫法下，下一輪的區間會排除 m（l = m + 1 或 r = m − 1）；若 m 恰好是最小值，不先記下就會遺失。"]]},{"l":11,"k":1,"d":1,"s":[7],"h":[]},{"l":12,"k":1,"d":1,"s":[8],"h":[],"n":[["decision","nums[m] ≥ nums[l]：m 在左段（較大的那段），最小值在 m 右邊 → l = 4。"]]},{"l":5,"k":1,"d":1,"s":[8],"h":[]},{"l":6,"k":1,"d":1,"s":[8],"h":[],"q":{"q":"區間 [4, 6] = [0, 1, 2]。nums[l] < nums[r] 代表什麼？","o":["這段已經有序","這段還有旋轉點"],"a":0,"w":"旋轉過的區間一定是左端 > 右端；左端 < 右端只可能是完全有序。"}},{"l":7,"k":1,"d":1,"s":[9],"h":[]},{"l":8,"k":1,"d":1,"s":[9],"h":[],"n":[["prune","nums[4] = 0 < nums[6]：這段已經有序，最小值就是 nums[l]，提早結束。"]]},{"l":15,"k":1,"d":1,"s":[9],"h":[],"r":3,"n":[["","最小值 0。"]]}],"result":"0","view":{"nums":{"ptr":["l","m","r"],"win":["l","r"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"另一種寫法：閉區間 [l, r]，一路記錄看過的最小值；一旦區間已經有序，最小值就是它的左端。"}</script>
+</section>
+<h2 id="s9">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -692,7 +705,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s9">知識遷移</h2>
+<h2 id="s10">知識遷移</h2>
 <ul>
 <li><strong>在「非有序」資料上二分</strong>：關鍵是找出一個單調的判定。旋轉陣列的判定是「屬於哪一段」。</li>
 <li><strong>有重複元素時</strong>（LeetCode 154）：<code>nums[m] == nums[r]</code> 時無法判斷段別，只能 <code>r −= 1</code>，最壞退化為 O(n)。這說明「元素互異」是保證對數時間的必要條件。</li>

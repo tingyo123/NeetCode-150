@@ -85,6 +85,22 @@ class Solution:
 
 把所有值取出排序再重建：O(N log N)。簡單，但沒有利用「各串列已排序」的結構。
 
+```python solution title="收集後排序 O(N log N)"
+class Solution:
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
+        vals = []
+        for node in lists:                    # 把所有值取出
+            while node:
+                vals.append(node.val)
+                node = node.next
+        vals.sort()
+        dummy = tail = ListNode()
+        for v in vals:                        # 依序重建一條串列
+            tail.next = ListNode(v)
+            tail = tail.next
+        return dummy.next
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 額外空間 | 特點 |

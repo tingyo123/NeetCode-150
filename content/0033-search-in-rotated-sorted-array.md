@@ -81,6 +81,31 @@ class Solution:
 
 知道 pivot 後，可以把「已排序的第 k 個元素」映射到 `nums[(k + pivot) % n]`，在虛擬的有序陣列上做標準二分——與 [[0074]] 的索引映射同一思想。
 
+```python solution title="先找旋轉點，再在虛擬有序陣列上二分"
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        n = len(nums)
+        lo, hi = 0, n - 1
+        while lo < hi:                        # 第一次二分：找最小值的位置（旋轉點）
+            mid = (lo + hi) // 2
+            if nums[mid] > nums[hi]:
+                lo = mid + 1
+            else:
+                hi = mid
+        pivot = lo
+        lo, hi = 0, n - 1
+        while lo <= hi:                       # 第二次二分：在「取消旋轉」後的有序陣列上
+            mid = (lo + hi) // 2
+            real = (mid + pivot) % n          # 有序陣列的第 mid 個 = nums[(mid + pivot) % n]
+            if nums[real] == target:
+                return real
+            if nums[real] < target:
+                lo = mid + 1
+            else:
+                hi = mid - 1
+        return -1
+```
+
 ## 解法比較
 
 | 解法 | 二分次數 | 優點 |

@@ -79,6 +79,26 @@ class Solution:
 
 依前序逐一建立節點，堆疊保存「還在等待右孩子」的祖先鏈；用中序指標判斷何時該從左鏈轉向右孩子。O(n) 且沒有遞迴，但不直觀，屬於延伸練習。
 
+```python solution title="迭代 + 堆疊 O(n)"
+class Solution:
+    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
+        root = TreeNode(preorder[0])
+        stack = [root]                        # 還在等待右孩子的祖先鏈
+        j = 0                                 # 中序指標：下一個「左子樹已完成」的節點
+        for v in preorder[1:]:
+            node = TreeNode(v)
+            parent = stack[-1]
+            if parent.val != inorder[j]:      # 堆疊頂的左子樹還沒結束：新節點是它的左孩子
+                parent.left = node
+            else:
+                while stack and stack[-1].val == inorder[j]:   # 左鏈結束：沿中序往回找到要接右孩子的祖先
+                    parent = stack.pop()
+                    j += 1
+                parent.right = node
+            stack.append(node)
+        return root
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 空間 | 特點 |

@@ -73,14 +73,6 @@ class Solution:
 
 `heights + [0]` 建立新串列，`heights[stack[-1]]` 存取時哨兵的索引 n 不會被讀取到（它只在最後被推入，迴圈已結束）。
 
-#### Dry Run（`[2,1,5,6,2,3]` + 哨兵 0）
-
-| i | h | 彈出並結算 | 面積 |
-|---|---|---|---|
-| 1 | 1 | 2（左界 −1，寬 1） | 2 |
-| 4 | 2 | 6（左界 2，寬 1）；5（左界 1，寬 2） | 6；**10** |
-| 6 | 0 | 3（寬 1）；2（左界 1，寬 4）；1（左界 −1，寬 6） | 3；8；6 |
-
 #### 複雜度
 
 每個索引進出堆疊各一次 → O(n)；空間 O(n)。
@@ -88,6 +80,19 @@ class Solution:
 ### 補充：分治
 
 以區間最小值所在位置切分：最大矩形要嘛跨越最小值（高 = 最小值，寬 = 整個區間），要嘛完全在左側或右側。平均 O(n log n)，有序輸入時退化為 O(n²)（用線段樹求區間最小可穩定 O(n log n)）。展示了另一種「以最小值為支點」的思考。
+
+```python solution title="以最矮柱子分治"
+class Solution:
+    def largestRectangleArea(self, heights: List[int]) -> int:
+        def solve(lo, hi):                    # 區間 [lo, hi] 內的最大矩形
+            if lo > hi:
+                return 0
+            m = min(range(lo, hi + 1), key=lambda i: heights[i])   # 最矮柱子的位置
+            across = heights[m] * (hi - lo + 1)                    # 跨越它：高度被它限制
+            return max(across, solve(lo, m - 1), solve(m + 1, hi))
+
+        return solve(0, len(heights) - 1)
+```
 
 ## 解法比較
 

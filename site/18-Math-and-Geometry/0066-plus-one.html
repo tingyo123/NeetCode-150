@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">進位只會沿著連續的 9 傳遞</a></li><li><a href="#s4">解法一：從尾端進位（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">補充：一般化的進位加法</a></li></ol></li><li><a href="#s7">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">進位只會沿著連續的 9 傳遞</a></li><li><a href="#s4">解法一：從尾端進位（核心解法）</a></li><li><a href="#s5">互動 Dry Run：逐位進位 O(n)</a></li><li><a href="#s6">補充：一般化的進位加法</a></li><li><a href="#s7">互動 Dry Run：通用進位迴圈</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav>
     <div class="side-h">Math &amp; Geometry（8 題）</div>
     <ul class="catlist"><li><a href="0048-rotate-image.html"><span class="n">48</span><span>Rotate Image</span></a></li><li><a href="0054-spiral-matrix.html"><span class="n">54</span><span>Spiral Matrix</span></a></li><li><a href="0073-set-matrix-zeroes.html"><span class="n">73</span><span>Set Matrix Zeroes</span></a></li><li><a href="0202-happy-number.html"><span class="n">202</span><span>Happy Number</span></a></li><li><a href="0066-plus-one.html" aria-current="page"><span class="n">66</span><span>Plus One</span></a></li><li><a href="0050-powx-n.html"><span class="n">50</span><span>Pow(x, n)</span></a></li><li><a href="0043-multiply-strings.html"><span class="n">43</span><span>Multiply Strings</span></a></li><li><a href="2013-detect-squares.html"><span class="n">2013</span><span>Detect Squares</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　從最低位往前加一：遇到 9 變 0 並繼續進位，遇到非 9 加一後立即結束；若全部都是 9，結果是 1 後面接 n 個 0。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">進位只會沿著連續的 9 傳遞</a></li><li><a href="#s4">解法一：從尾端進位（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">補充：一般化的進位加法</a></li></ol></li><li><a href="#s7">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">進位只會沿著連續的 9 傳遞</a></li><li><a href="#s4">解法一：從尾端進位（核心解法）</a></li><li><a href="#s5">互動 Dry Run：逐位進位 O(n)</a></li><li><a href="#s6">補充：一般化的進位加法</a></li><li><a href="#s7">互動 Dry Run：通用進位迴圈</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>非負整數以陣列 <code>digits</code> 表示（最高位在前、無前導零，除非數字本身是 0），回傳該數加一後的陣列。</p>
@@ -630,7 +630,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </code></pre></figure>
 <p><strong>全為 9 時的結果</strong>：所有位都已被改成 0，只需在前面補 1。</p>
 <p>時間 O(n)（最壞情況全為 9），平均情況 O(1)（最低位是 9 的機率只有 1/10）。空間 O(1)（不計輸出）。</p>
-<h3 id="s5">互動 Dry Run</h3>
+<h3 id="s5">互動 Dry Run：逐位進位 O(n)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">逐位進位 O(n)</span><span class="dr-n">11 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().plusOne([1, 2, 9, 9])</pre></div>
@@ -655,7 +655,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
                 <span class="k">break</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">carry</span><span class="p">]</span> <span class="o">+</span> <span class="n">res</span> <span class="k">if</span> <span class="n">carry</span> <span class="k">else</span> <span class="n">res</span>
 </code></pre></figure>
-<h2 id="s7">知識遷移</h2>
+<h3 id="s7">互動 Dry Run：通用進位迴圈</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">通用進位迴圈</span><span class="dr-n">10 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().plusOne([9, 9])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">plusOne</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">digits</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">res</span> <span class="o">=</span> <span class="n">digits</span><span class="p">[:]</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="n">carry</span> <span class="o">=</span> <span class="mi">1</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">res</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>            <span class="n">carry</span><span class="p">,</span> <span class="n">res</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">carry</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>            <span class="k">if</span> <span class="n">carry</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="k">break</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>        <span class="k">return</span> <span class="p">[</span><span class="n">carry</span><span class="p">]</span> <span class="o">+</span> <span class="n">res</span> <span class="k">if</span> <span class="n">carry</span> <span class="k">else</span> <span class="n">res</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 10 步，輸出 <code>[1, 0, 0]</code>）。</p><ol><li><span class="dr-k k-insight">關鍵</span> <small>步驟 2・第 4 行</small> 加一 = 從最低位帶著進位 1 開始；同一段程式碼也能加任何數。</li><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 10・第 9 行</small> 全是 9 時長度會多一位：最前面補上最後的進位。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 10・第 9 行</small> 結果 [1, 0, 0]。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>divmod(x, 10) 一次得到本位與進位。</li><li>進位為 0 就可以提早結束。</li><li>最後還有進位時，在最前面補 1。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[9,9]},[1,"plusOne",["digits"],[["digits",0],["res",0]]],1,[1,"plusOne",["digits"],[["digits",0],["res",0],["carry",2]]],[1,"plusOne",["digits"],[["digits",0],["res",0],["carry",2],["i",2]]],{"L":[9,0]},[1,"plusOne",["digits"],[["digits",0],["res",5],["carry",2],["i",2]]],0,[1,"plusOne",["digits"],[["digits",0],["res",5],["carry",2],["i",7]]],{"L":[0,0]},[1,"plusOne",["digits"],[["digits",0],["res",9],["carry",2],["i",7]]],{"L":[1,0,0]}],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[]},{"l":4,"k":1,"d":1,"s":[3],"h":[],"n":[["insight","加一 = 從最低位帶著進位 1 開始；同一段程式碼也能加任何數。"]]},{"l":5,"k":1,"d":1,"s":[4],"h":[]},{"l":6,"k":1,"d":1,"s":[6],"h":[],"n":[["","第 1 位變成 0，進位 1。"]]},{"l":7,"k":1,"d":1,"s":[6],"h":[]},{"l":5,"k":1,"d":1,"s":[8],"h":[]},{"l":6,"k":1,"d":1,"s":[10],"h":[],"n":[["","第 0 位變成 0，進位 1。"]],"q":{"q":"最高位 9 加上進位 1：這一位變成 0。還有進位嗎？","o":["有","沒有"],"a":0,"w":"9 + 1 = 10：本位 0、進位 1。"}},{"l":7,"k":1,"d":1,"s":[10],"h":[]},{"l":5,"k":1,"d":1,"s":[10],"h":[]},{"l":9,"k":1,"d":1,"s":[10],"h":[],"r":11,"n":[["pitfall","全是 9 時長度會多一位：最前面補上最後的進位。"],["decision","結果 [1, 0, 0]。"]]}],"result":"[1, 0, 0]","view":{"res":{"ptr":["i"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"「加一」就是初始進位為 1 的加法：從最低位開始，用 divmod 同時得到本位與進位。"}</script>
+</section>
+<h2 id="s8">知識遷移</h2>
 <ul>
 <li><strong>大數運算家族</strong>：<a href="../05-Linked-List/0002-add-two-numbers.html">2. Add Two Numbers</a>（鏈結串列逐位相加）、<a href="0043-multiply-strings.html">43. Multiply Strings</a>（字串相乘）、<a href="../17-Bit-Manipulation/0371-sum-of-two-integers.html">371. Sum of Two Integers</a>（位元層級的進位）。</li>
 <li><strong>提早結束</strong>：進位一旦停止，更高位都不會改變——這讓平均複雜度遠低於最壞情況。</li>

@@ -79,6 +79,32 @@ class Solution:
 
 從 `dp[m][n]` 往回走：字元相同就取它並往左上；否則往 `dp` 較大的方向走。需要完整的二維表。
 
+```python solution title="填表後回溯還原 LCS"
+class Solution:
+    def longestCommonSubsequence(self, text1: str, text2: str) -> int:
+        m, n = len(text1), len(text2)
+        dp = [[0] * (n + 1) for _ in range(m + 1)]
+        for i in range(1, m + 1):
+            for j in range(1, n + 1):
+                if text1[i - 1] == text2[j - 1]:
+                    dp[i][j] = dp[i - 1][j - 1] + 1
+                else:
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+        lcs = []
+        i, j = m, n
+        while i and j:                        # 從右下角往回走
+            if text1[i - 1] == text2[j - 1]:
+                lcs.append(text1[i - 1])      # 相同：這個字元屬於 LCS，走左上
+                i -= 1
+                j -= 1
+            elif dp[i - 1][j] >= dp[i][j - 1]:
+                i -= 1                        # 往值較大的方向走
+            else:
+                j -= 1
+        lcs.reverse()
+        return len(lcs)                       # LeetCode 只要長度；"".join(lcs) 就是一個 LCS
+```
+
 ## 知識遷移
 
 **雙序列 DP 家族**——狀態都是 `dp[i][j]`（兩個前綴），差別在轉移：

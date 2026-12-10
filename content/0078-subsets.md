@@ -98,7 +98,10 @@ class Solution:
 class Solution:
     def subsets(self, nums: List[int]) -> List[List[int]]:
         n = len(nums)
-        return [[nums[i] for i in range(n) if mask >> i & 1] for mask in range(1 << n)]
+        res = []
+        for mask in range(1 << n):            # 每個 n 位元整數對應一個子集
+            res.append([nums[i] for i in range(n) if mask >> i & 1])   # 第 i 位為 1 就選 nums[i]
+        return res
 ```
 
 ### 複雜度

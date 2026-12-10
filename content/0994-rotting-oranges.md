@@ -62,6 +62,31 @@ class Solution:
 
 佇列中存 `(r, c, t)`，新感染的橘子時間為 `t + 1`，答案為最後一次感染的時間。與分層寫法等價，在需要知道每個格子具體時間時更方便。
 
+```python solution title="佇列記錄感染時間"
+class Solution:
+    def orangesRotting(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        grid = [row[:] for row in grid]
+        q = deque()
+        fresh = 0
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == 2:
+                    q.append((r, c, 0))       # 一開始就腐爛：時間 0
+                elif grid[r][c] == 1:
+                    fresh += 1
+        last = 0
+        while q:
+            r, c, t = q.popleft()
+            last = t                          # 佇列依時間非遞減出隊：最後一個就是答案
+            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] == 1:
+                    grid[nr][nc] = 2
+                    fresh -= 1
+                    q.append((nr, nc, t + 1))
+        return -1 if fresh else last
+```
+
 ## 知識遷移
 
 - **分層 BFS = 時間步模擬**：每一層代表一個時間單位。[[0102]]（樹）、[[0127]]（每層一次字母變換）。

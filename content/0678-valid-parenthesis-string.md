@@ -85,6 +85,27 @@ class Solution:
 
 分別用堆疊存 `(` 與 `*` 的**索引**。遇到 `)` 優先配對 `(`，沒有再用 `*`。最後剩下的 `(` 需要用**位置在它之後**的 `*` 當 `)` 來配對（從兩個堆疊頂端一一比較索引）。O(n)，思路直觀。
 
+```python solution title="兩個索引堆疊"
+class Solution:
+    def checkValidString(self, s: str) -> bool:
+        opens, stars = [], []                 # 尚未配對的 '(' 與 '*' 的索引
+        for i, ch in enumerate(s):
+            if ch == "(":
+                opens.append(i)
+            elif ch == "*":
+                stars.append(i)
+            elif opens:
+                opens.pop()                   # ')' 優先配對 '('
+            elif stars:
+                stars.pop()                   # 沒有 '(' 才拿 '*' 當 '('
+            else:
+                return False
+        while opens and stars:                # 剩下的 '(' 要靠「在它之後」的 '*' 當 ')'
+            if opens.pop() > stars.pop():
+                return False
+        return not opens
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 想法 |

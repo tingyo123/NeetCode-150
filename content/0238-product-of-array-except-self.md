@@ -63,15 +63,6 @@ class Solution:
 
 **實作陷阱**：第二輪中 `right *= nums[i]` 必須在 `ans[i] *= right` **之後**，否則把自己乘進去。
 
-#### Dry Run（`[1,2,3,4]`）
-
-| i | 第一輪 ans（前綴） | right（乘之前） | 最終 ans[i] |
-|---|---|---|---|
-| 3 | 6 | 1 | 6 |
-| 2 | 2 | 4 | 8 |
-| 1 | 1 | 12 | 12 |
-| 0 | 1 | 24 | 24 |
-
 #### 複雜度
 
 時間 O(n)，額外空間 O(1)（不計輸出）。
@@ -79,6 +70,21 @@ class Solution:
 ### 補充：除法版的零處理（過渡思路）
 
 若允許除法：零的個數 = 0 → `total // x`；= 1 → 只有零的位置得到「非零元素乘積」，其餘為 0；≥ 2 → 全為 0。這個分情況討論本身是好練習，但前後綴法不需要任何特判，更穩健。
+
+```python solution title="除法 + 零的分情況"
+class Solution:
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        zeros = nums.count(0)
+        prod = 1
+        for x in nums:
+            if x != 0:
+                prod *= x                     # 非零元素的乘積
+        if zeros >= 2:
+            return [0] * len(nums)            # 任何位置的「其餘元素」都含 0
+        if zeros == 1:
+            return [prod if x == 0 else 0 for x in nums]   # 只有 0 的位置能避開那個 0
+        return [prod // x for x in nums]
+```
 
 ## 解法比較
 

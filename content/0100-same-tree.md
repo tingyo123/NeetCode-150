@@ -59,6 +59,21 @@ class Solution:
 
 把兩棵樹都序列化成**包含空節點標記**的前序字串再比較。必須包含空節點：只比較前序值序列，`[1,2]` 與 `[1,null,2]` 都是 `1,2`，會誤判。這個「序列化必須能唯一還原結構」的觀念在 [[0297]]、[[0572]] 中很重要。
 
+```python solution title="含空節點標記的前序序列化"
+class Solution:
+    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:
+        def ser(node, out):
+            if not node:
+                out.append("#")               # 空節點標記不可省略
+                return out
+            out.append(str(node.val))
+            ser(node.left, out)
+            ser(node.right, out)
+            return out
+
+        return ser(p, []) == ser(q, [])
+```
+
 ## 知識遷移
 
 - **同步走訪兩棵樹**：對稱樹（LeetCode 101）是比較 `(a.left, b.right)` 與 `(a.right, b.left)`；合併兩棵樹（LeetCode 617）是同步走訪並建立新節點。

@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">常規工具都需要空間</a></li><li><a href="#s4">XOR 的三個性質</a></li><li><a href="#s5">解法一：全部 XOR（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">補充：雜湊集合</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">常規工具都需要空間</a></li><li><a href="#s4">XOR 的三個性質</a></li><li><a href="#s5">解法一：全部 XOR（核心解法）</a></li><li><a href="#s6">互動 Dry Run：XOR O(n) / O(1)</a></li><li><a href="#s7">補充：雜湊集合</a></li><li><a href="#s8">互動 Dry Run：雜湊集合 O(n) 空間</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav>
     <div class="side-h">Bit Manipulation（7 題）</div>
     <ul class="catlist"><li><a href="0136-single-number.html" aria-current="page"><span class="n">136</span><span>Single Number</span></a></li><li><a href="0191-number-of-1-bits.html"><span class="n">191</span><span>Number of 1 Bits</span></a></li><li><a href="0338-counting-bits.html"><span class="n">338</span><span>Counting Bits</span></a></li><li><a href="0190-reverse-bits.html"><span class="n">190</span><span>Reverse Bits</span></a></li><li><a href="0268-missing-number.html"><span class="n">268</span><span>Missing Number</span></a></li><li><a href="0371-sum-of-two-integers.html"><span class="n">371</span><span>Sum of Two Integers</span></a></li><li><a href="0007-reverse-integer.html"><span class="n">7</span><span>Reverse Integer</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　XOR 滿足交換律、結合律，且 x ⊕ x = 0、x ⊕ 0 = x；把所有數 XOR 起來，成對的數互相抵銷，剩下的就是只出現一次的數。O(n) 時間、O(1) 空間。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">常規工具都需要空間</a></li><li><a href="#s4">XOR 的三個性質</a></li><li><a href="#s5">解法一：全部 XOR（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">補充：雜湊集合</a></li></ol></li><li><a href="#s8">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">常規工具都需要空間</a></li><li><a href="#s4">XOR 的三個性質</a></li><li><a href="#s5">解法一：全部 XOR（核心解法）</a></li><li><a href="#s6">互動 Dry Run：XOR O(n) / O(1)</a></li><li><a href="#s7">補充：雜湊集合</a></li><li><a href="#s8">互動 Dry Run：雜湊集合 O(n) 空間</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>非空整數陣列中，除了一個元素只出現一次，其餘每個元素都<strong>恰好出現兩次</strong>。找出那個只出現一次的元素。要求線性時間、常數額外空間。</p>
@@ -631,7 +631,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">res</span>
 </code></pre></figure>
 <p>也可以寫成 <code>functools.reduce(operator.xor, nums)</code>。負數在 Python 中以無限長的二補數表示，XOR 結果仍然正確。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：XOR O(n) / O(1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">XOR O(n) / O(1)</span><span class="dr-n">13 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().singleNumber([4, 1, 2, 1, 2])</pre></div>
@@ -656,7 +656,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">seen</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
 </code></pre></figure>
 <p>思路直觀，但不符合常數空間要求。注意它其實就是在模擬 XOR：集合的「加入/移除」切換，等同於每個值的出現次數 mod 2。</p>
-<h2 id="s8">知識遷移</h2>
+<h3 id="s8">互動 Dry Run：雜湊集合 O(n) 空間</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">雜湊集合 O(n) 空間</span><span class="dr-n">18 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().singleNumber([4, 1, 2, 1, 2])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">singleNumber</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">:</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>                <span class="n">seen</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>            <span class="k">else</span><span class="p">:</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>        <span class="k">return</span> <span class="n">seen</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 18 步，輸出 <code>4</code>）。</p><ol><li><span class="dr-k k-insight">關鍵</span> <small>步驟 1・第 3 行</small> 集合的「加入 / 移除」和 XOR 的 x ⊕ x = 0 是同一個抵銷想法，代價是 O(n) 空間。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 13・第 6 行</small> 1 第二次出現：成對抵銷，移出 → {2, 4}。</li><li><span class="dr-k k-invariant">不變量</span> <small>步驟 13・第 6 行</small> 不變量：seen 恰好是「到目前為止出現奇數次」的數。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 16・第 6 行</small> 2 第二次出現：成對抵銷，移出 → {4}。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>成對抵銷：集合版與 XOR 版的思路相同。</li><li>集合需要 O(n) 空間；XOR 只要 O(1)。</li><li>題目要求 O(1) 空間時，就必須想到 XOR。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[4,1,2,1,2]},{"S":[]},[1,"singleNumber",["nums"],[["nums",0],["seen",1]]],4,[1,"singleNumber",["nums"],[["nums",0],["seen",1],["x",3]]],{"S":[4]},[1,"singleNumber",["nums"],[["nums",0],["seen",5],["x",3]]],1,[1,"singleNumber",["nums"],[["nums",0],["seen",5],["x",7]]],{"S":[1,4]},[1,"singleNumber",["nums"],[["nums",0],["seen",9],["x",7]]],2,[1,"singleNumber",["nums"],[["nums",0],["seen",9],["x",11]]],{"S":[1,2,4]},[1,"singleNumber",["nums"],[["nums",0],["seen",13],["x",11]]],[1,"singleNumber",["nums"],[["nums",0],["seen",13],["x",7]]],{"S":[2,4]},[1,"singleNumber",["nums"],[["nums",0],["seen",16],["x",7]]],[1,"singleNumber",["nums"],[["nums",0],["seen",16],["x",11]]],[1,"singleNumber",["nums"],[["nums",0],["seen",5],["x",11]]],[1,"singleNumber",["nums"],[["nums",0],["seen",1],["x",11]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"n":[["insight","集合的「加入 / 移除」和 XOR 的 x ⊕ x = 0 是同一個抵銷想法，代價是 O(n) 空間。"]]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[4],"h":[]},{"l":8,"k":1,"d":1,"s":[6],"h":[],"n":[["","4 第一次出現：加入，seen = {4}。"]]},{"l":4,"k":1,"d":1,"s":[8],"h":[]},{"l":5,"k":1,"d":1,"s":[8],"h":[]},{"l":8,"k":1,"d":1,"s":[10],"h":[],"n":[["","1 第一次出現：加入，seen = {1, 4}。"]]},{"l":4,"k":1,"d":1,"s":[12],"h":[]},{"l":5,"k":1,"d":1,"s":[12],"h":[]},{"l":8,"k":1,"d":1,"s":[14],"h":[],"n":[["","2 第一次出現：加入，seen = {1, 2, 4}。"]]},{"l":4,"k":1,"d":1,"s":[15],"h":[]},{"l":5,"k":1,"d":1,"s":[15],"h":[],"q":{"q":"x = 1，seen = {1, 2, 4}。1 在 seen 裡嗎？","o":["在","不在"],"a":0,"w":"第一個 1 在索引 1 被加入。"}},{"l":6,"k":1,"d":1,"s":[17],"h":[],"n":[["decision","1 第二次出現：成對抵銷，移出 → {2, 4}。"],["invariant","不變量：seen 恰好是「到目前為止出現奇數次」的數。"]]},{"l":4,"k":1,"d":1,"s":[18],"h":[]},{"l":5,"k":1,"d":1,"s":[18],"h":[]},{"l":6,"k":1,"d":1,"s":[19],"h":[],"n":[["decision","2 第二次出現：成對抵銷，移出 → {4}。"]]},{"l":4,"k":1,"d":1,"s":[19],"h":[]},{"l":9,"k":1,"d":1,"s":[20],"h":[],"r":3,"n":[["","只剩 4：它就是只出現一次的數。"]]}],"result":"4","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"第一次見到就加入集合、第二次見到就移除：成對的數一進一出，最後只剩只出現一次的那個。"}</script>
+</section>
+<h2 id="s9">知識遷移</h2>
 <p><strong>XOR 技巧家族</strong>：</p>
 <ul>
 <li><a href="0268-missing-number.html">268. Missing Number</a>：缺失數字——把 <code>0..n</code> 與陣列一起 XOR，成對抵銷後剩下缺的那個。</li>

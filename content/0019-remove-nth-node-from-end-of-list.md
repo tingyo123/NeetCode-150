@@ -46,16 +46,6 @@ class Solution:
         return dummy.next
 ```
 
-#### Dry Run（`1→2→3→4→5, n=2`）
-
-| 階段 | slow | fast |
-|---|---|---|
-| fast 先走 3 步 | dummy | 3 |
-| 同速前進 | 1 → 2 → 3 | 4 → 5 → None |
-| 刪除 | `3.next = 5` | |
-
-結果 `1→2→3→5`。
-
 **為何是 n+1 步？** 若只走 n 步，`slow` 會停在待刪節點本身，無法修改其前驅。另一種等價寫法是走 n 步、迴圈條件改為 `while fast.next`。
 
 #### 複雜度

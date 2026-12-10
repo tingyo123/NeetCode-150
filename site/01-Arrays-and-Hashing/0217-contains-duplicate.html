@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">瓶頸：「這個值之前出現過嗎？」</a></li><li><a href="#s4">解法一：雜湊集合（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">解法二：排序後比較相鄰（補充解法）</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">瓶頸：「這個值之前出現過嗎？」</a></li><li><a href="#s4">解法一：雜湊集合（核心解法）</a></li><li><a href="#s7">互動 Dry Run：雜湊集合 + 提早結束</a></li><li><a href="#s8">解法二：排序後比較相鄰（補充解法）</a></li><li><a href="#s9">互動 Dry Run：排序 + 相鄰比較</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Arrays &amp; Hashing（9 題）</div>
     <ul class="catlist"><li><a href="0217-contains-duplicate.html" aria-current="page"><span class="n">217</span><span>Contains Duplicate</span></a></li><li><a href="0242-valid-anagram.html"><span class="n">242</span><span>Valid Anagram</span></a></li><li><a href="0001-two-sum.html"><span class="n">1</span><span>Two Sum</span></a></li><li><a href="0049-group-anagrams.html"><span class="n">49</span><span>Group Anagrams</span></a></li><li><a href="0347-top-k-frequent-elements.html"><span class="n">347</span><span>Top K Frequent Elements</span></a></li><li><a href="0271-encode-and-decode-strings.html"><span class="n">271</span><span>Encode and Decode Strings</span></a></li><li><a href="0238-product-of-array-except-self.html"><span class="n">238</span><span>Product of Array Except Self</span></a></li><li><a href="0036-valid-sudoku.html"><span class="n">36</span><span>Valid Sudoku</span></a></li><li><a href="0128-longest-consecutive-sequence.html"><span class="n">128</span><span>Longest Consecutive Sequence</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　「是否有重複」等價於「掃描時是否遇到見過的值」；雜湊集合把每次查詢降到 O(1)，排序則讓重複值相鄰。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">瓶頸：「這個值之前出現過嗎？」</a></li><li><a href="#s4">解法一：雜湊集合（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">解法二：排序後比較相鄰（補充解法）</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">瓶頸：「這個值之前出現過嗎？」</a></li><li><a href="#s4">解法一：雜湊集合（核心解法）</a></li><li><a href="#s7">互動 Dry Run：雜湊集合 + 提早結束</a></li><li><a href="#s8">解法二：排序後比較相鄰（補充解法）</a></li><li><a href="#s9">互動 Dry Run：排序 + 相鄰比較</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>給定整數陣列 <code>nums</code>，若任一值出現至少兩次回傳 <code>True</code>，否則 <code>False</code>。</p>
@@ -629,7 +629,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <p>一行版本 <code>return len(set(nums)) &lt; len(nums)</code> 也正確，差別在於它一定會建完整個集合，無法提早結束；在重複出現得很早的輸入上較慢，但寫法最簡潔。</p>
 <h4 id="s6">複雜度</h4>
 <p>時間 O(n)（平均每次集合操作 O(1)），空間 O(n)。</p>
-<h3 id="s7">互動 Dry Run</h3>
+<h3 id="s7">互動 Dry Run：雜湊集合 + 提早結束</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">雜湊集合 + 提早結束</span><span class="dr-n">13 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().containsDuplicate([1, 2, 3, 1])</pre></div>
@@ -653,7 +653,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="kc">False</span>
 </code></pre></figure>
 <p>時間 O(n log n)；空間取決於排序：<code>sorted</code> 需 O(n)，若允許原地 <code>nums.sort()</code> 則額外空間為 Timsort 的 O(n) 最壞情況（其他語言的堆積排序可做到 O(1)）。當<strong>記憶體受限</strong>時，這是用時間換空間的選項。</p>
-<h2 id="s9">解法比較</h2>
+<h3 id="s9">互動 Dry Run：排序 + 相鄰比較</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">排序 + 相鄰比較</span><span class="dr-n">10 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().containsDuplicate([3, 1, 4, 2, 4])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">containsDuplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">nums</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>              <span class="c1"># 不修改呼叫端的輸入</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)):</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="k">if</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]:</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>                <span class="k">return</span> <span class="kc">True</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>        <span class="k">return</span> <span class="kc">False</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 10 步，輸出 <code>True</code>）。</p><ol><li><span class="dr-k k-insight">關鍵</span> <small>步驟 1・第 3 行</small> 排序後 nums = [1, 2, 3, 4, 4]：相同的值必定相鄰。</li><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 1・第 3 行</small> 用 <code>sorted</code> 產生新串列而不是 <code>nums.sort()</code>：不改動呼叫端的資料（代價是 O(n) 額外空間）。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 10・第 6 行</small> nums[3] = nums[4] = 4：找到重複，回傳 True。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>排序把「任意兩個是否相等」化簡成「相鄰兩個是否相等」：比較次數從 O(n²) 降到 n − 1 次。</li><li>時間 O(n log n)、不需要雜湊集合；若允許原地排序，額外空間可降到 O(1)。</li><li>排序是處理「重複／配對」問題的另一條通用路線，代價是失去原本的索引順序。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[1,2,3,4,4]},[1,"containsDuplicate",["nums"],[["nums",0]]],1,[1,"containsDuplicate",["nums"],[["nums",0],["i",2]]],2,[1,"containsDuplicate",["nums"],[["nums",0],["i",4]]],3,[1,"containsDuplicate",["nums"],[["nums",0],["i",6]]],4,[1,"containsDuplicate",["nums"],[["nums",0],["i",8]]],true],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[],"n":[["insight","排序後 nums = [1, 2, 3, 4, 4]：相同的值必定相鄰。"],["pitfall","用 `sorted` 產生新串列而不是 `nums.sort()`：不改動呼叫端的資料（代價是 O(n) 額外空間）。"]]},{"l":4,"k":1,"d":1,"s":[3],"h":[],"n":[["","比較相鄰的 nums[0] = 1 與 nums[1] = 2。"]]},{"l":5,"k":1,"d":1,"s":[3],"h":[],"n":[["","1 ≠ 2，繼續往右。"]]},{"l":4,"k":1,"d":1,"s":[5],"h":[],"n":[["","比較相鄰的 nums[1] = 2 與 nums[2] = 3。"]]},{"l":5,"k":1,"d":1,"s":[5],"h":[],"n":[["","2 ≠ 3，繼續往右。"]]},{"l":4,"k":1,"d":1,"s":[7],"h":[],"n":[["","比較相鄰的 nums[2] = 3 與 nums[3] = 4。"]]},{"l":5,"k":1,"d":1,"s":[7],"h":[],"n":[["","3 ≠ 4，繼續往右。"]]},{"l":4,"k":1,"d":1,"s":[9],"h":[],"n":[["","比較相鄰的 nums[3] = 4 與 nums[4] = 4。"]]},{"l":5,"k":1,"d":1,"s":[9],"h":[],"q":{"q":"nums[3] = 4、nums[4] = 4。這一對相等嗎？","o":["相等","不相等"],"a":0,"w":"原本分散在索引 2 與 4 的兩個 4，排序後變成相鄰。"}},{"l":6,"k":1,"d":1,"s":[9],"h":[],"r":10,"n":[["decision","nums[3] = nums[4] = 4：找到重複，回傳 True。"]]}],"result":"True","view":{"nums":{"ptr":["i"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"不用額外的集合：排序之後，相同的值一定緊挨在一起，只要比較每一對相鄰元素。"}</script>
+</section>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -681,7 +694,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s10">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <ul>
 <li><strong>存在性查詢 → 雜湊集合</strong>：凡是「是否見過 X」的問題，第一反應是 <code>set</code>。<a href="0001-two-sum.html">1. Two Sum</a> 是它的進階版（值 → 索引的 <code>dict</code>）。</li>
 <li><strong>排序讓相等元素相鄰</strong>：這個性質是 <a href="../02-Two-Pointers/0015-3sum.html">15. 3Sum</a>、<a href="../09-Backtracking/0090-subsets-ii.html">90. Subsets II</a>、<a href="../09-Backtracking/0040-combination-sum-ii.html">40. Combination Sum II</a> 中「去重」技巧的基礎——排序後跳過與前一個相同的元素。</li>

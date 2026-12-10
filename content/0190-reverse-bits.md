@@ -57,6 +57,20 @@ class Solution:
 
 預先計算 0–255 每個位元組的反轉結果，把 32 位拆成 4 個位元組，查表後以相反的順序組合。每次呼叫只需 4 次查表。這是「以空間換時間」的典型優化。
 
+```python solution title="位元組查表"
+class Solution:
+    TABLE = [int(f"{b:08b}"[::-1], 2) for b in range(256)]   # TABLE[b]：位元組 b 的 8 位反轉
+
+    def reverseBits(self, n: int) -> int:
+        res = 0
+        for _ in range(4):
+            res = (res << 8) | self.TABLE[n & 0xFF]   # 取最低位元組、反轉後接到結果尾端
+            n >>= 8
+        return res
+```
+
+最低的位元組最先被取出，反轉後最終位於最高位——4 個位元組的順序與每個位元組內部同時被反轉。
+
 ## 知識遷移
 
 - **固定寬度的位元運算**：Python 的整數是無限精度，處理 32 位元題目時要注意截斷（[[0371]] 的負數處理更需要小心）。

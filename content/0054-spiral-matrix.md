@@ -83,6 +83,17 @@ class Solution:
 
 `res += matrix.pop(0)`，然後把剩下的矩陣**逆時針**旋轉 90°（`list(zip(*matrix))[::-1]`），重複直到矩陣為空。極短，但每次旋轉都是 O(mn)，總計 O(mn·min(m,n))。
 
+```python solution title="剝掉第一列 + 逆時針旋轉"
+class Solution:
+    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
+        matrix = [row[:] for row in matrix]   # 不修改輸入
+        res = []
+        while matrix:
+            res += matrix.pop(0)              # 剝掉第一列
+            matrix = [list(col) for col in zip(*matrix)][::-1]   # 剩下的逆時針旋轉 90°
+        return res
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 額外空間 | 特點 |

@@ -77,6 +77,21 @@ class Solution:
 
 從右上角出發：比 target 大就左移（排除一行），比 target 小就下移（排除一列）。O(m + n)。在本題不是最優，但它是 **LeetCode 240（只保證每列、每行各自遞增）** 的標準解，因為那題無法攤平。原理與 [[0167]] 的「每步排除一整列或一整行」完全相同。
 
+```python solution title="右上角階梯搜尋 O(m + n)"
+class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        r, c = 0, len(matrix[0]) - 1          # 從右上角出發
+        while r < len(matrix) and c >= 0:
+            v = matrix[r][c]
+            if v == target:
+                return True
+            if v > target:
+                c -= 1                        # 這一行往下只會更大：整行排除
+            else:
+                r += 1                        # 這一列往左只會更小：整列排除
+        return False
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 依賴的條件 |

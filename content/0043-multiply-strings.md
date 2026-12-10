@@ -81,6 +81,47 @@ class Solution:
 
 把每個數拆成高低兩半，用 3 次（而非 4 次）乘法遞迴計算，O(n^1.585)。Python 內建的大整數乘法在大數時就使用 Karatsuba。對本題的長度（200 位）沒有必要。
 
+```python solution title="Karatsuba（只用逐位運算）"
+class Solution:
+    def multiply(self, num1: str, num2: str) -> str:
+        def add(a, b):                        # 十進位字串相加
+            res, carry, i, j = [], 0, len(a) - 1, len(b) - 1
+            while i >= 0 or j >= 0 or carry:
+                carry += (ord(a[i]) - 48 if i >= 0 else 0) + (ord(b[j]) - 48 if j >= 0 else 0)
+                res.append(chr(carry % 10 + 48))
+                carry //= 10
+                i -= 1
+                j -= 1
+            return "".join(reversed(res)).lstrip("0") or "0"
+
+        def sub(a, b):                        # 十進位字串相減（a ≥ b）
+            res, borrow, i, j = [], 0, len(a) - 1, len(b) - 1
+            while i >= 0:
+                v = ord(a[i]) - 48 - borrow - (ord(b[j]) - 48 if j >= 0 else 0)
+                borrow = 1 if v < 0 else 0
+                res.append(chr(v + 10 * borrow + 48))
+                i -= 1
+                j -= 1
+            return "".join(reversed(res)).lstrip("0") or "0"
+
+        def kara(x, y):
+            n = max(len(x), len(y))
+            if n == 1:                        # 單一位數：直接相乘
+                return str((ord(x) - 48) * (ord(y) - 48))
+            x, y = x.zfill(n), y.zfill(n)
+            m = (n + 1) // 2                  # 低半部的位數
+            a, b = x[:-m], x[-m:]             # x = a·10^m + b
+            c, d = y[:-m], y[-m:]             # y = c·10^m + d
+            ac = kara(a, c)
+            bd = kara(b, d)
+            ad_bc = sub(sub(kara(add(a, b), add(c, d)), ac), bd)   # 第 3 次乘法換掉 ad 與 bc 兩次
+            return add(add(ac + "0" * (2 * m), ad_bc + "0" * m), bd)
+
+        return kara(num1, num2)
+```
+
+三次遞迴乘法：T(n) = 3T(n/2) + O(n) → O(n^log₂3) ≈ O(n^1.585)。
+
 ## 知識遷移
 
 - **大數運算**：字串相加（LeetCode 415）、[[0066]]（加一）、[[0002]]（鏈結串列相加）——都是「逐位運算 + 進位」。

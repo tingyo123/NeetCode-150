@@ -64,6 +64,23 @@ class Solution:
 
 Manacher 演算法求出每個中心的最大回文半徑 `p[i]` 後，以該中心為中心的回文數就是 `⌈p[i]/2⌉`（依插入分隔符的方式而定），O(n) 總計。
 
+```python solution title="Manacher 計數 O(n)"
+class Solution:
+    def countSubstrings(self, s: str) -> int:
+        t = "#" + "#".join(s) + "#"
+        n = len(t)
+        p = [0] * n                           # p[i]：以 t[i] 為中心的最大回文半徑
+        center = right = 0
+        for i in range(n):
+            if i < right:
+                p[i] = min(right - i, p[2 * center - i])    # 鏡像下界
+            while i - p[i] - 1 >= 0 and i + p[i] + 1 < n and t[i - p[i] - 1] == t[i + p[i] + 1]:
+                p[i] += 1
+            if i + p[i] > right:
+                center, right = i, i + p[i]
+        return sum((r + 1) // 2 for r in p)   # 半徑 r 的中心貢獻 ⌈r/2⌉ 個回文
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 空間 |

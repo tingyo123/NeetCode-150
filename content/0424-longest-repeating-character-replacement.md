@@ -78,6 +78,21 @@ class Solution:
 
 固定目標字母 c，問題變成「最多把 k 個非 c 字元換掉的最長視窗」——這就是「視窗內最多 k 個 0」的經典題（LeetCode 1004）。對 26 個字母各做一次 O(n)。思路最直觀，也說明了為何 maxFreq 是關鍵：它等於自動挑選了最好的 c。
 
+```python solution title="逐字母枚舉 O(26·n)"
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        best = 0
+        for c in sorted(set(s)):              # 固定「最後統一成」的字母 c
+            l = others = 0                    # others：視窗中不是 c 的字元數（要被換掉的）
+            for r, ch in enumerate(s):
+                others += ch != c
+                while others > k:             # 要換的超過 k 個：收縮
+                    others -= s[l] != c
+                    l += 1
+                best = max(best, r - l + 1)
+        return best
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 視窗是否總是合法 | 重點 |

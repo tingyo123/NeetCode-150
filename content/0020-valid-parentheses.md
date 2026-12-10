@@ -55,6 +55,16 @@ class Solution:
 
 不斷將 `"()"`、`"[]"`、`"{}"` 替換為空字串，直到不再變化，檢查是否為空。正確但最壞 O(n²)。它說明了有效括號的**遞迴結構**：有效字串一定包含一對相鄰的匹配括號，刪除後仍有效。
 
+```python solution title="反覆刪除相鄰的成對括號"
+class Solution:
+    def isValid(self, s: str) -> bool:
+        prev = None
+        while s != prev:                      # 直到某一輪什麼都刪不掉
+            prev = s
+            s = s.replace("()", "").replace("[]", "").replace("{}", "")
+        return s == ""
+```
+
 ## 知識遷移
 
 **堆疊的辨識線索**：「最近的、尚未處理的」元素需要被優先處理；巢狀結構；需要「回到上一層」。

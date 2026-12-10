@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""互動 Dry Run：規格載入、核心解法定位、實際執行追蹤、頁面元件生成與一致性檢查。
+"""互動 Dry Run：規格載入、解法定位、實際執行追蹤、頁面元件生成與一致性檢查。
 
-每題的規格在 dryrun/*.py 的 SPECS 字典（見 dryrun/README.md）。追蹤在獨立子行程中以
+每題的規格在 dryrun/*.py 的 SPECS / EXTRA / SUPP 字典（見 dryrun/README.md）。
+核心解法與補充解法都必須有 Dry Run；只有「過渡解法」不需要。追蹤在獨立子行程中以
 sys.settrace 實際執行 content/*.md 裡的解法程式碼，因此每一步的狀態就是 Python 的真實狀態。
 
 用法：python3 tools/dryrun.py            # 追蹤全部題目並做一致性檢查（不寫檔）
       python3 tools/dryrun.py 0001 0049  # 只檢查指定題號
       python3 tools/dryrun.py --stats    # 列出每題步數與註解數
+      python3 tools/dryrun.py --todo     # 只列出還缺 Dry Run 的解法
 """
 import html
 import json
@@ -29,7 +31,9 @@ KINDS = {"decision": "決策", "invariant": "不變量", "prune": "剪枝", "pit
 
 
 def load_specs():
-    """題號 → 規格串列（一題可有多個核心解法，各自一個 Dry Run；除第一個外都要用 sol 指定解法）。"""
+    """題號 → 規格串列（一題可有多個解法，各自一個 Dry Run；除 SPECS 外都要用 sol 指定解法）。
+
+    SPECS：第一個核心解法；EXTRA：同一題的其他核心解法；SUPP：補充解法。"""
     specs = {}
     for f in sorted(DRY.glob("*.py")):
         g = runpy.run_path(str(f))
@@ -37,11 +41,16 @@ def load_specs():
             if k in specs:
                 raise ValueError(f"重複的 Dry Run 規格 {k}（{f.name}）")
             specs[k] = [dict(x, _file=f.name) for x in (v if isinstance(v, list) else [v])]
-        for k, v in g.get("EXTRA", {}).items():  # 同一題的其他核心解法
-            for x in (v if isinstance(v, list) else [v]):
-                if not x.get("sol"):
-                    raise ValueError(f"{k} 的 EXTRA 規格必須指定 sol（{f.name}）")
-                specs.setdefault(k, []).append(dict(x, _file=f.name))
+        for group in ("EXTRA", "SUPP"):  # 同一題的其他核心解法 / 補充解法
+            for k, v in g.get(group, {}).items():
+                for x in (v if isinstance(v, list) else [v]):
+                    if not x.get("sol"):
+                        raise ValueError(f"{k} 的 {group} 規格必須指定 sol（{f.name}）")
+                    specs.setdefault(k, []).append(dict(x, _file=f.name, _group=group))
+    for k, lst in specs.items():
+        sols = [x.get("sol") for x in lst if x.get("sol")]
+        if len(sols) != len(set(sols)):
+            raise ValueError(f"{k} 有重複指定同一個解法的 Dry Run 規格")
     return specs
 
 
@@ -59,6 +68,25 @@ def core_titles(body):
 
 
 HEAD_RE = re.compile(r"^#{2,3} .*$", re.M)
+
+
+def is_transitional(heading):
+    """「過渡解法」標題（不需要 Dry Run）；同時標為補充或核心的不算。"""
+    return "過渡" in heading and "補充" not in heading and "核心" not in heading
+
+
+def required_titles(body):
+    """需要 Dry Run 的 solution 標題：除了「過渡解法」標題下的之外，全部（核心 + 補充）。"""
+    heads = list(HEAD_RE.finditer(body))
+    out = []
+    for f in fences(body):
+        if "solution" not in f[1]:
+            continue
+        above = [h.group(0) for h in heads if h.start() < f[4].start()]
+        if above and is_transitional(above[-1]):
+            continue
+        out.append(f[2].get("title", ""))
+    return out
 
 
 def core_solution(body, title=None):
@@ -186,12 +214,13 @@ def widget_html(p, spec, data, code, title):
 
 
 def coverage(p, lst):
-    """檢查每個核心解法都有 Dry Run，回傳缺少的解法標題。"""
+    """檢查每個核心解法與補充解法都有 Dry Run，回傳缺少的解法標題。"""
     _, body = parse_front(content_path(p).read_text(encoding="utf-8"))
     have = set()
     for spec in lst:
         have.add(core_solution(body, spec.get("sol"))[0])
-    return [t for t in core_titles(body) if t not in have]
+    need = core_titles(body) + required_titles(body)
+    return list(dict.fromkeys(t for t in need if t not in have))
 
 
 def widget_for(p, specs):
@@ -210,6 +239,18 @@ def main(argv):
     _, probs = load_meta()
     specs = load_specs()
     stats = "--stats" in argv
+    if "--todo" in argv:
+        n = 0
+        for p in probs:
+            try:
+                lack = coverage(p, specs.get(p["id"], []))
+            except Exception as e:  # noqa: BLE001
+                lack = [f"{type(e).__name__}: {e}"]
+            for t in lack:
+                n += 1
+                print(f"{p['id']} {p['slug']}: {t}")
+        print(f"缺少 {n} 個")
+        return 1 if n else 0
     ids = [a for a in argv if not a.startswith("--")]
     targets = [p for p in probs if not ids or p["id"] in ids]
     bad = missing = 0
@@ -227,7 +268,7 @@ def main(argv):
             lack = [f"{type(e).__name__}: {e}"]
         if lack:
             bad += 1
-            print(f"✗ {p['id']} {p['slug']}\n    缺少核心解法的 Dry Run：{lack}")
+            print(f"✗ {p['id']} {p['slug']}\n    缺少 Dry Run 的解法：{lack}")
         for spec in lst:
             count += 1
             try:

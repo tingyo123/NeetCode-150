@@ -86,6 +86,36 @@ class Solution:
 
 對 m 個不同元素依頻率做 Hoare/Lomuto 分割，找到「第 k 大頻率」的分界點，左側即為答案。平均 O(m)、最壞 O(m²)（隨機化樞紐可避免刻意構造的最壞輸入）。分割邏輯在 [[0215]] 詳細推導，這裡不重複。
 
+```python solution title="快速選擇（Lomuto 分割）"
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        cnt = Counter(nums)
+        items = list(cnt)                     # m 個不同元素
+
+        def partition(lo, hi):                # 以 items[hi] 的頻率為樞紐；頻率較高的放到左邊
+            pivot = cnt[items[hi]]
+            i = lo
+            for j in range(lo, hi):
+                if cnt[items[j]] > pivot:
+                    items[i], items[j] = items[j], items[i]
+                    i += 1
+            items[i], items[hi] = items[hi], items[i]
+            return i                          # 樞紐的最終位置：左邊都比它頻繁
+
+        lo, hi = 0, len(items) - 1
+        while lo <= hi:
+            p = partition(lo, hi)
+            if p == k - 1:                    # 樞紐恰好是第 k 頻繁：左側 k 個就是答案
+                break
+            if p < k - 1:
+                lo = p + 1
+            else:
+                hi = p - 1
+        return items[:k]
+```
+
+這裡固定取區間最後一個元素當樞紐，方便追蹤；實務上先把隨機一個元素換到 `hi`，就能避開刻意構造的最壞輸入。
+
 ## 解法比較
 
 | 解法 | 時間 | 空間 | 適用情境 |

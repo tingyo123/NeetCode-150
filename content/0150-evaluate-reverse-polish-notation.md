@@ -59,6 +59,30 @@ class Solution:
 
 最後一個 token 一定是運算子（或唯一的數字）；它的右運算元是「緊接在前的完整子表示式」，左運算元是再前面的子表示式。從尾端遞迴解析即可，等於把堆疊交給呼叫堆疊。結構上更接近「表示式樹」：後綴表示式就是表示式樹的後序走訪。
 
+```python solution title="從尾端遞迴解析"
+class Solution:
+    def evalRPN(self, tokens: List[str]) -> int:
+        pos = len(tokens)
+
+        def parse():                          # 解析「結尾在 pos − 1 的完整子表示式」並求值
+            nonlocal pos
+            pos -= 1
+            tok = tokens[pos]
+            if tok not in {"+", "-", "*", "/"}:
+                return int(tok)
+            right = parse()                   # 緊接在前的子表示式是右運算元
+            left = parse()                    # 再往前的是左運算元
+            if tok == "+":
+                return left + right
+            if tok == "-":
+                return left - right
+            if tok == "*":
+                return left * right
+            return int(left / right)          # 向零截斷
+
+        return parse()
+```
+
 ## 知識遷移
 
 - **表示式樹與走訪**：前序 = 波蘭表示式、中序 = 一般寫法（需括號）、後序 = 逆波蘭。理解這點就能把 [[0105]]（由走訪序列重建樹）與本題連起來。

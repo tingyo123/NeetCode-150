@@ -85,6 +85,30 @@ class Solution:
 
 把字典建成 Trie（[[0208]]），從每個可達的位置 i 沿著 s 在 Trie 上走，走到 `is_end` 的節點就把對應位置設為可達。避免了反覆的切片與雜湊，每個位置 O(L)。
 
+```python solution title="Trie + 可達位置"
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        trie = {}
+        for w in wordDict:                    # 建 Trie：巢狀字典，"$" 表示單字結尾
+            node = trie
+            for ch in w:
+                node = node.setdefault(ch, {})
+            node["$"] = True
+        n = len(s)
+        ok = [True] + [False] * n             # ok[i]：s[:i] 能被切分
+        for i in range(n):
+            if not ok[i]:
+                continue
+            node = trie
+            for j in range(i, n):             # 從 i 沿著 s 在 Trie 上往下走
+                node = node.get(s[j])
+                if node is None:              # 沒有單字以 s[i..j] 為前綴：停止
+                    break
+                if "$" in node:               # s[i..j] 是單字：j+1 可達
+                    ok[j + 1] = True
+        return ok[n]
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 備註 |

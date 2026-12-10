@@ -12,9 +12,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 13,
+   "dryrun": 23,
    "dryrun_solutions": [
-    "雜湊集合 + 提早結束"
+    "雜湊集合 + 提早結束",
+    "排序 + 相鄰比較"
    ]
   },
   "0242": {
@@ -46,9 +47,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 13,
+   "dryrun": 29,
    "dryrun_solutions": [
-    "一次掃描雜湊表 O(n)"
+    "一次掃描雜湊表 O(n)",
+    "排序 + 雙指標 O(n log n)"
    ]
   },
   "0049": {
@@ -63,9 +65,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 15,
+   "dryrun": 48,
    "dryrun_solutions": [
-    "排序鍵 O(n·k log k)"
+    "排序鍵 O(n·k log k)",
+    "計數鍵 O(n·k)"
    ]
   },
   "0347": {
@@ -74,16 +77,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 48,
+   "dryrun": 84,
    "dryrun_solutions": [
     "最小堆積 O(n + m log k)",
-    "桶排序 O(n)"
+    "桶排序 O(n)",
+    "快速選擇（Lomuto 分割）"
    ]
   },
   "0271": {
@@ -98,9 +102,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 19,
+   "dryrun": 48,
    "dryrun_solutions": [
-    "長度前綴編碼"
+    "長度前綴編碼",
+    "跳脫字元"
    ]
   },
   "0238": {
@@ -109,16 +114,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 41,
+   "dryrun": 58,
    "dryrun_solutions": [
     "兩個輔助陣列 O(n) / O(n)",
-    "O(1) 額外空間"
+    "O(1) 額外空間",
+    "除法 + 零的分情況"
    ]
   },
   "0036": {
@@ -133,9 +139,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 68,
+   "dryrun": 180,
    "dryrun_solutions": [
-    "雜湊集合"
+    "雜湊集合",
+    "位元遮罩"
    ]
   },
   "0128": {
@@ -150,9 +157,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 34,
+   "dryrun": 86,
    "dryrun_solutions": [
-    "雜湊集合 O(n)"
+    "雜湊集合 O(n)",
+    "區間端點合併（線上版）"
    ]
   },
   "0125": {
@@ -184,9 +192,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 15,
+   "dryrun": 22,
    "dryrun_solutions": [
-    "雙指標 O(n) / O(1)"
+    "雙指標 O(n) / O(1)",
+    "二分搜尋 O(n log n)"
    ]
   },
   "0015": {
@@ -201,9 +210,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 68,
+   "dryrun": 141,
    "dryrun_solutions": [
-    "排序 + 雙指標 O(n²)"
+    "排序 + 雙指標 O(n²)",
+    "排序外層 + 雜湊內層"
    ]
   },
   "0011": {
@@ -234,10 +244,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 62,
+   "dryrun": 111,
    "dryrun_solutions": [
     "前後綴最大值 O(n) / O(n)",
-    "雙指標 O(n) / O(1)"
+    "雙指標 O(n) / O(1)",
+    "單調遞減堆疊 O(n)"
    ]
   },
   "0121": {
@@ -252,9 +263,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 19,
+   "dryrun": 55,
    "dryrun_solutions": [
-    "前綴最小值 O(n)"
+    "前綴最小值 O(n)",
+    "雙指標視角",
+    "差分 + Kadane"
    ]
   },
   "0003": {
@@ -281,16 +294,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 82,
+   "dryrun": 174,
    "dryrun_solutions": [
     "滑動視窗 O(26·n)",
-    "不縮小視窗 O(n)"
+    "不縮小視窗 O(n)",
+    "逐字母枚舉 O(26·n)"
    ]
   },
   "0567": {
@@ -299,16 +313,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 81,
+   "dryrun": 114,
    "dryrun_solutions": [
     "固定視窗 O(26·n)",
-    "matches 計數 O(n)"
+    "matches 計數 O(n)",
+    "可變視窗：超量就收縮"
    ]
   },
   "0076": {
@@ -317,15 +332,16 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 1,
+   "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 75,
+   "dryrun": 129,
    "dryrun_solutions": [
-    "最短覆蓋視窗 O(m + n)"
+    "最短覆蓋視窗 O(m + n)",
+    "只在相關字元上滑動"
    ]
   },
   "0239": {
@@ -334,15 +350,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 63,
+   "dryrun": 128,
    "dryrun_solutions": [
-    "單調佇列 O(n)"
+    "單調佇列 O(n)",
+    "最大堆積 O(n log n)",
+    "分塊前後綴最大值 O(n)"
    ]
   },
   "0704": {
@@ -369,15 +387,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 22,
+   "dryrun": 60,
    "dryrun_solutions": [
-    "一次二分 O(log(mn))"
+    "一次二分 O(log(mn))",
+    "先找列，再找行",
+    "右上角階梯搜尋 O(m + n)"
    ]
   },
   "0875": {
@@ -409,9 +429,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 15,
+   "dryrun": 28,
    "dryrun_solutions": [
-    "二分 O(log n)"
+    "二分 O(log n)",
+    "閉區間 + 提早結束"
    ]
   },
   "0033": {
@@ -420,15 +441,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 17,
+   "dryrun": 69,
    "dryrun_solutions": [
-    "一次二分 O(log n)"
+    "一次二分 O(log n)",
+    "找旋轉點 + 二分",
+    "先找旋轉點，再在虛擬有序陣列上二分"
    ]
   },
   "0981": {
@@ -443,9 +466,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 22,
+   "dryrun": 57,
    "dryrun_solutions": [
-    "雜湊 + bisect"
+    "雜湊 + bisect",
+    "手寫 upper bound"
    ]
   },
   "0004": {
@@ -460,9 +484,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 27,
+   "dryrun": 57,
    "dryrun_solutions": [
-    "二分切點 O(log min(m,n))"
+    "二分切點 O(log min(m,n))",
+    "第 k 小折半 O(log(m+n))"
    ]
   },
   "0206": {
@@ -495,9 +520,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 24,
+   "dryrun": 41,
    "dryrun_solutions": [
-    "迭代 O(m+n) / O(1)"
+    "迭代 O(m+n) / O(1)",
+    "遞迴 O(m+n) / O(m+n) 堆疊"
    ]
   },
   "0141": {
@@ -529,9 +555,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 33,
+   "dryrun": 61,
    "dryrun_solutions": [
-    "三步驟 O(n) / O(1)"
+    "三步驟 O(n) / O(1)",
+    "存入陣列 O(n) / O(n)"
    ]
   },
   "0019": {
@@ -575,15 +602,16 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 1,
+   "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 42,
+   "dryrun": 71,
    "dryrun_solutions": [
-    "逐位加法 O(max(m,n))"
+    "逐位加法 O(max(m,n))",
+    "遞迴逐位相加"
    ]
   },
   "0287": {
@@ -592,16 +620,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 41,
+   "dryrun": 61,
    "dryrun_solutions": [
     "值域二分 O(n log n) / O(1)",
-    "Floyd 判環 O(n) / O(1)"
+    "Floyd 判環 O(n) / O(1)",
+    "逐位元比較計數 O(n log n)"
    ]
   },
   "0146": {
@@ -616,9 +645,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 67,
+   "dryrun": 84,
    "dryrun_solutions": [
-    "雜湊表 + 雙向串列"
+    "雜湊表 + 雙向串列",
+    "OrderedDict"
    ]
   },
   "0023": {
@@ -627,16 +657,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 116,
+   "dryrun": 158,
    "dryrun_solutions": [
     "最小堆積 O(N log k)",
-    "分治合併 O(N log k)"
+    "分治合併 O(N log k)",
+    "收集後排序 O(N log N)"
    ]
   },
   "0025": {
@@ -651,9 +682,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 57,
+   "dryrun": 104,
    "dryrun_solutions": [
-    "迭代 O(n) / O(1)"
+    "迭代 O(n) / O(1)",
+    "遞迴 O(n) / O(n/k) 堆疊"
    ]
   },
   "0020": {
@@ -662,15 +694,16 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 1,
+   "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 19,
+   "dryrun": 31,
    "dryrun_solutions": [
-    "堆疊 O(n)"
+    "堆疊 O(n)",
+    "反覆刪除相鄰的成對括號"
    ]
   },
   "0155": {
@@ -685,9 +718,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 11,
+   "dryrun": 49,
    "dryrun_solutions": [
-    "成對儲存"
+    "成對儲存",
+    "輔助堆疊",
+    "差值編碼"
    ]
   },
   "0150": {
@@ -696,15 +731,16 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 1,
+   "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 38,
+   "dryrun": 74,
    "dryrun_solutions": [
-    "堆疊 O(n)"
+    "堆疊 O(n)",
+    "從尾端遞迴解析"
    ]
   },
   "0739": {
@@ -719,9 +755,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 46,
+   "dryrun": 96,
    "dryrun_solutions": [
-    "單調堆疊 O(n)"
+    "單調堆疊 O(n)",
+    "利用已算出的答案跳躍"
    ]
   },
   "0853": {
@@ -730,16 +767,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 46,
+   "dryrun": 66,
    "dryrun_solutions": [
     "排序 + 堆疊 O(n log n)",
-    "只保留最近領頭時間"
+    "只保留最近領頭時間",
+    "單調堆疊寫法"
    ]
   },
   "0084": {
@@ -748,16 +786,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 124,
+   "dryrun": 171,
    "dryrun_solutions": [
     "分別求左右邊界",
-    "單調堆疊一次掃描 O(n)"
+    "單調堆疊一次掃描 O(n)",
+    "以最矮柱子分治"
    ]
   },
   "0226": {
@@ -772,9 +811,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 32,
+   "dryrun": 64,
    "dryrun_solutions": [
-    "遞迴 O(n)"
+    "遞迴 O(n)",
+    "BFS 佇列"
    ]
   },
   "0104": {
@@ -789,10 +829,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 64,
+   "dryrun": 112,
    "dryrun_solutions": [
     "遞迴 O(n)",
-    "BFS 層數"
+    "BFS 層數",
+    "堆疊 (node, depth)"
    ]
   },
   "0543": {
@@ -807,9 +848,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 42,
+   "dryrun": 141,
    "dryrun_solutions": [
-    "後序 DFS O(n)"
+    "後序 DFS O(n)",
+    "迭代後序 + 高度表"
    ]
   },
   "0110": {
@@ -824,9 +866,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 40,
+   "dryrun": 85,
    "dryrun_solutions": [
-    "由下而上 O(n)"
+    "由下而上 O(n)",
+    "回傳 (balanced, height)"
    ]
   },
   "0100": {
@@ -835,15 +878,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 15,
+   "dryrun": 82,
    "dryrun_solutions": [
-    "同步遞迴 O(min(m,n))"
+    "同步遞迴 O(min(m,n))",
+    "成對 BFS",
+    "含空節點標記的前序序列化"
    ]
   },
   "0572": {
@@ -858,10 +903,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 116,
+   "dryrun": 207,
    "dryrun_solutions": [
     "遞迴 O(m·n)",
-    "序列化 + 子字串搜尋"
+    "序列化 + 子字串搜尋",
+    "子樹雜湊（含碰撞確認）"
    ]
   },
   "0235": {
@@ -876,9 +922,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 12,
+   "dryrun": 22,
    "dryrun_solutions": [
-    "BST 分岔點 O(h) / O(1)"
+    "BST 分岔點 O(h) / O(1)",
+    "遞迴"
    ]
   },
   "0102": {
@@ -893,9 +940,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 45,
+   "dryrun": 100,
    "dryrun_solutions": [
-    "BFS O(n)"
+    "BFS O(n)",
+    "DFS + 深度索引"
    ]
   },
   "0199": {
@@ -928,9 +976,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 47,
+   "dryrun": 96,
    "dryrun_solutions": [
-    "DFS 傳遞路徑最大值"
+    "DFS 傳遞路徑最大值",
+    "迭代 (node, path_max)"
    ]
   },
   "0098": {
@@ -939,16 +988,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 53,
+   "dryrun": 103,
    "dryrun_solutions": [
     "區間約束 DFS",
-    "迭代中序 + 前驅比較"
+    "迭代中序 + 前驅比較",
+    "後序回傳 (是否合法, 最小值, 最大值)"
    ]
   },
   "0230": {
@@ -963,9 +1013,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 31,
+   "dryrun": 72,
    "dryrun_solutions": [
-    "迭代中序 O(h + k)"
+    "迭代中序 O(h + k)",
+    "遞迴中序 + 計數"
    ]
   },
   "0105": {
@@ -974,15 +1025,16 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 62,
+   "dryrun": 105,
    "dryrun_solutions": [
-    "遞迴 O(n)"
+    "遞迴 O(n)",
+    "迭代 + 堆疊 O(n)"
    ]
   },
   "0124": {
@@ -1014,9 +1066,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 95,
+   "dryrun": 194,
    "dryrun_solutions": [
-    "前序遞迴"
+    "前序遞迴",
+    "BFS 層序"
    ]
   },
   "0208": {
@@ -1031,9 +1084,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 66,
+   "dryrun": 123,
    "dryrun_solutions": [
-    "dict 子節點"
+    "dict 子節點",
+    "26 格陣列子節點"
    ]
   },
   "0211": {
@@ -1048,9 +1102,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 77,
+   "dryrun": 90,
    "dryrun_solutions": [
-    "Trie + DFS"
+    "Trie + DFS",
+    "依長度分組（基準解法）"
    ]
   },
   "0212": {
@@ -1082,10 +1137,12 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 134,
+   "dryrun": 163,
    "dryrun_solutions": [
     "二元決策回溯",
-    "枚舉下一個元素（每個節點都是答案）"
+    "枚舉下一個元素（每個節點都是答案）",
+    "迭代擴充",
+    "位元遮罩"
    ]
   },
   "0039": {
@@ -1100,9 +1157,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 112,
+   "dryrun": 241,
    "dryrun_solutions": [
-    "回溯 + 排序剪枝"
+    "回溯 + 排序剪枝",
+    "二元決策（可重複選）"
    ]
   },
   "0040": {
@@ -1117,9 +1175,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 95,
+   "dryrun": 222,
    "dryrun_solutions": [
-    "同層去重回溯"
+    "同層去重回溯",
+    "值計數回溯"
    ]
   },
   "0046": {
@@ -1134,10 +1193,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 327,
+   "dryrun": 336,
    "dryrun_solutions": [
     "used 陣列",
-    "原地交換"
+    "原地交換",
+    "逐一插入"
    ]
   },
   "0090": {
@@ -1152,10 +1212,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 137,
+   "dryrun": 154,
    "dryrun_solutions": [
     "同層去重",
-    "不選則跳過所有相同值"
+    "不選則跳過所有相同值",
+    "迭代擴充（重複時只擴充新增部分）"
    ]
   },
   "0022": {
@@ -1170,9 +1231,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 57,
+   "dryrun": 79,
    "dryrun_solutions": [
-    "計數約束回溯"
+    "計數約束回溯",
+    "遞迴分解 + 記憶化"
    ]
   },
   "0079": {
@@ -1187,9 +1249,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 67,
+   "dryrun": 121,
    "dryrun_solutions": [
-    "DFS 回溯"
+    "DFS 回溯",
+    "DFS + 計數預檢 + 反轉剪枝"
    ]
   },
   "0131": {
@@ -1221,9 +1284,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 104,
+   "dryrun": 115,
    "dryrun_solutions": [
-    "回溯"
+    "回溯",
+    "逐位擴充"
    ]
   },
   "0051": {
@@ -1238,9 +1302,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 303,
+   "dryrun": 472,
    "dryrun_solutions": [
-    "回溯 + 集合"
+    "回溯 + 集合",
+    "位元遮罩"
    ]
   },
   "0703": {
@@ -1272,9 +1337,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 23,
+   "dryrun": 100,
    "dryrun_solutions": [
-    "最大堆積（負值）"
+    "最大堆積（負值）",
+    "桶計數"
    ]
   },
   "0973": {
@@ -1307,10 +1373,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 42,
+   "dryrun": 64,
    "dryrun_solutions": [
     "大小 k 最小堆積",
-    "快速選擇（三路分割）平均 O(n)"
+    "快速選擇（三路分割）平均 O(n)",
+    "計數 O(n + 值域)"
    ]
   },
   "0621": {
@@ -1377,9 +1444,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 126,
+   "dryrun": 346,
    "dryrun_solutions": [
-    "DFS（迭代堆疊）"
+    "DFS（迭代堆疊）",
+    "BFS",
+    "併查集"
    ]
   },
   "0695": {
@@ -1388,15 +1457,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 62,
+   "dryrun": 271,
    "dryrun_solutions": [
-    "遞迴 DFS"
+    "遞迴 DFS",
+    "BFS 計數",
+    "併查集 + 分量大小"
    ]
   },
   "0133": {
@@ -1411,9 +1482,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 50,
+   "dryrun": 97,
    "dryrun_solutions": [
-    "遞迴 DFS"
+    "遞迴 DFS",
+    "BFS"
    ]
   },
   "0286": {
@@ -1439,15 +1511,16 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 1,
+   "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 142,
+   "dryrun": 291,
    "dryrun_solutions": [
-    "多源 BFS 分層"
+    "多源 BFS 分層",
+    "佇列記錄感染時間"
    ]
   },
   "0417": {
@@ -1479,9 +1552,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 83,
+   "dryrun": 258,
    "dryrun_solutions": [
-    "邊界出發標記安全區"
+    "邊界出發標記安全區",
+    "併查集 + 虛擬節點"
    ]
   },
   "0207": {
@@ -1526,16 +1600,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 94,
+   "dryrun": 144,
    "dryrun_solutions": [
     "併查集",
-    "DFS 連通性"
+    "DFS 連通性",
+    "DFS 找無向環（記錄父節點）"
    ]
   },
   "0323": {
@@ -1568,9 +1643,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 44,
+   "dryrun": 124,
    "dryrun_solutions": [
-    "併查集"
+    "併查集",
+    "DFS 找環 + 從尾端挑邊"
    ]
   },
   "0127": {
@@ -1597,15 +1673,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 50,
+   "dryrun": 183,
    "dryrun_solutions": [
-    "Dijkstra O(E log V)"
+    "Dijkstra O(E log V)",
+    "Bellman-Ford O(VE)",
+    "Floyd-Warshall O(V³)"
    ]
   },
   "0332": {
@@ -1638,9 +1716,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 115,
+   "dryrun": 327,
    "dryrun_solutions": [
-    "Prim 陣列版 O(V²)"
+    "Prim 陣列版 O(V²)",
+    "Prim 堆積版 O(V² log V)",
+    "Kruskal O(V² log V)"
    ]
   },
   "0778": {
@@ -1655,10 +1735,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 253,
+   "dryrun": 450,
    "dryrun_solutions": [
     "Dijkstra（代價為路徑最大高度）",
-    "二分 t + BFS"
+    "二分 t + BFS",
+    "併查集按高度點亮"
    ]
   },
   "0269": {
@@ -1673,9 +1754,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 77,
+   "dryrun": 161,
    "dryrun_solutions": [
-    "建圖 + Kahn"
+    "建圖 + Kahn",
+    "建圖 + DFS 後序"
    ]
   },
   "0787": {
@@ -1690,9 +1772,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 34,
+   "dryrun": 114,
    "dryrun_solutions": [
-    "Bellman-Ford k+1 輪"
+    "Bellman-Ford k+1 輪",
+    "分層 BFS",
+    "Dijkstra（擴充狀態）"
    ]
   },
   "0070": {
@@ -1701,15 +1785,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 11,
+   "dryrun": 53,
    "dryrun_solutions": [
-    "迭代 O(1) 空間"
+    "迭代 O(1) 空間",
+    "記憶化遞迴",
+    "矩陣快速冪 O(log n)"
    ]
   },
   "0746": {
@@ -1724,9 +1810,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 13,
+   "dryrun": 24,
    "dryrun_solutions": [
-    "DP O(1) 空間"
+    "DP O(1) 空間",
+    "狀態含本階費用"
    ]
   },
   "0198": {
@@ -1741,9 +1828,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 13,
+   "dryrun": 26,
    "dryrun_solutions": [
-    "DP O(1) 空間"
+    "DP O(1) 空間",
+    "take / skip 兩狀態"
    ]
   },
   "0213": {
@@ -1769,16 +1857,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 141,
+   "dryrun": 218,
    "dryrun_solutions": [
     "中心擴展 O(n²) / O(1)",
-    "區間 DP O(n²) / O(n²)"
+    "區間 DP O(n²) / O(n²)",
+    "Manacher O(n)"
    ]
   },
   "0647": {
@@ -1787,15 +1876,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 48,
+   "dryrun": 129,
    "dryrun_solutions": [
-    "中心擴展 O(n²) / O(1)"
+    "中心擴展 O(n²) / O(1)",
+    "區間 DP",
+    "Manacher 計數 O(n)"
    ]
   },
   "0091": {
@@ -1810,9 +1901,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 28,
+   "dryrun": 60,
    "dryrun_solutions": [
-    "DP O(n) / O(1)"
+    "DP O(n) / O(1)",
+    "記憶化遞迴"
    ]
   },
   "0322": {
@@ -1827,9 +1919,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 71,
+   "dryrun": 136,
    "dryrun_solutions": [
-    "完全背包 DP O(amount · k)"
+    "完全背包 DP O(amount · k)",
+    "BFS 分層"
    ]
   },
   "0152": {
@@ -1844,13 +1937,34 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 19,
+   "dryrun": 44,
    "dryrun_solutions": [
-    "雙狀態 Kadane O(n) / O(1)"
+    "雙狀態 Kadane O(n) / O(1)",
+    "前綴積 / 後綴積"
    ]
   },
   "0139": {
    "slug": "word-break",
+   "content": true,
+   "tests": "pass",
+   "test_errors": [],
+   "built": "2026-12-10",
+   "solutions": 4,
+   "lint": [],
+   "layout": "ok",
+   "layout_engines": [
+    "chromium"
+   ],
+   "dryrun": 214,
+   "dryrun_solutions": [
+    "DP O(n·L²)",
+    "向前推送",
+    "記憶化 DFS",
+    "Trie + 可達位置"
+   ]
+  },
+  "0300": {
+   "slug": "longest-increasing-subsequence",
    "content": true,
    "tests": "pass",
    "test_errors": [],
@@ -1861,27 +1975,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 64,
-   "dryrun_solutions": [
-    "DP O(n·L²)"
-   ]
-  },
-  "0300": {
-   "slug": "longest-increasing-subsequence",
-   "content": true,
-   "tests": "pass",
-   "test_errors": [],
-   "built": "2026-12-10",
-   "solutions": 2,
-   "lint": [],
-   "layout": "ok",
-   "layout_engines": [
-    "chromium"
-   ],
-   "dryrun": 85,
+   "dryrun": 193,
    "dryrun_solutions": [
     "DP O(n²)",
-    "tails + 二分 O(n log n)"
+    "tails + 二分 O(n log n)",
+    "樹狀陣列（BIT）O(n log n)"
    ]
   },
   "0416": {
@@ -1896,9 +1994,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 56,
+   "dryrun": 83,
    "dryrun_solutions": [
-    "0/1 背包 O(n · target)"
+    "0/1 背包 O(n · target)",
+    "可達和集合",
+    "位元集"
    ]
   },
   "0062": {
@@ -1925,15 +2025,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 59,
+   "dryrun": 225,
    "dryrun_solutions": [
-    "二維 DP O(mn)"
+    "二維 DP O(mn)",
+    "一維滾動 O(min(m,n)) 空間",
+    "填表後回溯還原 LCS"
    ]
   },
   "0309": {
@@ -1948,9 +2050,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 13,
+   "dryrun": 73,
    "dryrun_solutions": [
-    "狀態機 DP O(n) / O(1)"
+    "狀態機 DP O(n) / O(1)",
+    "記憶化搜尋"
    ]
   },
   "0518": {
@@ -1965,9 +2068,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 29,
+   "dryrun": 81,
    "dryrun_solutions": [
-    "完全背包計數 O(k · amount)"
+    "完全背包計數 O(k · amount)",
+    "二維 DP"
    ]
   },
   "0494": {
@@ -1994,16 +2098,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 133,
+   "dryrun": 171,
    "dryrun_solutions": [
     "二維 DP O(mn)",
-    "一維 O(n) 空間"
+    "一維 O(n) 空間",
+    "記憶化 DFS"
    ]
   },
   "0329": {
@@ -2012,16 +2117,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 487,
+   "dryrun": 627,
    "dryrun_solutions": [
     "記憶化 DFS O(mn)",
-    "Kahn 拓撲剝層"
+    "Kahn 拓撲剝層",
+    "由大到小排序後 DP"
    ]
   },
   "0115": {
@@ -2054,9 +2160,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 117,
+   "dryrun": 196,
    "dryrun_solutions": [
-    "二維 DP O(mn)"
+    "二維 DP O(mn)",
+    "一維 O(n) 空間"
    ]
   },
   "0312": {
@@ -2071,9 +2178,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 148,
+   "dryrun": 190,
    "dryrun_solutions": [
-    "區間 DP O(n³)"
+    "區間 DP O(n³)",
+    "記憶化遞迴"
    ]
   },
   "0010": {
@@ -2106,9 +2214,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 27,
+   "dryrun": 142,
    "dryrun_solutions": [
-    "Kadane O(n) / O(1)"
+    "Kadane O(n) / O(1)",
+    "前綴和",
+    "分治（線段樹式合併）"
    ]
   },
   "0055": {
@@ -2123,9 +2233,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 20,
+   "dryrun": 33,
    "dryrun_solutions": [
-    "貪婪 O(n) / O(1)"
+    "貪婪 O(n) / O(1)",
+    "反向更新目標"
    ]
   },
   "0045": {
@@ -2157,9 +2268,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 25,
+   "dryrun": 49,
    "dryrun_solutions": [
-    "貪婪一次掃描 O(n)"
+    "貪婪一次掃描 O(n)",
+    "最小前綴和"
    ]
   },
   "0846": {
@@ -2174,9 +2286,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 59,
+   "dryrun": 124,
    "dryrun_solutions": [
-    "計數 + 一次扣除整批"
+    "計數 + 一次扣除整批",
+    "最小堆積"
    ]
   },
   "1899": {
@@ -2191,9 +2304,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 27,
+   "dryrun": 38,
    "dryrun_solutions": [
-    "一次掃描 O(n)"
+    "一次掃描 O(n)",
+    "逐位最大值"
    ]
   },
   "0763": {
@@ -2208,9 +2322,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 36,
+   "dryrun": 84,
    "dryrun_solutions": [
-    "貪婪 O(n)"
+    "貪婪 O(n)",
+    "建立字母區間後合併"
    ]
   },
   "0678": {
@@ -2219,15 +2334,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 30,
+   "dryrun": 113,
    "dryrun_solutions": [
-    "貪婪 [lo, hi] O(n) / O(1)"
+    "貪婪 [lo, hi] O(n) / O(1)",
+    "可能值集合 DP",
+    "兩個索引堆疊"
    ]
   },
   "0057": {
@@ -2242,9 +2359,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 23,
+   "dryrun": 32,
    "dryrun_solutions": [
-    "三段掃描 O(n)"
+    "三段掃描 O(n)",
+    "二分找重疊範圍"
    ]
   },
   "0056": {
@@ -2259,9 +2377,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 19,
+   "dryrun": 73,
    "dryrun_solutions": [
-    "排序合併 O(n log n)"
+    "排序合併 O(n log n)",
+    "掃描線"
    ]
   },
   "0435": {
@@ -2276,9 +2395,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 21,
+   "dryrun": 36,
    "dryrun_solutions": [
-    "按終點排序 O(n log n)"
+    "按終點排序 O(n log n)",
+    "按起點排序 + 衝突時保留較早結束者"
    ]
   },
   "0252": {
@@ -2304,16 +2424,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 43,
+   "dryrun": 81,
    "dryrun_solutions": [
     "開始/結束分別排序 O(n log n)",
-    "最小堆積 O(n log n)"
+    "最小堆積 O(n log n)",
+    "差分陣列 + 前綴和"
    ]
   },
   "1851": {
@@ -2328,9 +2449,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 44,
+   "dryrun": 116,
    "dryrun_solutions": [
-    "離線 + 堆積 O((n + q) log n)"
+    "離線 + 堆積 O((n + q) log n)",
+    "按長度 + 併查集跳躍"
    ]
   },
   "0136": {
@@ -2345,9 +2467,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 13,
+   "dryrun": 31,
    "dryrun_solutions": [
-    "XOR O(n) / O(1)"
+    "XOR O(n) / O(1)",
+    "雜湊集合 O(n) 空間"
    ]
   },
   "0191": {
@@ -2362,9 +2485,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 12,
+   "dryrun": 28,
    "dryrun_solutions": [
-    "n & (n − 1)"
+    "n & (n − 1)",
+    "逐位右移",
+    "內建 bit_count"
    ]
   },
   "0338": {
@@ -2379,10 +2504,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 30,
+   "dryrun": 54,
    "dryrun_solutions": [
     "bits[i >> 1] + (i & 1)",
-    "bits[i & (i−1)] + 1"
+    "bits[i & (i−1)] + 1",
+    "去掉最高位"
    ]
   },
   "0190": {
@@ -2391,15 +2517,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 99,
+   "dryrun": 120,
    "dryrun_solutions": [
-    "逐位 32 次"
+    "逐位 32 次",
+    "分治遮罩 5 步",
+    "位元組查表"
    ]
   },
   "0268": {
@@ -2414,10 +2542,11 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 11,
+   "dryrun": 33,
    "dryrun_solutions": [
     "等差數列和",
-    "XOR"
+    "XOR",
+    "原地放置"
    ]
   },
   "0371": {
@@ -2449,9 +2578,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 55,
+   "dryrun": 58,
    "dryrun_solutions": [
-    "逐位反轉 + 溢位檢查"
+    "逐位反轉 + 溢位檢查",
+    "字串反轉（Python 寫法）"
    ]
   },
   "0048": {
@@ -2466,9 +2596,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 16,
+   "dryrun": 37,
    "dryrun_solutions": [
-    "四點循環"
+    "四點循環",
+    "轉置 + 左右翻轉"
    ]
   },
   "0054": {
@@ -2477,15 +2608,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 49,
+   "dryrun": 157,
    "dryrun_solutions": [
-    "四邊界內縮 O(mn)"
+    "四邊界內縮 O(mn)",
+    "方向陣列 + 遇阻右轉",
+    "剝掉第一列 + 逆時針旋轉"
    ]
   },
   "0073": {
@@ -2512,16 +2645,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 84,
+   "dryrun": 102,
    "dryrun_solutions": [
     "集合判環",
-    "Floyd 判環 O(1) 空間"
+    "Floyd 判環 O(1) 空間",
+    "利用已知的環 {4, 16, 37, …}"
    ]
   },
   "0066": {
@@ -2536,9 +2670,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 11,
+   "dryrun": 21,
    "dryrun_solutions": [
-    "逐位進位 O(n)"
+    "逐位進位 O(n)",
+    "通用進位迴圈"
    ]
   },
   "0050": {
@@ -2565,15 +2700,17 @@
    "tests": "pass",
    "test_errors": [],
    "built": "2026-12-10",
-   "solutions": 2,
+   "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 42,
+   "dryrun": 105,
    "dryrun_solutions": [
-    "直式乘法 O(mn)"
+    "直式乘法 O(mn)",
+    "先累加後進位",
+    "Karatsuba（只用逐位運算）"
    ]
   },
   "2013": {
@@ -2588,9 +2725,10 @@
    "layout_engines": [
     "chromium"
    ],
-   "dryrun": 44,
+   "dryrun": 86,
    "dryrun_solutions": [
-    "枚舉對角點"
+    "枚舉對角點",
+    "同一行枚舉"
    ]
   }
  },
@@ -2602,5 +2740,5 @@
   "dryrun": 150,
   "layout_ok": 150
  },
- "updated": "2026-12-10T14:30:05"
+ "updated": "2026-12-10T21:07:45"
 }

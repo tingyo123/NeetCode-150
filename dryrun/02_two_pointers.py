@@ -150,3 +150,73 @@ EXTRA = {
     ],
 ),
 }
+
+
+# ---------- 補充解法 ----------
+SUPP = {
+"0167": dict(
+    sol="二分搜尋 O(n log n)",
+    run="Solution().twoSum([1, 3, 4, 6, 9], 9)",
+    view={"numbers": {"ptr": ["i", "j"]}},
+    intro="固定第一個數 x 後，另一半 target − x 是確定的值；陣列有序，所以可以用二分搜尋去找它。",
+    rules=[
+        ["for i, x in enumerate(numbers)", "", "固定 numbers[{i}] = {x}，要找的另一半是 {target - x}。"],
+        ["j = bisect_left(numbers, target - x, i + 1)", "", "在 numbers[{i + 1}:] 二分搜尋 {target - x}：插入點 j = {j}。"],
+        ["j = bisect_left(numbers, target - x, i + 1)", "_c == 1", "搜尋從 i + 1 開始：同一個元素不能用兩次，而且 i 左邊的配對早就檢查過了。", "pitfall"],
+        {"at": "if j < len(numbers) and numbers[j] == target - x", "when": "_c == 1", "ask": "j = {j}，numbers[{j}] = {numbers[j]}，要找的是 {target - x}。找到了嗎？", "opts": ["找到", "沒找到"], "ans": "j < len(numbers) and numbers[j] == target - x",
+         "why": "插入點只代表「應該放在哪」，不代表值存在，一定要再比較一次。"},
+        ["return [i + 1, j + 1]", "", "{x} + {numbers[j]} = {target}；題目的索引從 1 開始 → {_ret}。", "decision"],
+    ],
+    insights=[
+        "固定一個數、二分找另一個：n 次 O(log n) 的搜尋，共 O(n log n)。",
+        "`bisect_left` 回傳插入點，必須檢查是否越界、值是否相等。",
+        "它只利用了「有序可二分」，沒有利用兩端同時夾逼的單調性，所以比雙指標的 O(n) 慢。",
+    ],
+),
+"0015": dict(
+    sol="排序外層 + 雜湊內層",
+    run="Solution().threeSum([-1, 0, 1, 2, -1, -4])",
+    view={"nums": {"ptr": ["i"]}},
+    intro="外層固定 a，內層就是「和為 −a 的兩數」：用 Two Sum（第 1 題）的雜湊集合做法。排序讓外層可以去重與提早結束。",
+    rules=[
+        ["nums.sort()", "", "排序：{nums}。"],
+        ["for i, a in enumerate(nums)", "", "固定 a = nums[{i}] = {a}，在它右邊找兩數和為 {-a}。"],
+        ["break", "", "a = {a} > 0：右邊都 ≥ a > 0，三數和不可能是 0，直接結束。", "prune"],
+        ["continue", "", "a = {a} 與前一個相同：以它開頭的三元組已全部找過，跳過以免重複。", "prune"],
+        ["c = -a - b", "", "b = {b}，需要 c = {c}；seen = {seen}。"],
+        {"at": "if c in seen and b not in used", "when": "a == -1 and b == 1", "ask": "a = −1、b = 1，需要 c = {c}；seen = {seen}。會記錄一組答案嗎？", "opts": ["會", "不會"], "ans": "c in seen and b not in used",
+         "why": "0 在前一輪被加入 seen，所以 [−1, 0, 1] 成立。"},
+        ["res.append([a, c, b])", "", "找到 [{a}, {c}, {b}]，res = {res}。", "decision"],
+        ["used.add(b)", "_c == 1", "內層也要去重：同一個 b 值再出現時配到的 c 也相同，`used` 讓每個 b 值只記錄一次。", "pitfall"],
+        ["return res", "", "所有不重複的三元組：{res}。"],
+    ],
+    insights=[
+        "三數之和 = 固定一個數 + 兩數之和；內層可以用雜湊集合，也可以用雙指標。",
+        "排序讓外層去重（跳過相同的 a）與剪枝（a > 0 就停）都變簡單。",
+        "雜湊版內層需要額外的 `used` 去重；雙指標版靠「跳過相同值」，而且不需要額外空間。",
+    ],
+),
+"0042": dict(
+    sol="單調遞減堆疊 O(n)",
+    run="Solution().trap([4, 2, 0, 3, 2, 5])",
+    view={"height": {"ptr": ["left", "bottom", "i"]}},
+    intro="換個切法：不按「列」算每格上方的水，而是按「層」算——遇到比堆頂高的柱子時，凹底、左牆、右牆就湊齊了一個水平條帶。",
+    rules=[
+        ["bottom = stack.pop()", "", "h = {h} 比堆頂高：彈出凹底 bottom = {bottom}（高 {height[bottom]}）。"],
+        ["break", "", "堆疊空了：凹底左邊沒有牆，水會流走，這一層不計。", "pitfall"],
+        ["left = stack[-1]", "", "左牆 left = {left}（高 {height[left]}），右牆 i = {i}（高 {h}）。"],
+        {"at": "depth = min(height[left], h) - height[bottom]", "when": "_c == 2", "ask": "凹底 bottom = {bottom}（高 {height[bottom]}），左牆 {left}（高 {height[left]}），右牆 {i}（高 {h}）。這一層的水深？", "opts": ["1", "2", "3"], "ans": "str(depth)",
+         "why": "水深由較矮的牆決定：min(4, 3) − 2 = 1。"},
+        ["depth = min(height[left], h) - height[bottom]", "", "水深 = min({height[left]}, {h}) − {height[bottom]} = {depth}。"],
+        ["water += depth * (i - left - 1)", "", "這一層寬 {i - left - 1}，加上 {depth * (i - left - 1)} → water = {water}。"],
+        ["water += depth * (i - left - 1)", "_c == 1", "按「層」計算：每次結算的是左右兩牆之間、凹底之上的一條水平帶，寬度可能大於 1。", "insight"],
+        ["stack.append(i)", "_c == 3", "不變量：堆疊中的索引對應的高度遞減（{[height[x] for x in stack]}）——每根柱子都在等一面比它高的右牆。", "invariant"],
+        ["return water", "", "總水量 {water}。"],
+    ],
+    insights=[
+        "單調遞減堆疊：遇到更高的柱子就結算，彈出的是凹底，新堆頂是左牆。",
+        "按層累加：水深 = min(左牆, 右牆) − 凹底，寬度 = 兩牆之間的距離。",
+        "每個索引進出堆疊各一次，O(n)；與「下一個更大元素」（739、84）同一個結構。",
+    ],
+),
+}

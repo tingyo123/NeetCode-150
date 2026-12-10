@@ -76,6 +76,20 @@ class Solution:
 
 若時間範圍不大，可以開陣列 `diff[start] += 1`、`diff[end] −= 1`，前綴和的最大值即答案。O(n + T)。
 
+```python solution title="差分陣列 + 前綴和"
+class Solution:
+    def minMeetingRooms(self, intervals: List[List[int]]) -> int:
+        diff = [0] * (max(e for _, e in intervals) + 1)
+        for s, e in intervals:
+            diff[s] += 1                      # 會議開始：佔用一間
+            diff[e] -= 1                      # 結束時刻立即釋放（半開區間 [s, e)）
+        rooms = best = 0
+        for d in diff:
+            rooms += d                        # 前綴和 = 這個時刻同時進行的會議數
+            best = max(best, rooms)
+        return best
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 特點 |

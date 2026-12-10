@@ -72,6 +72,14 @@ class Solution:
 
 因為所有非快樂數都會進入包含 4 的那個環，可以直接寫 `while n != 1 and n != 4`。這依賴一個需要額外證明（或窮舉驗證）的數學事實，面試中說明即可，不建議當作主要解法。
 
+```python solution title="利用已知的環 {4, 16, 37, …}"
+class Solution:
+    def isHappy(self, n: int) -> bool:
+        while n != 1 and n != 4:              # 非快樂數必定落入包含 4 的環
+            n = sum(int(d) ** 2 for d in str(n))
+        return n == 1
+```
+
 ## 知識遷移
 
 - **有界的迭代必定循環**：任何把有限集合映射到自身的函式，反覆套用必進入環——[[0287]]、[[0141]]、偽隨機數產生器的週期。

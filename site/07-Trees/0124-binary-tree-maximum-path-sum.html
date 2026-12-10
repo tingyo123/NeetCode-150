@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">延續 543. Diameter of Binary Tree 的結構</a></li><li><a href="#s4">定義兩個量</a></li><li><a href="#s5">解法一：後序 DFS（核心解法）</a></li><li><a href="#s8">互動 Dry Run</a></li><li><a href="#s9">過渡思路：枚舉最高點並重算</a></li></ol></li><li><a href="#s10">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">延續 543. Diameter of Binary Tree 的結構</a></li><li><a href="#s4">定義兩個量</a></li><li><a href="#s5">解法一：後序 DFS（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">過渡思路：枚舉最高點並重算</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav>
     <div class="side-h">Trees（15 題）</div>
     <ul class="catlist"><li><a href="0226-invert-binary-tree.html"><span class="n">226</span><span>Invert Binary Tree</span></a></li><li><a href="0104-maximum-depth-of-binary-tree.html"><span class="n">104</span><span>Maximum Depth of Binary Tree</span></a></li><li><a href="0543-diameter-of-binary-tree.html"><span class="n">543</span><span>Diameter of Binary Tree</span></a></li><li><a href="0110-balanced-binary-tree.html"><span class="n">110</span><span>Balanced Binary Tree</span></a></li><li><a href="0100-same-tree.html"><span class="n">100</span><span>Same Tree</span></a></li><li><a href="0572-subtree-of-another-tree.html"><span class="n">572</span><span>Subtree of Another Tree</span></a></li><li><a href="0235-lowest-common-ancestor-of-a-binary-search-tree.html"><span class="n">235</span><span>Lowest Common Ancestor of a Binary Search Tree</span></a></li><li><a href="0102-binary-tree-level-order-traversal.html"><span class="n">102</span><span>Binary Tree Level Order Traversal</span></a></li><li><a href="0199-binary-tree-right-side-view.html"><span class="n">199</span><span>Binary Tree Right Side View</span></a></li><li><a href="1448-count-good-nodes-in-binary-tree.html"><span class="n">1448</span><span>Count Good Nodes in Binary Tree</span></a></li><li><a href="0098-validate-binary-search-tree.html"><span class="n">98</span><span>Validate Binary Search Tree</span></a></li><li><a href="0230-kth-smallest-element-in-a-bst.html"><span class="n">230</span><span>Kth Smallest Element in a BST</span></a></li><li><a href="0105-construct-binary-tree-from-preorder-and-inorder-traversal.html"><span class="n">105</span><span>Construct Binary Tree from Preorder and Inorder Traversal</span></a></li><li><a href="0124-binary-tree-maximum-path-sum.html" aria-current="page"><span class="n">124</span><span>Binary Tree Maximum Path Sum</span></a></li><li><a href="0297-serialize-and-deserialize-binary-tree.html"><span class="n">297</span><span>Serialize and Deserialize Binary Tree</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　每條路徑有唯一最高點；以 v 為最高點的最佳路徑 = v + max(0, 左單臂) + max(0, 右單臂)。遞迴回傳「單臂」（只能選一側往上延伸），全域記錄「雙臂」答案；負貢獻直接捨棄。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">延續 543. Diameter of Binary Tree 的結構</a></li><li><a href="#s4">定義兩個量</a></li><li><a href="#s5">解法一：後序 DFS（核心解法）</a></li><li><a href="#s8">互動 Dry Run</a></li><li><a href="#s9">過渡思路：枚舉最高點並重算</a></li></ol></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">延續 543. Diameter of Binary Tree 的結構</a></li><li><a href="#s4">定義兩個量</a></li><li><a href="#s5">解法一：後序 DFS（核心解法）</a></li><li><a href="#s7">互動 Dry Run</a></li><li><a href="#s8">過渡思路：枚舉最高點並重算</a></li></ol></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>路徑是樹中一串相鄰節點的序列，每個節點最多出現一次，<strong>不一定經過根</strong>、至少包含一個節點。求所有路徑中節點值總和的最大值。</p>
@@ -642,58 +642,9 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </code></pre></figure>
 <p><strong>為什麼初始化 <code>best = root.val</code> 而不是 0？</strong> 全為負數時（如 <code>[-3]</code>），答案是 −3。任何單一節點都是合法路徑，而 <code>through(v) ≥ v.val</code>，所以全域最大值至少是某個節點值；以 <code>root.val</code> 或 <code>-inf</code> 初始化皆可，0 則錯誤。</p>
 <p><strong><code>gain</code> 回傳值可能為負</strong>：例如葉節點 −5 回傳 −5，但父節點會用 <code>max(…, 0)</code> 把它截掉。回傳原值（而不是在回傳前截斷）讓語意更清楚：<code>gain</code> 是「必須包含 node」的單臂最大值。</p>
-<h4 id="s6">Dry Run（<code>[-10,9,20,null,null,15,7]</code>）</h4>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>節點</th>
-<th>左臂</th>
-<th>右臂</th>
-<th>through</th>
-<th>回傳 gain</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>9</td>
-<td>0</td>
-<td>0</td>
-<td>9</td>
-<td>9</td>
-</tr>
-<tr>
-<td>15</td>
-<td>0</td>
-<td>0</td>
-<td>15</td>
-<td>15</td>
-</tr>
-<tr>
-<td>7</td>
-<td>0</td>
-<td>0</td>
-<td>7</td>
-<td>7</td>
-</tr>
-<tr>
-<td>20</td>
-<td>15</td>
-<td>7</td>
-<td><strong>42</strong></td>
-<td>35</td>
-</tr>
-<tr>
-<td>−10</td>
-<td>9</td>
-<td>35</td>
-<td>34</td>
-<td>25</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="s7">複雜度</h4>
+<h4 id="s6">複雜度</h4>
 <p>時間 O(n)，空間 O(h)。</p>
-<h3 id="s8">互動 Dry Run</h3>
+<h3 id="s7">互動 Dry Run</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">後序 DFS O(n)</span><span class="dr-n">52 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().maxPathSum(build_tree([-10, 9, 20, None, None, 15, 7]))</pre></div>
@@ -706,9 +657,9 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="dr-sum"><b>本題關鍵洞察</b><ol><li>「路徑」在某個節點轉彎：在每個節點結算 <code>val + 左臂 + 右臂</code>，回傳給父節點的只能是 <code>val + max(左臂, 右臂)</code>。</li><li>負的手臂用 max(·, 0) 截掉；但 best 要用根值初始化，因為路徑不可為空。</li><li>一次後序走訪 O(n)；這個「回傳單臂、結算雙臂」的模式適用於所有樹上路徑問題。</li></ol></div>
 <script type="application/json" class="dr-data">{"pool":[{"R":1},-10,[1,"maxPathSum",["root"],[["root",0],["best",1]]],{"c":"TreeNode","a":[["val",-10],["left",{"R":2}],["right",{"R":3}]]},{"c":"TreeNode","a":[["val",9],["left",null],["right",null]]},{"c":"TreeNode","a":[["val",20],["left",{"R":4}],["right",{"R":5}]]},{"c":"TreeNode","a":[["val",15],["left",null],["right",null]]},{"c":"TreeNode","a":[["val",7],["left",null],["right",null]]},[2,"gain",["node"],[["node",0]]],{"R":2},[3,"gain",["node"],[["node",9]]],null,[4,"gain",["node"],[["node",11]]],0,[3,"gain",["node"],[["node",9],["left",13]]],[5,"gain",["node"],[["node",11]]],[3,"gain",["node"],[["node",9],["left",13],["right",13]]],9,[1,"maxPathSum",["root"],[["root",0],["best",17]]],[2,"gain",["node"],[["node",0],["left",17]]],{"R":3},[6,"gain",["node"],[["node",20]]],{"R":4},[7,"gain",["node"],[["node",22]]],[8,"gain",["node"],[["node",11]]],[7,"gain",["node"],[["node",22],["left",13]]],[9,"gain",["node"],[["node",11]]],[7,"gain",["node"],[["node",22],["left",13],["right",13]]],15,[1,"maxPathSum",["root"],[["root",0],["best",28]]],[6,"gain",["node"],[["node",20],["left",28]]],{"R":5},[10,"gain",["node"],[["node",31]]],[11,"gain",["node"],[["node",11]]],[10,"gain",["node"],[["node",31],["left",13]]],[12,"gain",["node"],[["node",11]]],[10,"gain",["node"],[["node",31],["left",13],["right",13]]],7,[6,"gain",["node"],[["node",20],["left",28],["right",37]]],42,[1,"maxPathSum",["root"],[["root",0],["best",39]]],35,[2,"gain",["node"],[["node",0],["left",17],["right",41]]],25],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","best 初始為根值 -10：路徑至少包含一個節點（全負時答案是最大的那個負數，不是 0）。"]]},{"l":5,"k":1,"d":1,"s":[2],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]]},{"l":14,"k":1,"d":1,"s":[2,8],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":2,"d":2,"s":[2,8],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","進入節點 -10。"]]},{"l":9,"k":2,"d":2,"s":[2,8,10],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":3,"d":3,"s":[2,8,10],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","進入節點 9。"]]},{"l":9,"k":3,"d":3,"s":[2,8,10,12],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":4,"d":4,"s":[2,8,10,12],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]]},{"l":8,"k":4,"d":4,"s":[2,8,10,12],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":13,"n":[["","空節點貢獻 0。"]]},{"l":9,"k":3,"d":3,"s":[2,8,14],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","左臂貢獻 0。"]]},{"l":10,"k":3,"d":3,"s":[2,8,14,15],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":5,"d":4,"s":[2,8,14,15],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]]},{"l":8,"k":5,"d":4,"s":[2,8,14,15],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":13,"n":[["","空節點貢獻 0。"]]},{"l":10,"k":3,"d":3,"s":[2,8,16],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","右臂貢獻 0。"]]},{"l":11,"k":3,"d":3,"s":[18,8,16],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","以 9 為最高點的雙臂路徑：0 + 9 + 0 = 9；best = 9。"]]},{"l":12,"k":3,"d":3,"s":[18,8,16],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":17,"n":[["","回傳單臂 9 + max(0, 0) = 9。"]]},{"l":9,"k":2,"d":2,"s":[18,19],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","左臂貢獻 9。"],["prune","max(…, 0)：若某側的貢獻是負的，不如不走那一側。"]]},{"l":10,"k":2,"d":2,"s":[18,19,21],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":6,"d":3,"s":[18,19,21],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","進入節點 20。"]]},{"l":9,"k":6,"d":3,"s":[18,19,21,23],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":7,"d":4,"s":[18,19,21,23],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","進入節點 15。"]]},{"l":9,"k":7,"d":4,"s":[18,19,21,23,24],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":8,"d":5,"s":[18,19,21,23,24],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]]},{"l":8,"k":8,"d":5,"s":[18,19,21,23,24],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":13,"n":[["","空節點貢獻 0。"]]},{"l":9,"k":7,"d":4,"s":[18,19,21,25],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","左臂貢獻 0。"]]},{"l":10,"k":7,"d":4,"s":[18,19,21,25,26],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":9,"d":5,"s":[18,19,21,25,26],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]]},{"l":8,"k":9,"d":5,"s":[18,19,21,25,26],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":13,"n":[["","空節點貢獻 0。"]]},{"l":10,"k":7,"d":4,"s":[18,19,21,27],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","右臂貢獻 0。"]]},{"l":11,"k":7,"d":4,"s":[29,19,21,27],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","以 15 為最高點的雙臂路徑：0 + 15 + 0 = 15；best = 15。"]]},{"l":12,"k":7,"d":4,"s":[29,19,21,27],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":28,"n":[["","回傳單臂 15 + max(0, 0) = 15。"]]},{"l":9,"k":6,"d":3,"s":[29,19,30],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","左臂貢獻 15。"]]},{"l":10,"k":6,"d":3,"s":[29,19,30,32],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":10,"d":4,"s":[29,19,30,32],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","進入節點 7。"]]},{"l":9,"k":10,"d":4,"s":[29,19,30,32,33],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":11,"d":5,"s":[29,19,30,32,33],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]]},{"l":8,"k":11,"d":5,"s":[29,19,30,32,33],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":13,"n":[["","空節點貢獻 0。"]]},{"l":9,"k":10,"d":4,"s":[29,19,30,34],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","左臂貢獻 0。"]]},{"l":10,"k":10,"d":4,"s":[29,19,30,34,35],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"call"},{"l":7,"k":12,"d":5,"s":[29,19,30,34,35],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]]},{"l":8,"k":12,"d":5,"s":[29,19,30,34,35],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":13,"n":[["","空節點貢獻 0。"]]},{"l":10,"k":10,"d":4,"s":[29,19,30,36],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","右臂貢獻 0。"]]},{"l":11,"k":10,"d":4,"s":[29,19,30,36],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","以 7 為最高點的雙臂路徑：0 + 7 + 0 = 7；best = 15。"]]},{"l":12,"k":10,"d":4,"s":[29,19,30,36],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":37,"n":[["","回傳單臂 7 + max(0, 0) = 7。"]]},{"l":10,"k":6,"d":3,"s":[29,19,38],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","右臂貢獻 7。"]]},{"l":11,"k":6,"d":3,"s":[40,19,38],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","以 20 為最高點的雙臂路徑：15 + 20 + 7 = 42；best = 42。"],["decision","15 → 20 → 7 = 42：這就是答案。它在節點 20 被結算，而不是在根節點。"]]},{"l":12,"k":6,"d":3,"s":[40,19,38],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":41,"n":[["","回傳單臂 20 + max(15, 7) = 35。"]],"q":{"q":"節點 20 要回傳給父節點 −10 的單臂最大和是多少？","o":["20","35","42"],"a":1,"w":"往上只能帶一條手臂：20 + max(15, 7) = 35。42 的路徑在 20 分岔了，無法再接上 −10。"}},{"l":10,"k":2,"d":2,"s":[40,42],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done","n":[["","右臂貢獻 35。"]]},{"l":11,"k":2,"d":2,"s":[40,42],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"n":[["","以 -10 為最高點的雙臂路徑：9 + -10 + 35 = 34；best = 42。"]]},{"l":12,"k":2,"d":2,"s":[40,42],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":43,"n":[["","回傳單臂 -10 + max(9, 35) = 25。"]]},{"l":14,"k":1,"d":1,"s":[40],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"e":"done"},{"l":15,"k":1,"d":1,"s":[40],"h":[[1,3],[2,4],[3,5],[4,6],[5,7]],"r":39,"n":[["","最大路徑和 = 42。"]]}],"result":"42","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"和 543 題同一模式：每個節點回傳「往上可延伸的單臂最大和」，同時在自己身上結算「雙臂路徑」。負的手臂寧可不要。"}</script>
 </section>
-<h3 id="s9">過渡思路：枚舉最高點並重算</h3>
+<h3 id="s8">過渡思路：枚舉最高點並重算</h3>
 <p>對每個節點各自計算左右兩側的最大單臂，O(n²)。瓶頸與 <a href="0543-diameter-of-binary-tree.html">543. Diameter of Binary Tree</a> 相同——子樹資訊被重複計算，後序遞迴讓每個子樹只算一次。</p>
-<h2 id="s10">知識遷移</h2>
+<h2 id="s9">知識遷移</h2>
 <p><strong>樹形 DP 的「單臂 / 雙臂」模式</strong></p>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">單臂回傳、雙臂更新</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">def</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">node</span><span class="p">:</span> <span class="k">return</span> <span class="n">BASE</span>

@@ -80,6 +80,23 @@ Bellman-Ford 的價值：**允許負權邊**、可偵測負環，以及能限制
 
 所有點對最短路徑，`dist[i][j] = min(dist[i][j], dist[i][m] + dist[m][j])`，三重迴圈 O(V³) = 10⁶。只需單源時浪費，但程式極短，在 V 很小、需要多個查詢時好用。
 
+```python solution title="Floyd-Warshall O(V³)"
+class Solution:
+    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:
+        dist = [[inf] * (n + 1) for _ in range(n + 1)]
+        for i in range(1, n + 1):
+            dist[i][i] = 0
+        for u, v, w in times:
+            dist[u][v] = w
+        for m in range(1, n + 1):             # 允許以 1..m 當中繼點
+            for i in range(1, n + 1):
+                for j in range(1, n + 1):
+                    if dist[i][m] + dist[m][j] < dist[i][j]:
+                        dist[i][j] = dist[i][m] + dist[m][j]
+        ans = max(dist[k][1:])
+        return -1 if ans == inf else ans
+```
+
 ## 解法比較
 
 | 演算法 | 時間 | 負權邊 | 適用 |

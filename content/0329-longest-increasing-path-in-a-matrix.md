@@ -93,6 +93,20 @@ class Solution:
 
 把所有格子按值**由大到小**排序，依序計算 `dp[cell] = 1 + max(dp[更大的鄰居])`——排序保證算到某格時，它所有更大的鄰居都已算好（這正是一種拓撲順序）。O(mn log mn)。
 
+```python solution title="由大到小排序後 DP"
+class Solution:
+    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:
+        m, n = len(matrix), len(matrix[0])
+        dp = [[1] * n for _ in range(m)]      # dp[r][c]：從 (r, c) 出發的最長遞增路徑
+        cells = sorted(((matrix[r][c], r, c) for r in range(m) for c in range(n)), reverse=True)
+        for v, r, c in cells:                 # 由大到小：更大的鄰居都已算好
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < m and 0 <= nc < n and matrix[nr][nc] > v:
+                    dp[r][c] = max(dp[r][c], dp[nr][nc] + 1)
+        return max(max(row) for row in dp)
+```
+
 ## 解法比較
 
 | 解法 | 時間 | 遞迴 | 想法 |
