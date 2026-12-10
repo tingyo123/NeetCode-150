@@ -128,3 +128,27 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0253": dict(
+    sol="最小堆積 O(n log n)",
+    run="Solution().minMeetingRooms([[0, 30], [5, 10], [15, 20], [10, 15]])",
+    view={"heap": {"heap": True}},
+    intro="依開始時間處理會議，最小堆積存「每間房目前會議的結束時間」。堆頂是最早空出的房間：如果它在新會議開始前就空了，就重用它。",
+    rules=[
+        ["for a, b in sorted(intervals)", "", "會議 [{a}, {b}]。"],
+        ["heapq.heapreplace(heap, b)", "", "最早空出的房間在 {a} 前已結束：重用它，結束時間改成 {b}。heap = {heap}。", "decision"],
+        ["heapq.heappush(heap, b)", "", "沒有空房（或還沒有房間）：開新房間。heap = {heap}。"],
+        {"at": "if heap and heap[0] <= a", "when": "a == 10", "ask": "會議 [10, 15] 開始時，最早空出的房間在 {heap[0]} 結束。可以重用嗎？", "opts": ["可以", "不可以"], "ans": "bool(heap) and heap[0] <= a",
+         "why": "[5, 10] 在 10 結束，結束與開始同時刻可以銜接（用 <=）。"},
+        ["if heap and heap[0] <= a", "_c == 2", "只需比較堆頂：最早空出的房間都還沒空，其他房間更不可能空。", "invariant"],
+        ["return len(heap)", "", "堆積大小 = 用過的房間數 = {len(heap)}。"],
+    ],
+    insights=[
+        "依開始時間排序，最小堆積追蹤各房間的結束時間；堆頂空了就重用，否則開新房。",
+        "堆積大小就是答案；O(n log n)。",
+        "結束 == 開始可以銜接，所以用 <=。",
+    ],
+),
+}

@@ -220,3 +220,70 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0242": dict(
+    sol="Counter（支援任意字元）",
+    run='Solution().isAnagram("aab", "aba")',
+    intro="同一個想法的通用版：直接比較兩個字串的字元計數表。Counter 可以計數任何字元（Unicode 也行），不受 26 個字母的限制。",
+    rules=[
+        {"at": "return len(s) == len(t) and Counter(s) == Counter(t)", "ask": "Counter('aab') 與 Counter('aba') 相等嗎？", "opts": ["相等", "不相等"], "ans": "Counter(s) == Counter(t)",
+         "why": "兩者都是 {{'a': 2, 'b': 1}}：字典比較只看鍵與值，不看插入順序。"},
+        ["return len(s) == len(t) and Counter(s) == Counter(t)", "", "Counter(s) = {dict(Counter(s))}，Counter(t) = {dict(Counter(t))} → {_ret}。", "decision"],
+        ["return len(s) == len(t) and Counter(s) == Counter(t)", "", "`len(s) == len(t)` 放在前面：長度不同時 `and` 短路，連計數都不必建立。", "prune"],
+        ["return len(s) == len(t) and Counter(s) == Counter(t)", "", "兩個 Counter 各需 O(n) 時間與 O(字元種類數) 空間；與 26 格陣列相比較慢，但能處理任意字元集。", "insight"],
+    ],
+    insights=[
+        "異位詞 ⇔ 字元計數表相同；Counter 是任意字元集的通用寫法。",
+        "先比長度再建計數表，長度不同時直接短路。",
+        "字元集固定且很小時，陣列計數更快、空間 O(1)。",
+    ],
+),
+"0347": dict(
+    sol="桶排序 O(n)",
+    run="Solution().topKFrequent([4, 1, 1, 1, 2, 2, 3, 4, 4, 4], 2)",
+    view={"buckets": {"ptr": ["f"]}},
+    intro="頻率最多是 n，所以可以開 n + 1 個桶，桶的索引就是頻率。從高頻率的桶往下收集，收滿 k 個就停——完全不需要比較排序。",
+    rules=[
+        ["cnt = Counter(nums)", "", "計數：{dict(cnt)}。"],
+        ["buckets = [[] for _ in range(len(nums) + 1)]", "", "建立 {len(buckets)} 個桶：buckets[f] 放「恰好出現 f 次」的元素。"],
+        ["buckets = [[] for _ in range(len(nums) + 1)]", "", "為什麼桶的數量是 n + 1：任何元素的頻率都在 1..n 之間，用頻率當索引不會越界。值域有上界，就能用「索引」代替「比較」來排序。", "insight"],
+        ["buckets[f].append(x)", "", "元素 {x} 出現 {f} 次，放進 buckets[{f}]。"],
+        ["for f in range(len(buckets) - 1, 0, -1)", "", "檢查頻率 {f} 的桶：{buckets[f]}。"],
+        ["res.append(x)", "", "收集 {x}（頻率 {f}）：res = {res}。"],
+        {"at": "res.append(x)", "when": "len(res) == 2", "ask": "res 已經有 {len(res)} 個（k = {k}）。接下來會繼續看頻率更低的桶嗎？", "opts": ["會", "不會"], "ans": "len(res) < k",
+         "why": "收滿 k 個立刻 return：剩下的低頻桶完全不必掃描。"},
+        ["return res@1", "", "收滿 k = {k} 個：{res}。", "prune"],
+        ["return res@1", "", "頻率相同的元素會落在同一個桶；題目保證答案唯一，所以第 k 個的邊界不會切在同頻率的平手之間。", "invariant"],
+    ],
+    insights=[
+        "頻率有上界 n → 以頻率為索引的桶排序，O(n) 時間、O(n) 空間。",
+        "從高頻往低頻掃描，收滿 k 個就停。",
+        "與大小 k 的堆積（O(n log k)）相比，桶排序不需要任何比較。",
+    ],
+),
+"0238": dict(
+    sol="O(1) 額外空間",
+    run="Solution().productExceptSelf([1, 2, 3, 4])",
+    view={"ans": {"ptr": ["i"]}, "nums": {"ptr": ["i"]}},
+    intro="把前綴積直接寫進輸出陣列 ans，後綴積只用一個變數 right 從右往左邊走邊乘。輸出陣列不算額外空間，所以額外空間 O(1)。",
+    rules=[
+        ["ans = [1] * n", "", "ans 先存前綴積（不含自己）。"],
+        ["ans[i] = ans[i - 1] * nums[i - 1]", "", "ans[{i}] = ans[{i - 1}] × nums[{i - 1}] = {ans[i]}（nums[0..{i - 1}] 的乘積）。"],
+        ["right = 1", "", "第一趟結束：ans = {ans}，每格都是「左邊的乘積」。right = 1 代表右邊目前沒有數。"],
+        ["ans[i] *= right", "", "ans[{i}] 再乘上右邊的乘積 {right} → {ans[i]}。"],
+        ["right *= nums[i]", "", "把 nums[{i}] = {nums[i]} 納入 right → {right}，給左邊的下一格用。"],
+        ["right *= nums[i]", "i == 3", "順序是關鍵：先用 right 更新 ans[i]，再把 nums[i] 乘進 right。若順序顛倒，ans[i] 就包含了自己。", "pitfall"],
+        {"at": "ans[i] *= right", "when": "i == 1", "ask": "i = 1：ans[1] 目前是左邊乘積 1，right 是右邊乘積 {right}。更新後 ans[1] 是？", "opts": ["2", "12", "24"], "ans": "ans[i]",
+         "why": "1 × (3 × 4) = 12。"},
+        ["ans[i] *= right", "i == 2", "不變量：處理到 i 時，right = nums[i+1..n−1] 的乘積——它取代了整個 suffix 陣列。", "invariant"],
+        ["return ans", "", "{ans}。", "decision"],
+    ],
+    insights=[
+        "輸出陣列可兼作前綴積的儲存空間；後綴積只需一個變數，額外空間 O(1)。",
+        "第二趟由右往左：先乘 right、再把 nums[i] 納入 right，確保「不含自己」。",
+        "仍不使用除法，0 不需特判。",
+    ],
+),
+}

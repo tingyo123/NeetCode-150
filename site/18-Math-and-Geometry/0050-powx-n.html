@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐次相乘太慢</a></li><li><a href="#s4">指數減半</a></li><li><a href="#s5">解法一：遞迴（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：迭代（二進位拆解，核心解法）</a></li><li><a href="#s8">過渡：逐次相乘</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐次相乘太慢</a></li><li><a href="#s4">指數減半</a></li><li><a href="#s5">解法一：遞迴（核心解法）</a></li><li><a href="#s6">互動 Dry Run：遞迴快速冪 O(log n)</a></li><li><a href="#s7">解法二：迭代（二進位拆解，核心解法）</a></li><li><a href="#s8">互動 Dry Run：迭代快速冪</a></li><li><a href="#s9">過渡：逐次相乘</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Math &amp; Geometry（8 題）</div>
     <ul class="catlist"><li><a href="0048-rotate-image.html"><span class="n">48</span><span>Rotate Image</span></a></li><li><a href="0054-spiral-matrix.html"><span class="n">54</span><span>Spiral Matrix</span></a></li><li><a href="0073-set-matrix-zeroes.html"><span class="n">73</span><span>Set Matrix Zeroes</span></a></li><li><a href="0202-happy-number.html"><span class="n">202</span><span>Happy Number</span></a></li><li><a href="0066-plus-one.html"><span class="n">66</span><span>Plus One</span></a></li><li><a href="0050-powx-n.html" aria-current="page"><span class="n">50</span><span>Pow(x, n)</span></a></li><li><a href="0043-multiply-strings.html"><span class="n">43</span><span>Multiply Strings</span></a></li><li><a href="2013-detect-squares.html"><span class="n">2013</span><span>Detect Squares</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　xⁿ = (x^(n/2))²，奇數時再乘一個 x——每次指數減半，O(log n)；迭代版依 n 的二進位逐位決定是否把目前的 x^(2^k) 乘入答案。負指數取倒數。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐次相乘太慢</a></li><li><a href="#s4">指數減半</a></li><li><a href="#s5">解法一：遞迴（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：迭代（二進位拆解，核心解法）</a></li><li><a href="#s8">過渡：逐次相乘</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐次相乘太慢</a></li><li><a href="#s4">指數減半</a></li><li><a href="#s5">解法一：遞迴（核心解法）</a></li><li><a href="#s6">互動 Dry Run：遞迴快速冪 O(log n)</a></li><li><a href="#s7">解法二：迭代（二進位拆解，核心解法）</a></li><li><a href="#s8">互動 Dry Run：迭代快速冪</a></li><li><a href="#s9">過渡：逐次相乘</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>實作 <code>pow(x, n)</code>，計算 xⁿ。</p>
@@ -628,7 +628,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">power</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">power</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">n</span><span class="p">)</span>
 </code></pre></figure>
 <p>時間 O(log n)，空間 O(log n)（遞迴深度約 31）。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：遞迴快速冪 O(log n)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">遞迴快速冪 O(log n)</span><span class="dr-n">21 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().myPow(2.0, 10)</pre></div>
@@ -656,7 +656,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">res</span>
 </code></pre></figure>
 <p>時間 O(log n)，空間 O(1)。</p>
-<h3 id="s8">過渡：逐次相乘</h3>
+<h3 id="s8">互動 Dry Run：迭代快速冪</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">迭代快速冪</span><span class="dr-n">22 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().myPow(2.0, 10)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">myPow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>            <span class="n">x</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">n</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="n">res</span><span class="p">,</span> <span class="n">base</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">x</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>        <span class="k">while</span> <span class="n">n</span><span class="p">:</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>            <span class="k">if</span> <span class="n">n</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">:</span>                        <span class="c1"># 此位為 1：乘上 x^(2^k)</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="n">res</span> <span class="o">*=</span> <span class="n">base</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>            <span class="n">base</span> <span class="o">*=</span> <span class="n">base</span>                     <span class="c1"># x^(2^k) → x^(2^(k+1))</span></span><span class="ln" data-l="10"><span class="no" aria-hidden="true">10</span>            <span class="n">n</span> <span class="o">&gt;&gt;=</span> <span class="mi">1</span></span><span class="ln" data-l="11"><span class="no" aria-hidden="true">11</span>        <span class="k">return</span> <span class="n">res</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 22 步，輸出 <code>1024.0</code>）。</p><ol><li><span class="dr-k k-invariant">不變量</span> <small>步驟 5・第 9 行</small> 每一輪 base 平方一次：第 k 輪時 base = x^(2^k)，對應 n 的第 k 位。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 22・第 11 行</small> 2^10 = 1024.0。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 22・第 11 行</small> 負指數先轉成 (1/x)^(−n)；迴圈次數 = n 的二進位位數，O(log n)。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>迭代快速冪：依 n 的二進位，從低位到高位把 x^(2^k) 乘進答案。</li><li>與遞迴版同為 O(log n)，但不需要遞迴堆疊。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"r":"2.0"},10,[1,"myPow",["x","n"],[["x",0],["n",1]]],{"r":"1.0"},[1,"myPow",["x","n"],[["x",0],["n",1],["res",3],["base",0]]],{"r":"4.0"},[1,"myPow",["x","n"],[["x",0],["n",1],["res",3],["base",5]]],5,[1,"myPow",["x","n"],[["x",0],["n",7],["res",3],["base",5]]],[1,"myPow",["x","n"],[["x",0],["n",7],["res",5],["base",5]]],{"r":"16.0"},[1,"myPow",["x","n"],[["x",0],["n",7],["res",5],["base",10]]],2,[1,"myPow",["x","n"],[["x",0],["n",12],["res",5],["base",10]]],{"r":"256.0"},[1,"myPow",["x","n"],[["x",0],["n",12],["res",5],["base",14]]],1,[1,"myPow",["x","n"],[["x",0],["n",16],["res",5],["base",14]]],{"r":"1024.0"},[1,"myPow",["x","n"],[["x",0],["n",16],["res",18],["base",14]]],{"r":"65536.0"},[1,"myPow",["x","n"],[["x",0],["n",16],["res",18],["base",20]]],0,[1,"myPow",["x","n"],[["x",0],["n",22],["res",18],["base",20]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[]},{"l":5,"k":1,"d":1,"s":[4],"h":[],"n":[["","res = 1、base = x¹ = 2.0，n = 10 = 0b1010。"]]},{"l":6,"k":1,"d":1,"s":[4],"h":[]},{"l":7,"k":1,"d":1,"s":[4],"h":[],"n":[["","n = 0b1010，最低位是 0。"]]},{"l":9,"k":1,"d":1,"s":[6],"h":[],"n":[["","base 平方 → 4.0。"],["invariant","每一輪 base 平方一次：第 k 輪時 base = x^(2^k)，對應 n 的第 k 位。"]]},{"l":10,"k":1,"d":1,"s":[8],"h":[],"n":[["","n 右移 → 0b101。"]]},{"l":6,"k":1,"d":1,"s":[8],"h":[]},{"l":7,"k":1,"d":1,"s":[8],"h":[],"n":[["","n = 0b101，最低位是 1。"]]},{"l":8,"k":1,"d":1,"s":[9],"h":[],"n":[["","這一位是 1：res 乘上 base = 4.0 → 4.0。"]]},{"l":9,"k":1,"d":1,"s":[11],"h":[],"n":[["","base 平方 → 16.0。"]]},{"l":10,"k":1,"d":1,"s":[13],"h":[],"n":[["","n 右移 → 0b10。"]]},{"l":6,"k":1,"d":1,"s":[13],"h":[]},{"l":7,"k":1,"d":1,"s":[13],"h":[],"n":[["","n = 0b10，最低位是 0。"]]},{"l":9,"k":1,"d":1,"s":[15],"h":[],"n":[["","base 平方 → 256.0。"]]},{"l":10,"k":1,"d":1,"s":[17],"h":[],"n":[["","n 右移 → 0b1。"]]},{"l":6,"k":1,"d":1,"s":[17],"h":[]},{"l":7,"k":1,"d":1,"s":[17],"h":[],"n":[["","n = 0b1，最低位是 1。"]]},{"l":8,"k":1,"d":1,"s":[19],"h":[],"n":[["","這一位是 1：res 乘上 base = 256.0 → 1024.0。"]],"q":{"q":"n 的第 3 位是 1，此時 base = 256.0。乘完後 res 是？","o":["256.0","512.0","1024.0"],"a":2,"w":"res 原本是 2² = 4，再乘 2⁸ = 256，得 1024。"}},{"l":9,"k":1,"d":1,"s":[21],"h":[],"n":[["","base 平方 → 65536.0。"]]},{"l":10,"k":1,"d":1,"s":[23],"h":[],"n":[["","n 右移 → 0b0。"]]},{"l":6,"k":1,"d":1,"s":[23],"h":[]},{"l":11,"k":1,"d":1,"s":[23],"h":[],"r":18,"n":[["decision","2^10 = 1024.0。"],["insight","負指數先轉成 (1/x)^(−n)；迴圈次數 = n 的二進位位數，O(log n)。"]]}],"result":"1024.0","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"把 n 寫成二進位：10 = 0b1010 = 8 + 2，所以 2¹⁰ = 2⁸ × 2²。base 依序是 x¹、x²、x⁴、x⁸……n 的哪一位是 1，就把對應的 base 乘進答案。"}</script>
+</section>
+<h3 id="s9">過渡：逐次相乘</h3>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">線性相乘 O(n)（n 達 2×10⁹ 時會逾時，僅供對照）</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">myPow</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
         <span class="n">res</span> <span class="o">=</span> <span class="mf">1.0</span>
@@ -665,7 +678,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">res</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">res</span>
 </code></pre></figure>
 <p>它揭示的瓶頸是：<code>x^k</code> 的計算沒有重用任何中間結果；快速冪則讓每個 <code>x^(2^k)</code> 都由前一個平方得到。</p>
-<h2 id="s9">解法比較</h2>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -692,7 +705,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s10">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <ul>
 <li><strong>快速冪是「重複平方」的通用框架</strong>，只要運算滿足結合律：</li>
 <li>模冪 <code>pow(a, b, m)</code>（RSA、Miller-Rabin）。</li>

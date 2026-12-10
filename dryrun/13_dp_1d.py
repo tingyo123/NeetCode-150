@@ -253,3 +253,51 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0005": dict(
+    sol="區間 DP O(n²) / O(n²)",
+    run='Solution().longestPalindrome("babad")',
+    view={"pal": {"cell": ["i", "j"]}},
+    intro="pal[i][j] = s[i..j] 是否回文 = 兩端相同，且內層 s[i+1..j−1] 是回文。內層區間較短，所以 i 由大到小、j 由小到大計算。",
+    rules=[
+        ["for i in range(n - 1, -1, -1)", "", "i = {i}：計算以 s[{i}] 開頭的所有區間。"],
+        ["for i in range(n - 1, -1, -1)", "i == 2", "計算順序：pal[i][j] 依賴 pal[i+1][j−1]（下一列），所以 i 必須由大到小。", "invariant"],
+        ["pal[i][j] = True", "", "s[{i}..{j}] = '{s[i:j + 1]}' 是回文。"],
+        ["if s[i] == s[j] and (j - i < 2 or pal[i + 1][j - 1])", "i == 0 and j == 2", "長度 ≥ 3 時直接查表 pal[1][1]：不必重新比對內部字元，每格 O(1)。", "insight"],
+        ["best_l, best_len = i, j - i + 1", "", "更長的回文 '{s[i:j + 1]}'（長度 {best_len}）。", "decision"],
+        {"at": "if s[i] == s[j] and (j - i < 2 or pal[i + 1][j - 1])", "when": "i == 0 and j == 4", "ask": "s[0..4] = 'babad'：s[0] = 'b'、s[4] = 'd'。pal[0][4] 會是？", "opts": ["True", "False"], "ans": "s[i] == s[j] and (j - i < 2 or pal[i + 1][j - 1])",
+         "why": "兩端不同，直接不是回文，不用看內層。"},
+        ["return s[best_l: best_l + best_len]", "", "最長回文 '{_ret}'。"],
+    ],
+    insights=[
+        "區間 DP：pal[i][j] = s[i] == s[j] 且（長度 ≤ 2 或 pal[i+1][j−1]）。",
+        "依賴較短的內層區間：i 由大到小、j 由小到大。",
+        "O(n²) 時間與空間；表格可直接重用於 131、647 等題。",
+    ],
+),
+"0300": dict(
+    sol="tails + 二分 O(n log n)",
+    run="Solution().lengthOfLIS([10, 9, 2, 5, 3, 7, 101, 18])",
+    view={"tails": {"ptr": ["k"]}},
+    intro="tails[L] = 長度 L + 1 的遞增子序列中，最小的結尾值。結尾越小越容易被延伸。每個新數字用二分找到它該取代的位置。",
+    rules=[
+        ["tails = []", "", "tails 一定是嚴格遞增的。"],
+        ["k = bisect_left(tails, x)", "", "x = {x}：在 {tails} 中第一個 ≥ {x} 的位置是 {k}。"],
+        ["tails.append(x)", "", "{x} 比所有結尾都大：可以延伸最長的序列，長度變 {len(tails)}。tails = {tails}。", "decision"],
+        ["tails[k] = x", "", "長度 {k + 1} 的序列可以改用更小的結尾 {x}：tails = {tails}。"],
+        ["tails[k] = x", "_c == 1", "取代不會改變長度，但讓之後的數字更容易接上。tails 不是某個真正的子序列，只是「各長度的最佳結尾」。", "pitfall"],
+        {"at": "k = bisect_left(tails, x)", "when": "x == 3", "ask": "tails = {tails}，x = 3。3 會放在哪個位置？", "opts": ["0", "1", "2"], "ans": "k",
+         "why": "第一個 ≥ 3 的是 5（位置 1）：長度 2 的序列改以 3 結尾（[2, 3] 比 [2, 5] 更好延伸）。"},
+        ["tails[k] = x", "x == 18", "18 取代 101：長度 4 的序列結尾變小，答案長度不變。", "insight"],
+        ["return len(tails)", "", "LIS 長度 = {len(tails)}。"],
+        ["return len(tails)", "", "不變量：tails 嚴格遞增，且 tails[L] 是所有長度 L + 1 遞增子序列結尾的最小值。所以二分可行，每個數 O(log n)。", "invariant"],
+    ],
+    insights=[
+        "耐心排序：tails[L] = 長度 L+1 的遞增子序列的最小結尾；嚴格遞增，可二分。",
+        "x 大於所有結尾就延伸，否則取代第一個 ≥ x 的結尾，O(n log n)。",
+        "嚴格遞增用 bisect_left；非嚴格遞增改用 bisect_right。",
+    ],
+),
+}

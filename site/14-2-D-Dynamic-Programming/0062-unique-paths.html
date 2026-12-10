@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">二維版的爬樓梯</a></li><li><a href="#s4">解法一：二維 DP → 一維滾動（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：組合數學（核心解法）</a></li><li><a href="#s7">過渡：暴力遞迴</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">二維版的爬樓梯</a></li><li><a href="#s4">解法一：二維 DP → 一維滾動（核心解法）</a></li><li><a href="#s5">互動 Dry Run：一維滾動 O(mn) / O(n)</a></li><li><a href="#s6">解法二：組合數學（核心解法）</a></li><li><a href="#s7">互動 Dry Run：組合數 O(min(m,n))</a></li><li><a href="#s8">過渡：暴力遞迴</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
     <div class="side-h">2-D Dynamic Programming（11 題）</div>
     <ul class="catlist"><li><a href="0062-unique-paths.html" aria-current="page"><span class="n">62</span><span>Unique Paths</span></a></li><li><a href="1143-longest-common-subsequence.html"><span class="n">1143</span><span>Longest Common Subsequence</span></a></li><li><a href="0309-best-time-to-buy-and-sell-stock-with-cooldown.html"><span class="n">309</span><span>Best Time to Buy and Sell Stock with Cooldown</span></a></li><li><a href="0518-coin-change-ii.html"><span class="n">518</span><span>Coin Change II</span></a></li><li><a href="0494-target-sum.html"><span class="n">494</span><span>Target Sum</span></a></li><li><a href="0097-interleaving-string.html"><span class="n">97</span><span>Interleaving String</span></a></li><li><a href="0329-longest-increasing-path-in-a-matrix.html"><span class="n">329</span><span>Longest Increasing Path in a Matrix</span></a></li><li><a href="0115-distinct-subsequences.html"><span class="n">115</span><span>Distinct Subsequences</span></a></li><li><a href="0072-edit-distance.html"><span class="n">72</span><span>Edit Distance</span></a></li><li><a href="0312-burst-balloons.html"><span class="n">312</span><span>Burst Balloons</span></a></li><li><a href="0010-regular-expression-matching.html"><span class="n">10</span><span>Regular Expression Matching</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　到達 (r, c) 的最後一步來自上方或左方，所以 paths[r][c] = paths[r−1][c] + paths[r][c−1]；一列一列滾動只需一維陣列。也可以直接用組合數 C(m+n−2, m−1)。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">二維版的爬樓梯</a></li><li><a href="#s4">解法一：二維 DP → 一維滾動（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：組合數學（核心解法）</a></li><li><a href="#s7">過渡：暴力遞迴</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">二維版的爬樓梯</a></li><li><a href="#s4">解法一：二維 DP → 一維滾動（核心解法）</a></li><li><a href="#s5">互動 Dry Run：一維滾動 O(mn) / O(n)</a></li><li><a href="#s6">解法二：組合數學（核心解法）</a></li><li><a href="#s7">互動 Dry Run：組合數 O(min(m,n))</a></li><li><a href="#s8">過渡：暴力遞迴</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>機器人從 <code>m × n</code> 網格左上角出發，每次只能<strong>向右或向下</strong>移動一格，求到達右下角的不同路徑數。</p>
@@ -623,7 +623,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">row</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 </code></pre></figure>
 <p>時間 O(m·n)，空間 O(n)。</p>
-<h3 id="s5">互動 Dry Run</h3>
+<h3 id="s5">互動 Dry Run：一維滾動 O(mn) / O(n)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">一維滾動 O(mn) / O(n)</span><span class="dr-n">19 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().uniquePaths(3, 4)</pre></div>
@@ -646,9 +646,22 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">comb</span><span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 </code></pre></figure>
 <p>若不能用 <code>math.comb</code>，可以邊乘邊除：<code>res = res * (n − 1 + i) // i</code>，i = 1..m−1，每一步的結果都是整數（它就是 C(n−1+i, i)）。</p>
-<h3 id="s7">過渡：暴力遞迴</h3>
+<h3 id="s7">互動 Dry Run：組合數 O(min(m,n))</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">組合數 O(min(m,n))</span><span class="dr-n">1 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().uniquePaths(3, 7)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">uniquePaths</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="k">return</span> <span class="n">math</span><span class="o">.</span><span class="n">comb</span><span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 1 步，輸出 <code>28</code>）。</p><ol><li><span class="dr-k k-decision">決策</span> <small>步驟 1・第 3 行</small> C(8, 2) = 28。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 1・第 3 行</small> 每條路徑都恰好由 m − 1 個「下」與 n − 1 個「右」排列而成，不同的排列就是不同的路徑：計數問題變成排列組合。</li><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 1・第 3 行</small> <code>math.comb</code> 用精確整數計算；其他語言要注意中間值溢位，通常邊乘邊除。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>無障礙網格路徑數 = C(m+n−2, m−1)：選出哪幾步向下。</li><li>O(min(m, n)) 計算；有障礙物時（63 題）就必須回到 DP。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[3,7,[1,"uniquePaths",["m","n"],[["m",0],["n",1]]],28],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"r":3,"n":[["decision","C(8, 2) = 28。"],["insight","每條路徑都恰好由 m − 1 個「下」與 n − 1 個「右」排列而成，不同的排列就是不同的路徑：計數問題變成排列組合。"],["pitfall","`math.comb` 用精確整數計算；其他語言要注意中間值溢位，通常邊乘邊除。"]],"q":{"q":"m = 3、n = 7：總共 8 步，其中 2 步向下。路徑數是？","o":["21","28","36"],"a":1,"w":"C(8, 2) = 8 × 7 / 2 = 28。"}}],"result":"28","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"從左上到右下一定要走 (m − 1) 步向下、(n − 1) 步向右，共 m + n − 2 步。一條路徑 = 決定哪幾步是向下：組合數 C(m+n−2, m−1)。"}</script>
+</section>
+<h3 id="s8">過渡：暴力遞迴</h3>
 <p><code>paths(r, c) = paths(r−1, c) + paths(r, c−1)</code> 不加記憶化，呼叫次數本身就等於答案量級（數十億），太慢。加上記憶化即等價於解法一。</p>
-<h2 id="s8">解法比較</h2>
+<h2 id="s9">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -674,7 +687,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tbody>
 </table></div>
 <p><strong>選擇依據</strong>：一旦網格有障礙物（LeetCode 63）或要求最小路徑和（LeetCode 64），組合公式就失效，DP 只需改一行。</p>
-<h2 id="s9">知識遷移</h2>
+<h2 id="s10">知識遷移</h2>
 <ul>
 <li><strong>網格 DP 模板</strong>：<code>dp[r][c]</code> 由上方、左方轉移；一維滾動陣列。</li>
 <li>不同路徑 II（有障礙）：障礙格 dp = 0。</li>

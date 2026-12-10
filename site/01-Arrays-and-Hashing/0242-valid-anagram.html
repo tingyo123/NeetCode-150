@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">抓住「不變量」</a></li><li><a href="#s4">解法一：排序（過渡解法）</a></li><li><a href="#s5">解法二：計數（核心解法）</a></li><li><a href="#s9">互動 Dry Run</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">抓住「不變量」</a></li><li><a href="#s4">解法一：排序（過渡解法）</a></li><li><a href="#s5">解法二：計數（核心解法）</a></li><li><a href="#s9">互動 Dry Run：固定大小計數陣列</a></li><li><a href="#s10">互動 Dry Run：Counter（支援任意字元）</a></li></ol></li><li><a href="#s11">解法比較</a></li><li><a href="#s12">知識遷移</a></li></ol></nav>
     <div class="side-h">Arrays &amp; Hashing（9 題）</div>
     <ul class="catlist"><li><a href="0217-contains-duplicate.html"><span class="n">217</span><span>Contains Duplicate</span></a></li><li><a href="0242-valid-anagram.html" aria-current="page"><span class="n">242</span><span>Valid Anagram</span></a></li><li><a href="0001-two-sum.html"><span class="n">1</span><span>Two Sum</span></a></li><li><a href="0049-group-anagrams.html"><span class="n">49</span><span>Group Anagrams</span></a></li><li><a href="0347-top-k-frequent-elements.html"><span class="n">347</span><span>Top K Frequent Elements</span></a></li><li><a href="0271-encode-and-decode-strings.html"><span class="n">271</span><span>Encode and Decode Strings</span></a></li><li><a href="0238-product-of-array-except-self.html"><span class="n">238</span><span>Product of Array Except Self</span></a></li><li><a href="0036-valid-sudoku.html"><span class="n">36</span><span>Valid Sudoku</span></a></li><li><a href="0128-longest-consecutive-sequence.html"><span class="n">128</span><span>Longest Consecutive Sequence</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　異位詞＝字元的多重集合相同；比較「每個字元出現次數」即可，順序資訊是多餘的。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">抓住「不變量」</a></li><li><a href="#s4">解法一：排序（過渡解法）</a></li><li><a href="#s5">解法二：計數（核心解法）</a></li><li><a href="#s9">互動 Dry Run</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">抓住「不變量」</a></li><li><a href="#s4">解法一：排序（過渡解法）</a></li><li><a href="#s5">解法二：計數（核心解法）</a></li><li><a href="#s9">互動 Dry Run：固定大小計數陣列</a></li><li><a href="#s10">互動 Dry Run：Counter（支援任意字元）</a></li></ol></li><li><a href="#s11">解法比較</a></li><li><a href="#s12">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>判斷字串 <code>t</code> 是否為 <code>s</code> 的異位詞（anagram）：兩者由<strong>完全相同的字元、相同的次數</strong>組成，只是順序不同。</p>
@@ -639,7 +639,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </blockquote>
 <h4 id="s8">複雜度</h4>
 <p>時間 O(n)；空間 O(1)（26 格）或 O(k)（k 為不同字元數）。</p>
-<h3 id="s9">互動 Dry Run</h3>
+<h3 id="s9">互動 Dry Run：固定大小計數陣列</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">固定大小計數陣列</span><span class="dr-n">16 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().isAnagram(&quot;abca&quot;, &quot;caab&quot;)</pre></div>
@@ -652,7 +652,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="dr-sum"><b>本題關鍵洞察</b><ol><li>異位詞 ⇔ 每個字母的出現次數相同；排序（O(n log n)）只是比較次數的一種間接方法，計數更直接。</li><li>一加一減共用同一張表：最後只需檢查是否全為 0，不必建兩張表再逐格比較。</li><li>字母集固定（26 個）時用陣列計數，空間 O(1)；字元集任意時改用 <code>Counter</code>。</li></ol></div>
 <script type="application/json" class="dr-data">{"pool":["abca","caab",[1,"isAnagram",["s","t"],[["s",0],["t",1]]],{"L":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",3]]],"a","c",[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",3],["a",5],["b",6]]],{"L":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",8],["a",5],["b",6]]],{"L":[1,0,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",10],["a",5],["b",6]]],"b",[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",10],["a",12],["b",5]]],{"L":[1,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",14],["a",12],["b",5]]],{"L":[0,1,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",16],["a",12],["b",5]]],[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",16],["a",6],["b",5]]],{"L":[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",19],["a",6],["b",5]]],{"L":[-1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",21],["a",6],["b",5]]],[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",21],["a",5],["b",12]]],[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",19],["a",5],["b",12]]],[1,"isAnagram",["s","t"],[["s",0],["t",1],["count",3],["a",5],["b",12]]],true],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"n":[["","長度 4 與 4 相同，才有可能是異位詞。"],["prune","先比長度是便宜的剪枝：長度不同就不可能字母數一致，直接回傳 False，也保證後面的 `zip` 不會截掉多出來的字元。"]]},{"l":5,"k":1,"d":1,"s":[4],"h":[],"n":[["","26 格計數陣列：索引 0 代表 'a'，1 代表 'b'……（題目保證只有小寫字母）。"]]},{"l":6,"k":1,"d":1,"s":[7],"h":[],"n":[["","同一位置取出 a = 'a'（來自 s）與 b = 'c'（來自 t）。"]]},{"l":7,"k":1,"d":1,"s":[9],"h":[],"n":[["","'a' 的索引是 0：count[0] 加 1 → 1。"]]},{"l":8,"k":1,"d":1,"s":[11],"h":[],"n":[["","'c' 的索引是 2：count[2] 減 1 → -1。"]]},{"l":6,"k":1,"d":1,"s":[13],"h":[],"n":[["","同一位置取出 a = 'b'（來自 s）與 b = 'a'（來自 t）。"]]},{"l":7,"k":1,"d":1,"s":[15],"h":[],"n":[["","'b' 的索引是 1：count[1] 加 1 → 1。"]]},{"l":8,"k":1,"d":1,"s":[17],"h":[],"n":[["","'a' 的索引是 0：count[0] 減 1 → 0。"],["invariant","不變量：處理完前 i 個位置後，count[c] = （s 前 i 個字元中 c 的數量）−（t 前 i 個字元中 c 的數量）。中途出現非 0 很正常，只要最後全部歸零即可。"]]},{"l":6,"k":1,"d":1,"s":[18],"h":[],"n":[["","同一位置取出 a = 'c'（來自 s）與 b = 'a'（來自 t）。"]]},{"l":7,"k":1,"d":1,"s":[20],"h":[],"n":[["","'c' 的索引是 2：count[2] 加 1 → 0。"],["insight","s 的 'c' 把 count[2] 從 −1 加回 0：t 在第一個位置就用掉了一個 'c'，現在 s 補上。出現位置不同也能抵銷——計數只關心「總數」，不關心順序。"]]},{"l":8,"k":1,"d":1,"s":[22],"h":[],"n":[["","'a' 的索引是 0：count[0] 減 1 → -1。"]]},{"l":6,"k":1,"d":1,"s":[23],"h":[],"n":[["","同一位置取出 a = 'a'（來自 s）與 b = 'b'（來自 t）。"]]},{"l":7,"k":1,"d":1,"s":[24],"h":[],"n":[["","'a' 的索引是 0：count[0] 加 1 → 0。"]]},{"l":8,"k":1,"d":1,"s":[25],"h":[],"n":[["","'b' 的索引是 1：count[1] 減 1 → 0。"]],"q":{"q":"最後一組字元處理完後，count 是否全部為 0？","o":["全部為 0","還有非 0"],"a":0,"w":"s 與 t 都恰好有 2 個 a、1 個 b、1 個 c，所以每格的 +1 與 −1 完全抵銷。"}},{"l":6,"k":1,"d":1,"s":[25],"h":[],"n":[["","同一位置取出 a = 'a'（來自 s）與 b = 'b'（來自 t）。"]]},{"l":9,"k":1,"d":1,"s":[25],"h":[],"r":26,"n":[["decision","檢查 26 格是否全為 0：全部抵銷 ⇔ 每個字母數量相同 ⇔ 是異位詞。"]]}],"result":"True","view":{"count":{"ptr":[]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"同時走過兩個字串：`s` 的字元 +1、`t` 的字元 −1。若兩者是異位詞，每個字母的「進」與「出」必定互相抵銷。"}</script>
 </section>
-<h2 id="s10">解法比較</h2>
+<h3 id="s10">互動 Dry Run：Counter（支援任意字元）</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">Counter（支援任意字元）</span><span class="dr-n">1 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().isAnagram(&quot;aab&quot;, &quot;aba&quot;)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">isAnagram</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">t</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="ow">and</span> <span class="n">Counter</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">==</span> <span class="n">Counter</span><span class="p">(</span><span class="n">t</span><span class="p">)</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 1 步，輸出 <code>True</code>）。</p><ol><li><span class="dr-k k-decision">決策</span> <small>步驟 1・第 3 行</small> Counter(s) = {&#x27;a&#x27;: 2, &#x27;b&#x27;: 1}，Counter(t) = {&#x27;a&#x27;: 2, &#x27;b&#x27;: 1} → True。</li><li><span class="dr-k k-prune">剪枝</span> <small>步驟 1・第 3 行</small> <code>len(s) == len(t)</code> 放在前面：長度不同時 <code>and</code> 短路，連計數都不必建立。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 1・第 3 行</small> 兩個 Counter 各需 O(n) 時間與 O(字元種類數) 空間；與 26 格陣列相比較慢，但能處理任意字元集。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>異位詞 ⇔ 字元計數表相同；Counter 是任意字元集的通用寫法。</li><li>先比長度再建計數表，長度不同時直接短路。</li><li>字元集固定且很小時，陣列計數更快、空間 O(1)。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":["aab","aba",[1,"isAnagram",["s","t"],[["s",0],["t",1]]],true],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[],"r":3,"n":[["decision","Counter(s) = {'a': 2, 'b': 1}，Counter(t) = {'a': 2, 'b': 1} → True。"],["prune","`len(s) == len(t)` 放在前面：長度不同時 `and` 短路，連計數都不必建立。"],["insight","兩個 Counter 各需 O(n) 時間與 O(字元種類數) 空間；與 26 格陣列相比較慢，但能處理任意字元集。"]],"q":{"q":"Counter('aab') 與 Counter('aba') 相等嗎？","o":["相等","不相等"],"a":0,"w":"兩者都是 {'a': 2, 'b': 1}：字典比較只看鍵與值，不看插入順序。"}}],"result":"True","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"同一個想法的通用版：直接比較兩個字串的字元計數表。Counter 可以計數任何字元（Unicode 也行），不受 26 個字母的限制。"}</script>
+</section>
+<h2 id="s11">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -683,7 +696,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s11">知識遷移</h2>
+<h2 id="s12">知識遷移</h2>
 <p><strong>通用思維</strong>：當問題「與順序無關」時，用<strong>頻率表</strong>或<strong>排序後的標準形</strong>作為等價類的代表。</p>
 <ul>
 <li><a href="0049-group-anagrams.html">49. Group Anagrams</a>：把頻率表（或排序後字串）當作雜湊鍵，將所有異位詞分組——本題的「比較」變成「分組」。</li>

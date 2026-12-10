@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐一計算</a></li><li><a href="#s4">利用更小的數</a></li><li><a href="#s5">解法一：右移 DP（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：清除最低位的 1（核心解法）</a></li><li><a href="#s8">補充：最高位偏移</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐一計算</a></li><li><a href="#s4">利用更小的數</a></li><li><a href="#s5">解法一：右移 DP（核心解法）</a></li><li><a href="#s6">互動 Dry Run：bits[i &gt;&gt; 1] + (i &amp; 1)</a></li><li><a href="#s7">解法二：清除最低位的 1（核心解法）</a></li><li><a href="#s8">互動 Dry Run：bits[i &amp; (i−1)] + 1</a></li><li><a href="#s9">補充：最高位偏移</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav>
     <div class="side-h">Bit Manipulation（7 題）</div>
     <ul class="catlist"><li><a href="0136-single-number.html"><span class="n">136</span><span>Single Number</span></a></li><li><a href="0191-number-of-1-bits.html"><span class="n">191</span><span>Number of 1 Bits</span></a></li><li><a href="0338-counting-bits.html" aria-current="page"><span class="n">338</span><span>Counting Bits</span></a></li><li><a href="0190-reverse-bits.html"><span class="n">190</span><span>Reverse Bits</span></a></li><li><a href="0268-missing-number.html"><span class="n">268</span><span>Missing Number</span></a></li><li><a href="0371-sum-of-two-integers.html"><span class="n">371</span><span>Sum of Two Integers</span></a></li><li><a href="0007-reverse-integer.html"><span class="n">7</span><span>Reverse Integer</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　每個數的 popcount 都能由一個更小的數推得：bits[i] = bits[i &gt;&gt; 1] + (i &amp; 1)（去掉最低位），或 bits[i] = bits[i &amp; (i−1)] + 1（去掉最低位的 1）——一維 DP，O(n)。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐一計算</a></li><li><a href="#s4">利用更小的數</a></li><li><a href="#s5">解法一：右移 DP（核心解法）</a></li><li><a href="#s6">互動 Dry Run</a></li><li><a href="#s7">解法二：清除最低位的 1（核心解法）</a></li><li><a href="#s8">補充：最高位偏移</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">逐一計算</a></li><li><a href="#s4">利用更小的數</a></li><li><a href="#s5">解法一：右移 DP（核心解法）</a></li><li><a href="#s6">互動 Dry Run：bits[i &gt;&gt; 1] + (i &amp; 1)</a></li><li><a href="#s7">解法二：清除最低位的 1（核心解法）</a></li><li><a href="#s8">互動 Dry Run：bits[i &amp; (i−1)] + 1</a></li><li><a href="#s9">補充：最高位偏移</a></li></ol></li><li><a href="#s10">解法比較</a></li><li><a href="#s11">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>對 <code>0 ≤ i ≤ n</code> 的每個 i，計算其二進位中 1 的個數，回傳長度 n+1 的陣列。</p>
@@ -627,7 +627,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">bits</span>
 </code></pre></figure>
 <p>時間 O(n)，空間 O(n)（輸出）。</p>
-<h3 id="s6">互動 Dry Run</h3>
+<h3 id="s6">互動 Dry Run：bits[i &gt;&gt; 1] + (i &amp; 1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">bits[i &gt;&gt; 1] + (i &amp; 1)</span><span class="dr-n">15 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().countBits(6)</pre></div>
@@ -648,7 +648,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
             <span class="n">bits</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">bits</span><span class="p">[</span><span class="n">i</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span> <span class="o">+</span> <span class="mi">1</span>
         <span class="k">return</span> <span class="n">bits</span>
 </code></pre></figure>
-<h3 id="s8">補充：最高位偏移</h3>
+<h3 id="s8">互動 Dry Run：bits[i &amp; (i−1)] + 1</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">bits[i &amp; (i−1)] + 1</span><span class="dr-n">15 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().countBits(6)</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">countBits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">bits</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="n">bits</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">bits</span><span class="p">[</span><span class="n">i</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)]</span> <span class="o">+</span> <span class="mi">1</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>        <span class="k">return</span> <span class="n">bits</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 15 步，輸出 <code>[0, 1, 1, 2, 1, 2, 2]</code>）。</p><ol><li><span class="dr-k k-invariant">不變量</span> <small>步驟 7・第 5 行</small> i &amp; (i − 1) &lt; i 恆成立，所以由小到大計算時，需要的值都已算好。</li><li><span class="dr-k k-insight">關鍵</span> <small>步驟 9・第 5 行</small> 2 的冪（如 4 = 0b100）清掉唯一的 1 就是 0：bits[4] = bits[0] + 1 = 1。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 15・第 6 行</small> [0, 1, 1, 2, 1, 2, 2]。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>bits[i] = bits[i &amp; (i − 1)] + 1：清掉最低位的 1，正好少一個 1。</li><li>與 bits[i &gt;&gt; 1] + (i &amp; 1) 同為 O(n) 位元 DP。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[6,{"L":[0,0,0,0,0,0,0]},[1,"countBits",["n"],[["n",0],["bits",1]]],1,[1,"countBits",["n"],[["n",0],["bits",1],["i",3]]],{"L":[0,1,0,0,0,0,0]},[1,"countBits",["n"],[["n",0],["bits",5],["i",3]]],2,[1,"countBits",["n"],[["n",0],["bits",5],["i",7]]],{"L":[0,1,1,0,0,0,0]},[1,"countBits",["n"],[["n",0],["bits",9],["i",7]]],3,[1,"countBits",["n"],[["n",0],["bits",9],["i",11]]],{"L":[0,1,1,2,0,0,0]},[1,"countBits",["n"],[["n",0],["bits",13],["i",11]]],4,[1,"countBits",["n"],[["n",0],["bits",13],["i",15]]],{"L":[0,1,1,2,1,0,0]},[1,"countBits",["n"],[["n",0],["bits",17],["i",15]]],5,[1,"countBits",["n"],[["n",0],["bits",17],["i",19]]],{"L":[0,1,1,2,1,2,0]},[1,"countBits",["n"],[["n",0],["bits",21],["i",19]]],[1,"countBits",["n"],[["n",0],["bits",21],["i",0]]],{"L":[0,1,1,2,1,2,2]},[1,"countBits",["n"],[["n",0],["bits",24],["i",0]]]],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[]},{"l":4,"k":1,"d":1,"s":[4],"h":[]},{"l":5,"k":1,"d":1,"s":[6],"h":[],"n":[["","i = 1 = 0b1，清掉最低位的 1 得 0 = 0b0：bits[1] = bits[0] + 1 = 1。"]]},{"l":4,"k":1,"d":1,"s":[8],"h":[]},{"l":5,"k":1,"d":1,"s":[10],"h":[],"n":[["","i = 2 = 0b10，清掉最低位的 1 得 0 = 0b0：bits[2] = bits[0] + 1 = 1。"]]},{"l":4,"k":1,"d":1,"s":[12],"h":[]},{"l":5,"k":1,"d":1,"s":[14],"h":[],"n":[["","i = 3 = 0b11，清掉最低位的 1 得 2 = 0b10：bits[3] = bits[2] + 1 = 2。"],["invariant","i & (i − 1) < i 恆成立，所以由小到大計算時，需要的值都已算好。"]]},{"l":4,"k":1,"d":1,"s":[16],"h":[]},{"l":5,"k":1,"d":1,"s":[18],"h":[],"n":[["","i = 4 = 0b100，清掉最低位的 1 得 0 = 0b0：bits[4] = bits[0] + 1 = 1。"],["insight","2 的冪（如 4 = 0b100）清掉唯一的 1 就是 0：bits[4] = bits[0] + 1 = 1。"]]},{"l":4,"k":1,"d":1,"s":[20],"h":[]},{"l":5,"k":1,"d":1,"s":[22],"h":[],"n":[["","i = 5 = 0b101，清掉最低位的 1 得 4 = 0b100：bits[5] = bits[4] + 1 = 2。"]]},{"l":4,"k":1,"d":1,"s":[23],"h":[]},{"l":5,"k":1,"d":1,"s":[25],"h":[],"n":[["","i = 6 = 0b110，清掉最低位的 1 得 4 = 0b100：bits[6] = bits[4] + 1 = 2。"]],"q":{"q":"6 = 0b110，6 & 5 = 0b100 = 4（bits[4] = 1）。bits[6] 是？","o":["1","2","3"],"a":1,"w":"bits[4] + 1 = 2。"}},{"l":4,"k":1,"d":1,"s":[25],"h":[]},{"l":6,"k":1,"d":1,"s":[25],"h":[],"r":24,"n":[["decision","[0, 1, 1, 2, 1, 2, 2]。"]]}],"result":"[0, 1, 1, 2, 1, 2, 2]","view":{"bits":{"ptr":["i"]}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"i & (i − 1) 是把 i 最低位的 1 清掉後的數，它比 i 小、而且少一個 1：bits[i] = bits[i & (i − 1)] + 1。"}</script>
+</section>
+<h3 id="s9">補充：最高位偏移</h3>
 <p>設 <code>offset</code> 是 ≤ i 的最大 2 的冪，<code>bits[i] = 1 + bits[i − offset]</code>（去掉最高位）。每當 i 達到新的 2 的冪就更新 offset。NeetCode 的影片解法即此版本。</p>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">去掉最高位</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">countBits</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
@@ -660,7 +673,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
             <span class="n">bits</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">bits</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="n">offset</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">bits</span>
 </code></pre></figure>
-<h2 id="s9">解法比較</h2>
+<h2 id="s10">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -687,7 +700,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s10">知識遷移</h2>
+<h2 id="s11">知識遷移</h2>
 <ul>
 <li><strong>由數字結構推導 DP 轉移</strong>：這裡的「子問題」不是前一項，而是二進位上相關的數。</li>
 <li><strong>位元 DP / 狀態壓縮</strong>：用整數表示集合時，<code>mask &amp; (mask − 1)</code>、<code>mask &gt;&gt; 1</code> 等運算常用來枚舉子集或定義轉移（旅行推銷員問題的 bitmask DP）。</li>

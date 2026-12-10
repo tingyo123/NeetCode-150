@@ -29,14 +29,33 @@ KINDS = {"decision": "決策", "invariant": "不變量", "prune": "剪枝", "pit
 
 
 def load_specs():
+    """題號 → 規格串列（一題可有多個核心解法，各自一個 Dry Run；除第一個外都要用 sol 指定解法）。"""
     specs = {}
     for f in sorted(DRY.glob("*.py")):
         g = runpy.run_path(str(f))
         for k, v in g.get("SPECS", {}).items():
             if k in specs:
                 raise ValueError(f"重複的 Dry Run 規格 {k}（{f.name}）")
-            specs[k] = dict(v, _file=f.name)
+            specs[k] = [dict(x, _file=f.name) for x in (v if isinstance(v, list) else [v])]
+        for k, v in g.get("EXTRA", {}).items():  # 同一題的其他核心解法
+            for x in (v if isinstance(v, list) else [v]):
+                if not x.get("sol"):
+                    raise ValueError(f"{k} 的 EXTRA 規格必須指定 sol（{f.name}）")
+                specs.setdefault(k, []).append(dict(x, _file=f.name))
     return specs
+
+
+def core_titles(body):
+    """所有「核心解法」標題下的 solution 標題（依出現順序）。"""
+    heads = list(HEAD_RE.finditer(body))
+    sols = [f for f in fences(body) if "solution" in f[1]]
+    out = []
+    for i, h in enumerate(heads):
+        if "核心解法" not in h.group(0):
+            continue
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(body)
+        out += [f[2].get("title", "") for f in sols if h.start() < f[4].start() < end]
+    return out
 
 
 HEAD_RE = re.compile(r"^#{2,3} .*$", re.M)
@@ -166,15 +185,25 @@ def widget_html(p, spec, data, code, title):
 </section>'''
 
 
+def coverage(p, lst):
+    """檢查每個核心解法都有 Dry Run，回傳缺少的解法標題。"""
+    _, body = parse_front(content_path(p).read_text(encoding="utf-8"))
+    have = set()
+    for spec in lst:
+        have.add(core_solution(body, spec.get("sol"))[0])
+    return [t for t in core_titles(body) if t not in have]
+
+
 def widget_for(p, specs):
-    """build.py 使用：回傳 (插入位置, HTML, 狀態, 問題清單) 或 None。"""
-    spec = specs.get(p["id"])
-    if spec is None:
-        return None
-    data, code, title, pos, _ = trace(p, spec)
-    if "error" in data:
-        return pos, "", "fail", [data["error"]]
-    return pos, widget_html(p, spec, data, code, title), len(data["steps"]), []
+    """build.py 使用：回傳 [(插入位置, HTML, 解法標題, 步數或 "fail", 問題清單)]（沒有規格時回傳空串列）。"""
+    out = []
+    for spec in specs.get(p["id"], []):
+        data, code, title, pos, _ = trace(p, spec)
+        if "error" in data:
+            out.append((pos, "", title, "fail", [data["error"]]))
+        else:
+            out.append((pos, widget_html(p, spec, data, code, title), title, len(data["steps"]), []))
+    return out
 
 
 def main(argv):
@@ -184,25 +213,37 @@ def main(argv):
     ids = [a for a in argv if not a.startswith("--")]
     targets = [p for p in probs if not ids or p["id"] in ids]
     bad = missing = 0
+    count = 0
     for p in targets:
-        spec = specs.get(p["id"])
-        if spec is None:
+        lst = specs.get(p["id"])
+        if not lst:
             missing += 1
             if ids:
                 print(f"- {p['id']} 沒有 Dry Run 規格")
             continue
         try:
-            data, errs = check(p, spec)
+            lack = coverage(p, lst)
         except Exception as e:  # noqa: BLE001
-            data, errs = {}, [f"{type(e).__name__}: {e}"]
-        n = len(data.get("steps", []))
-        notes = sum(1 for s in data.get("steps", []) for k, _ in s.get("n", []) if k)
-        asks = sum(1 for s in data.get("steps", []) if s.get("q"))
-        if errs:
+            lack = [f"{type(e).__name__}: {e}"]
+        if lack:
             bad += 1
-            print(f"✗ {p['id']} {p['slug']}\n    " + "\n    ".join(errs))
-        elif stats or ids:
-            print(f"✓ {p['id']} {p['slug']}: {n} 步、{notes} 個關鍵註解、{asks} 個預測、輸出 {data['result']}")
+            print(f"✗ {p['id']} {p['slug']}\n    缺少核心解法的 Dry Run：{lack}")
+        for spec in lst:
+            count += 1
+            try:
+                data, errs = check(p, spec)
+            except Exception as e:  # noqa: BLE001
+                data, errs = {}, [f"{type(e).__name__}: {e}"]
+            n = len(data.get("steps", []))
+            notes = sum(1 for s in data.get("steps", []) for k, _ in s.get("n", []) if k)
+            asks = sum(1 for s in data.get("steps", []) if s.get("q"))
+            label = f"{p['id']} {p['slug']} [{spec.get('sol') or '核心解法'}]"
+            if errs:
+                bad += 1
+                print(f"✗ {label}\n    " + "\n    ".join(errs))
+            elif stats or ids:
+                print(f"✓ {label}: {n} 步、{notes} 個關鍵註解、{asks} 個預測、輸出 {data['result']}")
+    print(f"dry runs {count}；", end="")
     print(f"checked {len(targets) - missing}; failed {bad}; missing spec {missing}")
     return 1 if bad or (missing and not ids) else 0
 

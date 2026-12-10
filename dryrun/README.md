@@ -1,10 +1,10 @@
 # 互動 Dry Run 規格
 
-每題頁面中的「互動 Dry Run」由這個資料夾的規格產生。每個檔案對應一個分類，內含 `SPECS = {題號: dict(...)}`。
+每題頁面中的「互動 Dry Run」由這個資料夾的規格產生。每個檔案對應一個分類，內含 `SPECS = {題號: dict(...)}`（該題第一個核心解法），以及 `EXTRA = {題號: dict(sol=..., ...)}`（同一題其他標為「核心解法」的解法）。**每一個核心解法都必須有自己的 Dry Run**，`tools/dryrun.py` 會檢查覆蓋率。
 
 ## 運作方式
 
-1. `tools/dryrun.py` 從 `content/*.md` 取出該題的**核心解法**程式碼（第一個標題含「核心解法」的段落中的第一個 `python solution` 區塊；可用 `sol` 指定其他解法）。
+1. `tools/dryrun.py` 從 `content/*.md` 取出核心解法程式碼：「核心解法」標題段落中的 `python solution` 區塊。`SPECS` 預設取第一個，`EXTRA` 用 `sol`（solution 標題）指定。每個 Dry Run 插在它的解法段落之後；一題有多個時，標題為「互動 Dry Run：解法名稱」。
 2. 在獨立子行程（`tools/dryrun_runner.py`，`PYTHONHASHSEED=0`）中以 `sys.settrace` **實際執行**這段程式碼，記錄每一步的行號、所有呼叫框的區域變數、物件（鏈結串列、樹、Trie 節點……）與回傳值。頁面上看到的每個狀態都是 Python 真實執行時的狀態，不是手寫的。
 3. 規格中的註解規則在執行當下對真實變數求值，產生說明、關鍵標記與預測題。
 4. `tools/build.py` 把追蹤資料嵌入頁面，由 `template/dryrun.js` 播放（無外部資源）。
@@ -54,7 +54,7 @@
 ## 檢查
 
 ```bash
-python3 tools/dryrun.py            # 每題：規格可執行、追蹤可重現、追蹤結果 = 不追蹤直接執行的結果、
+python3 tools/dryrun.py            # 每個核心解法都有 Dry Run；每個 Dry Run：規格可執行、追蹤可重現、追蹤結果 = 不追蹤直接執行的結果、
                                    #       至少一個關鍵註解與預測題、有關鍵洞察
 python3 tools/check_dryrun.py      # 瀏覽器：逐步檢查每一步的標亮行、版面溢出、預測流程與自動播放
 ```

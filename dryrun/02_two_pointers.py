@@ -122,3 +122,31 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0042": dict(
+    sol="雙指標 O(n) / O(1)",
+    run="Solution().trap([4, 2, 0, 3, 2, 5])",
+    view={"height": {"ptr": ["l", "r"], "win": ["l", "r"]}},
+    intro="不用兩個陣列：較矮的那一側，它的水位已經確定了。從兩端往中間走，每次結算較矮一側的格子。",
+    rules=[
+        ["l, r = 0, len(height) - 1", "", "l、r 從兩端出發。"],
+        ["lmax = max(lmax, height[l])", "", "lmax = height[0..{l}] 的最大值 = {lmax}。"],
+        ["rmax = max(rmax, height[r])", "", "rmax = height[{r}..] 的最大值 = {rmax}。"],
+        ["water += lmax - height[l]", "", "lmax = {lmax} < rmax = {rmax}：位置 {l} 的水位 = lmax，積水 {lmax} − {height[l]} = {lmax - height[l]}，water = {water}。"],
+        ["water += rmax - height[r]", "", "rmax = {rmax} ≤ lmax = {lmax}：位置 {r} 的水位 = rmax，積水 {rmax} − {height[r]} = {rmax - height[r]}，water = {water}。"],
+        ["water += lmax - height[l]", "_c == 1", "為什麼 lmax < rmax 時就能結算 l：位置 l 右邊的最高牆至少是 rmax（> lmax），所以 min(左最高, 右最高) 一定是 lmax，不必知道右邊確切的最大值。", "invariant"],
+        {"at": "if lmax < rmax", "when": "l == 1", "ask": "l = 1、r = {r}：lmax = {lmax}、rmax = {rmax}。這一步會結算哪一側？", "opts": ["左側（l）", "右側（r）"], "ans": "'左側（l）' if lmax < rmax else '右側（r）'",
+         "why": "4 < 5：左邊的短板 4 已確定，位置 1 的水位就是 4。"},
+        ["l += 1", "", "l → {l}。"],
+        ["r -= 1", "", "r → {r}。"],
+        ["return water", "", "總積水 {water}（與兩陣列版相同）。", "decision"],
+    ],
+    insights=[
+        "水位由短板決定：較矮的一側的最大值就是該側目前格子的水位，可以立即結算。",
+        "兩指標從兩端往內走，每次移動較矮的一側，O(n) 時間、O(1) 空間。",
+        "先把自己納入 lmax／rmax 再結算，積水量必然 ≥ 0。",
+    ],
+),
+}

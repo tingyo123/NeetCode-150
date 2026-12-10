@@ -119,17 +119,17 @@ def browser_check(pages, engines, shots):
                                 e.append("內文未呈現")
                             # 互動 Dry Run：JS 啟用時可逐步執行；停用時顯示靜態關鍵步驟
                             if js:
-                                if not page.locator("section.dr.on .dr-bar:visible").count():
+                                if page.locator("section.dr.on .dr-bar:visible").count() != page.locator("section.dr").count():
                                     e.append("Dry Run 控制列未啟用")
                                 else:
                                     for _ in range(3):
-                                        ask = page.locator("section.dr .dr-opts button")
-                                        (ask.first if ask.count() else page.locator("section.dr .dr-nextb")).click()
-                                    if not page.locator("section.dr .ln.cur").count():
+                                        ask = page.locator("section.dr").first.locator(".dr-opts button")
+                                        (ask.first if ask.count() else page.locator("section.dr").first.locator(".dr-nextb")).click()
+                                    if not page.locator("section.dr").first.locator(".ln.cur").count():
                                         e.append("Dry Run 未標亮目前執行行")
-                                    if not page.locator("section.dr .dr-say").inner_text().strip():
+                                    if not page.locator("section.dr").first.locator(".dr-say").inner_text().strip():
                                         e.append("Dry Run 說明為空")
-                            elif not page.locator("section.dr .dr-static:visible").count() or page.locator("section.dr .dr-bar:visible").count():
+                            elif page.locator("section.dr .dr-static:visible").count() != page.locator("section.dr").count() or page.locator("section.dr .dr-bar:visible").count():
                                 e.append("JS 停用時 Dry Run 應顯示靜態摘要")
                             if js and eng == "chromium" and codes and w == 390:
                                 page.locator("button.copy").first.click()

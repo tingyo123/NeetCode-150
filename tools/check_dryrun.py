@@ -17,8 +17,8 @@ from common import SITE, load_meta
 
 os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers")
 
-SWEEP_JS = """() => {
-  const sec = document.querySelector('section.dr');
+SWEEP_JS = """(idx) => {
+  const sec = document.querySelectorAll('section.dr')[idx];
   const data = JSON.parse(sec.querySelector('.dr-data').textContent);
   const range = sec.querySelector('input[type=range]');
   const vw = document.documentElement.clientWidth;
@@ -48,26 +48,27 @@ SWEEP_JS = """() => {
 }"""
 
 
-RESET_JS = """() => { const r = document.querySelector('section.dr input[type=range]');
+RESET_JS = """(idx) => { const r = document.querySelectorAll('section.dr')[idx].querySelector('input[type=range]');
   r.value = 0; r.dispatchEvent(new Event('input', {bubbles: true})); }"""
 
 
-def walk_with_predictions(page, n):
-    """從頭按「下一步」走完全程；預測題一律選第一個選項。回傳 (按鍵次數, 預測題數)。"""
-    page.evaluate(RESET_JS)  # 窄螢幕會隱藏「回到開頭」按鈕，改用進度條
+def walk_with_predictions(page, idx, n):
+    """從頭按「下一步」走完全程；預測題一律選第一個選項。回傳 (按鍵次數, 預測題數, 最後位置)。"""
+    sec = page.locator("section.dr").nth(idx)
+    page.evaluate(RESET_JS, idx)  # 窄螢幕會隱藏「回到開頭」按鈕，改用進度條
     asks = clicks = 0
     for _ in range(n * 2 + 5):
-        opt = page.locator("section.dr .dr-opts button")
+        opt = sec.locator(".dr-opts button")
         if opt.count():
             opt.first.click()
             asks += 1
         else:
-            nxt = page.locator("section.dr .dr-nextb")
+            nxt = sec.locator(".dr-nextb")
             if nxt.is_disabled():
                 break
             nxt.click()
         clicks += 1
-    pos = page.locator("section.dr .dr-pos").inner_text()
+    pos = sec.locator(".dr-pos").inner_text()
     return clicks, asks, pos
 
 
@@ -90,25 +91,29 @@ def main(argv):
                 errors.clear()
                 page.goto(f.as_uri())
                 e = []
-                if not page.locator("section.dr.on").count():
+                nsec = page.locator("section.dr").count()
+                if not nsec or page.locator("section.dr.on").count() != nsec:
                     e.append("Dry Run 未啟用")
-                else:
-                    res = page.evaluate(SWEEP_JS)
-                    e += res["errs"]
+                for idx in range(nsec if not e else 0):
+                    tag = f"[第 {idx + 1} 個] " if nsec > 1 else ""
+                    sec = page.locator("section.dr").nth(idx)
+                    res = page.evaluate(SWEEP_JS, idx)
+                    e += [tag + x for x in res["errs"]]
                     if w == 375:
-                        clicks, asks, pos = walk_with_predictions(page, res["n"])
+                        clicks, asks, pos = walk_with_predictions(page, idx, res["n"])
                         if pos != f"{res['n']} / {res['n']}":
-                            e.append(f"逐步走完後位置為 {pos}")
+                            e.append(f"{tag}逐步走完後位置為 {pos}")
                         if asks == 0:
-                            e.append("逐步走完沒有遇到任何預測題")
+                            e.append(f"{tag}逐步走完沒有遇到任何預測題")
                     # 自動播放：4× 速度播放約 1 秒，位置必須前進
-                    page.evaluate(RESET_JS)
-                    page.locator("section.dr select").select_option("220")
-                    page.locator("section.dr .dr-play").click()
+                    page.evaluate(RESET_JS, idx)
+                    sec.locator("select").select_option("220")
+                    sec.locator(".dr-play").click()
                     page.wait_for_timeout(900)
-                    pos = page.locator("section.dr .dr-pos").inner_text()
-                    if pos.startswith("開始") and not page.locator("section.dr .dr-ask").count():
-                        e.append("自動播放沒有前進")
+                    sec.locator(".dr-play").click() if "on" in (sec.locator(".dr-play").get_attribute("class") or "") else None
+                    pos = sec.locator(".dr-pos").inner_text()
+                    if pos.startswith("開始") and not sec.locator(".dr-ask").count():
+                        e.append(f"{tag}自動播放沒有前進")
                 e += [f"主控台錯誤：{x}" for x in errors]
                 if e:
                     bad[f"{w}/{p['id']}"] = e

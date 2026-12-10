@@ -172,3 +172,29 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0704": dict(
+    sol="半開區間 lower bound",
+    run="Solution().search([-1, 0, 3, 5, 9, 12], 5)",
+    view={"nums": {"ptr": ["l", "m", "r"]}},
+    intro="更通用的寫法：找「第一個 ≥ target 的位置」（lower bound），最後再檢查它是不是 target。區間是半開的 [l, r)。",
+    rules=[
+        ["l, r = 0, len(nums)", "", "半開區間 [{l}, {r})：答案可能是 0..{r}（{r} 代表「全部都比 target 小」）。"],
+        ["m = (l + r) // 2", "", "m = {m}，nums[{m}] = {nums[m]}。"],
+        ["l = m + 1", "", "nums[{m}] < {target}：m 不可能是第一個 ≥ target 的位置，l = {l}。", "decision"],
+        ["r = m", "", "nums[{m}] ≥ {target}：m 可能就是答案，保留它，r = {r}。", "decision"],
+        ["r = m", "_c == 1", "半開區間的配套：`while l < r`、`l = m + 1`、`r = m`。r = m 而不是 m − 1，因為 m 本身還是候選。", "pitfall"],
+        {"at": "m = (l + r) // 2", "when": "_c == 3", "ask": "l = {l}、r = 4。這一輪 m = 3，nums[3] = 5 ≥ target。r 會變成多少？", "opts": ["2", "3", "4"], "ans": "3",
+         "why": "r = m = 3：5 可能就是第一個 ≥ 5 的位置。"},
+        ["return l if l < len(nums) and nums[l] == target else -1", "", "l = r = {l}：第一個 ≥ {target} 的位置；nums[{l}] {'等於' if l < len(nums) and nums[l] == target else '不等於'} target → {_ret}。"],
+        ["return l if l < len(nums) and nums[l] == target else -1", "", "不變量：nums[0..l−1] 都 < target、nums[r..] 都 ≥ target。迴圈結束時 l == r 正是分界點。", "invariant"],
+    ],
+    insights=[
+        "lower bound（第一個 ≥ target）是最通用的二分形式：找插入位置、範圍查詢都能用。",
+        "半開區間 [l, r)：`while l < r`、`l = m + 1`、`r = m`，結束時 l == r。",
+        "最後要檢查 l 是否越界、nums[l] 是否等於 target。",
+    ],
+),
+}

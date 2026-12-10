@@ -156,3 +156,75 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0003": dict(
+    sol="最後出現位置 + 跳躍",
+    run='Solution().lengthOfLongestSubstring("abba")',
+    view={"s": {"ptr": ["l", "r"], "win": ["l", "r"]}},
+    intro="記住每個字元最後出現的位置：遇到重複時，左端直接跳到上次位置的下一格，不用一格一格收縮。`abba` 藏了一個陷阱：重複的字元可能已經不在視窗內了。",
+    rules=[
+        ["last = {}", "", "last[ch] = 字元 ch 最後出現的索引。"],
+        ["for r, ch in enumerate(s)", "", "右端 r = {r}，字元 '{ch}'。"],
+        ["l = last[ch] + 1", "", "'{ch}' 上次在 {last[ch]}，而且在視窗內：左端直接跳到 {l}。", "decision"],
+        {"at": "if ch in last and last[ch] >= l", "when": "r == 3", "ask": "r = 3 讀到 'a'，last['a'] = {last['a']}，但 l = {l}。左端要跳嗎？", "opts": ["跳到 1", "不跳"], "ans": "'跳到 1' if (ch in last and last[ch] >= l) else '不跳'",
+         "why": "上一個 'a' 在索引 0，早已不在視窗 [2, 3) 內。若不檢查 last[ch] >= l，左端會往回跳到 1，視窗裡就有兩個 b 了。"},
+        ["if ch in last and last[ch] >= l", "r == 3", "`last[ch] >= l` 是本解法的關鍵：last 記錄的是全域最後位置，可能落在視窗左邊。左端只能往右走，絕不能往回跳。", "pitfall"],
+        ["last[ch] = r", "", "更新 last['{ch}'] = {r}。"],
+        ["best = max(best, r - l + 1)", "", "視窗 s[{l}..{r}] = '{s[l:r + 1]}'，長度 {r - l + 1}，best = {best}。"],
+        ["return best", "", "最長長度 {best}。"],
+    ],
+    insights=[
+        "記錄最後出現位置，讓左端一次跳到位，每個字元只處理一次。",
+        "只有在視窗內的重複才需要跳：條件 `last[ch] >= l`，否則左端可能往回走。",
+        "O(n) 時間，額外空間 O(字元種類數)。",
+    ],
+),
+"0424": dict(
+    sol="不縮小視窗 O(n)",
+    run='Solution().characterReplacement("AABABBA", 1)',
+    view={"s": {"ptr": ["l", "r"], "win": ["l", "r"]}},
+    intro="只關心「最長」：視窗一旦達到某個長度就不必再縮小。不合法時用 if 只移一格左端，讓視窗整體平移；max_freq 也只增不減。",
+    rules=[
+        ["for r, ch in enumerate(s)", "", "r = {r}，字元 '{ch}'。"],
+        ["count[ch] += 1", "", "count = {dict(count)}。"],
+        ["max_freq = max(max_freq, count[ch])", "", "max_freq = {max_freq}（只增不減）。"],
+        ["max_freq = max(max_freq, count[ch])", "_c == 5", "max_freq 不下修也沒關係：它變小時答案不可能變大。只有出現更大的 max_freq，視窗才有機會變得更長。", "insight"],
+        ["if (r - l + 1) - max_freq > k", "(r - l + 1) - max_freq > k", "長度 {r - l + 1} − {max_freq} > {k}：不合法，左端右移一格（視窗長度不變）。"],
+        ["l += 1", "", "l → {l}，視窗平移到 s[{l}..{r}]。"],
+        ["l += 1", "_c == 1", "用 if 而不是 while：視窗長度永遠不會縮小。此刻的視窗也許不合法，但它的長度是「曾經達到的最大合法長度」。", "invariant"],
+        {"at": "if (r - l + 1) - max_freq > k", "when": "r == 6", "ask": "最後 r = 6，視窗長度 {r - l + 1}，max_freq = {max_freq}。這一步左端會移動嗎？", "opts": ["會", "不會"], "ans": "(r - l + 1) - max_freq > k",
+         "why": "5 − 3 = 2 > 1：視窗平移，長度維持 4。"},
+        ["return len(s) - l", "", "視窗長度 = len(s) − l = {len(s)} − {l} = {_ret}。", "decision"],
+    ],
+    insights=[
+        "求最長合法視窗時，視窗可以只長不縮：不合法就整體平移一格。",
+        "max_freq 只增不減：只有它變大，答案才可能變大。",
+        "結束時視窗長度 len(s) − l 就是答案；O(n)。",
+    ],
+),
+"0567": dict(
+    sol="matches 計數 O(n)",
+    run='Solution().checkInclusion("ab", "eidbaooo")',
+    view={"s2": {"ptr": ["r"]}},
+    intro="與其每次比較 26 格，不如維護「目前有幾格的計數相同」（matches）。每次移動只改兩格，只需檢查這兩格對 matches 的影響。",
+    rules=[
+        ["matches = sum(need[i] == win[i] for i in range(26))", "", "初始視窗 '{s2[:m]}'：26 格中有 {matches} 格計數相同。"],
+        ["for r in range(m, n)", "", "視窗右移：移入 s2[{r}] = '{s2[r]}'、移出 s2[{r - m}] = '{s2[r - m]}'。"],
+        ["if matches == 26", "matches != 26", "matches = {matches} ≠ 26。"],
+        ["matches -= 1", "", "格 {idx}（'{chr(idx + 97)}'）原本相等、即將被改變：matches → {matches}。"],
+        ["win[idx] += delta", "", "win['{chr(idx + 97)}'] {'+' if delta > 0 else '−'}1 → {win[idx]}（需要 {need[idx]}）。"],
+        ["matches += 1", "", "格 {idx}（'{chr(idx + 97)}'）變動後恰好相等：matches → {matches}。"],
+        ["matches += 1", "_c == 1", "只有「剛好變相等」或「剛好不再相等」會改變 matches；其他變動（例如從 2 變 3）不影響。這讓每次移動都是 O(1)。", "invariant"],
+        {"at": "if matches == 26", "when": "r == 5", "ask": "視窗是 '{s2[r - m:r]}'，matches = {matches}。這次會回傳 True 嗎？", "opts": ["會", "不會"], "ans": "matches == 26",
+         "why": "'ba' 的計數與 'ab' 完全相同，26 格全部相等。"},
+        ["return True", "", "matches = 26：視窗是 s1 的一個排列。", "decision"],
+    ],
+    insights=[
+        "把「26 格是否全部相等」轉成一個計數器 matches，每次移動只更新受影響的兩格，O(1)。",
+        "只在「剛好相等／剛好不相等」的交界改變 matches。",
+        "整體 O(n)，與字母表大小無關。",
+    ],
+),
+}

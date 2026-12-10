@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">反轉的本質是改指標</a></li><li><a href="#s4">解法一：迭代（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：遞迴（核心解法）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">反轉的本質是改指標</a></li><li><a href="#s4">解法一：迭代（核心解法）</a></li><li><a href="#s5">互動 Dry Run：迭代 O(n) / O(1)</a></li><li><a href="#s6">解法二：遞迴（核心解法）</a></li><li><a href="#s8">互動 Dry Run：遞迴 O(n) / O(n) 堆疊</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
     <div class="side-h">Linked List（11 題）</div>
     <ul class="catlist"><li><a href="0206-reverse-linked-list.html" aria-current="page"><span class="n">206</span><span>Reverse Linked List</span></a></li><li><a href="0021-merge-two-sorted-lists.html"><span class="n">21</span><span>Merge Two Sorted Lists</span></a></li><li><a href="0141-linked-list-cycle.html"><span class="n">141</span><span>Linked List Cycle</span></a></li><li><a href="0143-reorder-list.html"><span class="n">143</span><span>Reorder List</span></a></li><li><a href="0019-remove-nth-node-from-end-of-list.html"><span class="n">19</span><span>Remove Nth Node From End of List</span></a></li><li><a href="0138-copy-list-with-random-pointer.html"><span class="n">138</span><span>Copy List With Random Pointer</span></a></li><li><a href="0002-add-two-numbers.html"><span class="n">2</span><span>Add Two Numbers</span></a></li><li><a href="0287-find-the-duplicate-number.html"><span class="n">287</span><span>Find the Duplicate Number</span></a></li><li><a href="0146-lru-cache.html"><span class="n">146</span><span>LRU Cache</span></a></li><li><a href="0023-merge-k-sorted-lists.html"><span class="n">23</span><span>Merge k Sorted Lists</span></a></li><li><a href="0025-reverse-nodes-in-k-group.html"><span class="n">25</span><span>Reverse Nodes in k-Group</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　反轉＝把每個 next 指標改指向前一個節點；改指標前必須先保存原本的 next，否則會失去後續鏈結。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">反轉的本質是改指標</a></li><li><a href="#s4">解法一：迭代（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：遞迴（核心解法）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">反轉的本質是改指標</a></li><li><a href="#s4">解法一：迭代（核心解法）</a></li><li><a href="#s5">互動 Dry Run：迭代 O(n) / O(1)</a></li><li><a href="#s6">解法二：遞迴（核心解法）</a></li><li><a href="#s8">互動 Dry Run：遞迴 O(n) / O(n) 堆疊</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>反轉單向鏈結串列，回傳新的頭節點。</p>
@@ -631,7 +631,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <p><strong>不變量</strong>：<code>prev</code> 是 <code>head..cur 之前</code> 這段已反轉串列的頭，<code>cur</code> 是尚未處理部分的頭。迴圈結束時 <code>cur = None</code>，全部反轉完成。</p>
 <p>Python 的多重賦值也可以寫成 <code>cur.next, prev, cur = prev, cur, cur.next</code>，但右側先全部求值、左側依序賦值，順序寫錯就會出錯；分開寫更安全。</p>
 <p>時間 O(n)，空間 O(1)。</p>
-<h3 id="s5">互動 Dry Run</h3>
+<h3 id="s5">互動 Dry Run：迭代 O(n) / O(1)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">迭代 O(n) / O(1)</span><span class="dr-n">19 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().reverseList(build_list([1, 2, 3, 4]))</pre></div>
@@ -657,7 +657,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">new_head</span>
 </code></pre></figure>
 <p>時間 O(n)，空間 O(n)（遞迴深度）。n = 5000 會超過 Python 預設遞迴上限 1000——LeetCode 上有調高限制所以能通過，但在一般環境需注意 <code>sys.setrecursionlimit</code>。<strong>實務上偏好迭代</strong>。</p>
-<h2 id="s8">解法比較</h2>
+<h3 id="s8">互動 Dry Run：遞迴 O(n) / O(n) 堆疊</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">遞迴 O(n) / O(n) 堆疊</span><span class="dr-n">14 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().reverseList(build_list([1, 2, 3]))</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">reverseList</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">head</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ListNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">ListNode</span><span class="p">]:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">head</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">head</span><span class="o">.</span><span class="n">next</span><span class="p">:</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>            <span class="k">return</span> <span class="n">head</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="n">new_head</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">reverseList</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">next</span><span class="p">)</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>        <span class="n">head</span><span class="o">.</span><span class="n">next</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">head</span>     <span class="c1"># 原第二個節點（現為尾）指回 head</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>        <span class="n">head</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="kc">None</span>          <span class="c1"># head 成為新的尾</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>        <span class="k">return</span> <span class="n">new_head</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 14 步，輸出 <code>[3, 2, 1]</code>）。</p><ol><li><span class="dr-k k-invariant">不變量</span> <small>步驟 7・第 5 行</small> 遞迴回來後，head.next 仍指向原本的下一個節點——它沒有被改動，但它現在位於反轉段的最後面。</li><li><span class="dr-k k-pitfall">易錯</span> <small>步驟 9・第 7 行</small> 易錯：少了這一行，2 與原本的下一個節點會互相指向，形成環。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 14・第 8 行</small> 新頭從最深的一層一路原封不動地傳回最上層。遞迴深度 = 串列長度，額外空間 O(n)。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>遞迴反轉：先反轉 head 之後的部分，再把 head 接到它的尾巴（head.next.next = head）。</li><li>記得 head.next = None，否則原本的頭與第二個節點形成環。</li><li>新頭由最深層產生並原樣回傳；遞迴堆疊 O(n)，長串列可能超過遞迴上限。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"R":1},[1,"reverseList",["head"],[["head",0]]],{"c":"ListNode","a":[["val",1],["next",{"R":2}]]},{"c":"ListNode","a":[["val",2],["next",{"R":3}]]},{"c":"ListNode","a":[["val",3],["next",null]]},{"R":2},[2,"reverseList",["head"],[["head",5]]],{"R":3},[3,"reverseList",["head"],[["head",7]]],[2,"reverseList",["head"],[["head",5],["new_head",7]]],{"c":"ListNode","a":[["val",3],["next",{"R":2}]]},{"c":"ListNode","a":[["val",2],["next",null]]},[1,"reverseList",["head"],[["head",0],["new_head",7]]],{"c":"ListNode","a":[["val",2],["next",{"R":1}]]},{"c":"ListNode","a":[["val",1],["next",null]]}],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[[1,2],[2,3],[3,4]],"n":[["","reverseList([1, 2, 3])：還有後續節點，先遞迴處理 [2, 3]。"]]},{"l":5,"k":1,"d":1,"s":[1,6],"h":[[1,2],[2,3],[3,4]],"e":"call"},{"l":3,"k":2,"d":2,"s":[1,6],"h":[[1,2],[2,3],[3,4]],"n":[["","reverseList([2, 3])：還有後續節點，先遞迴處理 [3]。"]]},{"l":5,"k":2,"d":2,"s":[1,6,8],"h":[[1,2],[2,3],[3,4]],"e":"call"},{"l":3,"k":3,"d":3,"s":[1,6,8],"h":[[1,2],[2,3],[3,4]]},{"l":4,"k":3,"d":3,"s":[1,6,8],"h":[[1,2],[2,3],[3,4]],"r":7,"n":[["","只剩一個節點 3：它本身就是反轉後的串列，也是新的頭。"]]},{"l":5,"k":2,"d":2,"s":[1,9],"h":[[1,2],[2,3],[3,4]],"e":"done","n":[["","後半段反轉完成，新頭是 3。此時 head = 2，而 head.next = 3 已經是反轉段的**尾巴**。"],["invariant","遞迴回來後，head.next 仍指向原本的下一個節點——它沒有被改動，但它現在位於反轉段的最後面。"]]},{"l":6,"k":2,"d":2,"s":[1,9],"h":[[1,2],[2,3],[3,10]],"n":[["","讓尾巴 3 指回 2。"]]},{"l":7,"k":2,"d":2,"s":[1,9],"h":[[1,2],[2,11],[3,10]],"n":[["","2 成為新的尾巴，指向 None，避免形成環。"],["pitfall","易錯：少了這一行，2 與原本的下一個節點會互相指向，形成環。"]]},{"l":8,"k":2,"d":2,"s":[1,9],"h":[[1,2],[2,11],[3,10]],"r":7,"n":[["","回傳新頭 3：[3, 2]。"]]},{"l":5,"k":1,"d":1,"s":[12],"h":[[1,2],[2,11],[3,10]],"e":"done","n":[["","後半段反轉完成，新頭是 3。此時 head = 1，而 head.next = 2 已經是反轉段的**尾巴**。"]]},{"l":6,"k":1,"d":1,"s":[12],"h":[[1,2],[2,13],[3,10]],"n":[["","讓尾巴 2 指回 1。"]],"q":{"q":"head = 1，head.next = 2（反轉段 3 → 2 的尾巴）。執行 `head.next.next = head` 後，節點 2 會指向誰？","o":["1","3","None"],"a":0,"w":"把 1 接到反轉段的尾巴 2 後面：3 → 2 → 1。"}},{"l":7,"k":1,"d":1,"s":[12],"h":[[1,14],[2,13],[3,10]],"n":[["","1 成為新的尾巴，指向 None，避免形成環。"]]},{"l":8,"k":1,"d":1,"s":[12],"h":[[1,14],[2,13],[3,10]],"r":7,"n":[["","回傳新頭 3：[3, 2, 1]。"],["decision","新頭從最深的一層一路原封不動地傳回最上層。遞迴深度 = 串列長度，額外空間 O(n)。"]]}],"result":"[3, 2, 1]","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"相信遞迴：reverseList(head.next) 會把後面整段反轉好並回傳新頭。剩下的只是把 head 接到那段的尾巴——而那段的尾巴正是原本的 head.next。"}</script>
+</section>
+<h2 id="s9">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -688,7 +701,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s9">知識遷移</h2>
+<h2 id="s10">知識遷移</h2>
 <p><strong>三指標反轉</strong>是許多鏈結串列題的基本零件：</p>
 <ul>
 <li><a href="0143-reorder-list.html">143. Reorder List</a>：找中點 → <strong>反轉後半</strong> → 交錯合併。</li>

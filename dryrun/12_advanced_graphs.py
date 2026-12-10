@@ -137,3 +137,52 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0332": dict(
+    sol="Hierholzer 迭代版",
+    run='Solution().findItinerary([["JFK", "KUL"], ["JFK", "NRT"], ["NRT", "JFK"]])',
+    view={"stack": {"ptr": []}, "route": {"ptr": []}},
+    intro="把遞迴改成顯式堆疊：堆疊頂端的機場還有機票就飛出去（入堆疊）；沒有機票了就把它移到 route。route 反轉就是行程。",
+    rules=[
+        ["stack, route = [\"JFK\"], []", "", "從 JFK 出發：stack = {stack}。"],
+        ["stack.append(graph[stack[-1]].pop())", "", "從 {stack[-2]} 使用一張機票飛往 {stack[-1]}：stack = {stack}。"],
+        ["route.append(stack.pop())", "", "{route[-1]} 沒有剩下的機票：移到 route = {route}。"],
+        ["route.append(stack.pop())", "_c == 1", "KUL 是死路，最先進 route；反轉後它在行程最後——正是它應在的位置。", "decision"],
+        {"at": "if graph[stack[-1]]", "when": "stack == ['JFK'] and route == ['KUL']", "ask": "KUL 移到 route 後，堆疊頂端回到 JFK。JFK 還有機票嗎？", "opts": ["有（飛往 NRT）", "沒有"], "ans": "'有（飛往 NRT）' if graph['JFK'] else '沒有'",
+         "why": "JFK 還剩一張往 NRT 的機票：堆疊會繼續往 NRT 走。"},
+        ["route.append(stack.pop())", "_c == 2", "不變量：堆疊是一條目前走到一半的路徑；元素只有在出邊用完時才離開堆疊，所以 route 是後序。", "invariant"],
+        ["return route[::-1]", "", "行程：{_ret}。"],
+    ],
+    insights=[
+        "Hierholzer 迭代版：堆疊頂端有邊就走、沒邊就移到結果，最後反轉。",
+        "與遞迴版完全等價，但不受遞迴深度限制。",
+        "鄰接串列反向排序 + pop() 取字典序最小。",
+    ],
+),
+"0778": dict(
+    sol="二分 t + BFS",
+    run="Solution().swimInWater([[0, 2, 6], [1, 8, 4], [7, 5, 3]])",
+    view={"grid": {"cell": ["r", "c"]}},
+    intro="時間 t 越大，能走的格子越多：可行性對 t 單調。二分 t，每次用一次搜尋檢查「只走高度 ≤ t 的格子能否到終點」。",
+    rules=[
+        ["lo, hi = grid[0][0], n * n - 1", "", "答案範圍 [{lo}, {hi}]。"],
+        ["mid = (lo + hi) // 2", "", "試 t = {mid}。"],
+        ["return True", "", "ok({t})：到得了終點。"],
+        ["return False@2", "", "ok({t})：只用高度 ≤ {t} 的格子到不了終點。"],
+        ["seen.add((nr, nc))", "", "({nr}, {nc}) 高度 {grid[nr][nc]} ≤ {t}，可以游過去。"],
+        {"at": "if ok(mid)", "on": "call", "when": "mid == 5", "ask": "t = 5 時，只能走高度 ≤ 5 的格子。到得了右下角嗎？", "opts": ["到得了", "到不了"], "ans": "ok(mid)",
+         "why": "右上的 6、左下的 7、中間的 8 都 > 5，終點被圍住了。"},
+        ["hi = mid", "", "t = {mid} 可行：答案 ≤ {mid}，hi = {hi}。", "decision"],
+        ["lo = mid + 1", "", "t = {mid} 不可行：答案 > {mid}，lo = {lo}。", "decision"],
+        ["lo = mid + 1", "_c == 1", "單調性：t 可行時，任何更大的 t 都可行（能走的格子只會更多）。所以可以二分「第一個可行的 t」。", "invariant"],
+        ["return lo", "", "最小可行時間 {lo}。"],
+    ],
+    insights=[
+        "二分答案：可行性對 t 單調，用 O(n²) 的搜尋做判斷，總 O(n² log n²)。",
+        "與 Dijkstra 瓶頸路徑解法互為對照：一個二分答案、一個直接求最小瓶頸。",
+        "找「第一個可行」：可行時 hi = mid、不可行時 lo = mid + 1。",
+    ],
+),
+}

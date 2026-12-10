@@ -335,3 +335,90 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0104": dict(
+    sol="BFS 層數",
+    run="Solution().maxDepth(build_tree([3, 9, 20, None, None, 15, 7]))",
+    intro="深度 = 層數。用 BFS 一次處理完整的一層，每處理一層深度加一；不用遞迴，也就不受遞迴深度限制。",
+    rules=[
+        ["q, depth = deque([root]), 0", "", "佇列放入根節點，depth = 0。"],
+        ["depth += 1", "", "開始第 {depth} 層，這一層有 {len(q)} 個節點。"],
+        ["for _ in range(len(q))", "_c == 1", "`range(len(q))` 在進入迴圈時就固定：這一輪只處理目前這一層，新加入的子節點留到下一輪。", "invariant"],
+        ["node = q.popleft()", "", "取出 {node.val}。"],
+        ["q.append(node.left)", "", "{node.left.val} 加入下一層。"],
+        ["q.append(node.right)", "", "{node.right.val} 加入下一層。"],
+        {"at": "depth += 1", "when": "depth == 3", "ask": "第 3 層開始，佇列中是 {[n.val for n in q]}。處理完這層後還會有第 4 層嗎？", "opts": ["會", "不會"], "ans": "any(n.left or n.right for n in q)",
+         "why": "15 與 7 都是葉子，沒有子節點加入佇列。"},
+        ["return depth", "", "佇列清空，共 {depth} 層。", "decision"],
+    ],
+    insights=[
+        "最大深度 = BFS 的層數：每處理完整的一層，depth + 1。",
+        "固定 len(q) 是分層的關鍵。",
+        "迭代寫法不受遞迴深度限制；空間是最寬那層的節點數。",
+    ],
+),
+"0572": dict(
+    sol="序列化 + 子字串搜尋",
+    run="Solution().isSubtree(build_tree([3, 4, 5, 1, 2]), build_tree([4, 1, 2]))",
+    view={"a": {"ptr": []}, "b": {"ptr": []}},
+    intro="把兩棵樹都用前序 + 空標記序列化：子樹在序列中對應一段連續子字串。關鍵是每個值前面加分隔符號 '^'，避免 '2' 誤配到 '12' 的尾巴。",
+    rules=[
+        ["out.append(\"#\")", "", "空節點記成 '#'。"],
+        ["out.append(\"^\" + str(node.val))", "", "記錄 '^{node.val}'。"],
+        ["out.append(\"^\" + str(node.val))", "_c == 1", "為什麼要 '^'：若直接寫數字，樹 [12] 的序列 '12,#,#' 會包含樹 [2] 的 '2,#,#'。在每個值前加分隔符號，比對才會從值的開頭對齊。", "pitfall"],
+        ["ser(subRoot, b)", "", "root 序列化完成：{','.join(a)}。"],
+        {"at": "return \",\".join(b) in \",\".join(a)", "ask": "subRoot 的序列是 '{','.join(b)}'。它是 root 序列的子字串嗎？", "opts": ["是", "不是"], "ans": "_ret",
+         "why": "以 4 為根的子樹在前序中是連續的一段：^4,^1,#,#,^2,#,#。"},
+        ["return \",\".join(b) in \",\".join(a)", "", "子字串比對 → {_ret}。", "decision"],
+        ["return \",\".join(b) in \",\".join(a)", "", "空標記不能省：沒有它，不同結構的樹可能有相同的前序序列，子字串比對就不等於子樹比對。", "invariant"],
+    ],
+    insights=[
+        "前序 + 空標記唯一描述一棵樹，子樹對應序列中的一段連續子字串。",
+        "每個值前加分隔符號，避免數字的部分匹配。",
+        "搭配 KMP 等線性字串搜尋，整體 O(m + n)。",
+    ],
+),
+"0199": dict(
+    sol="DFS 先右後左",
+    run="Solution().rightSideView(build_tree([1, 2, 3, None, 5, None, 4]))",
+    intro="DFS 先走右子樹、再走左子樹，每個深度第一次被到達時的節點，就是從右邊看得到的那一個。",
+    rules=[
+        ["if not node:", "node", "dfs(節點 {node.val}, 深度 {d})；res 目前長度 {len(res)}。"],
+        ["res.append(node.val)", "", "深度 {d} 第一次被到達：記錄 {node.val}。res = {res}。", "decision"],
+        ["if d == len(res)", "node and d < len(res)", "深度 {d} 已經有更右邊的節點，{node.val} 被擋住。"],
+        ["if d == len(res)", "node and d < len(res)", "len(res) 恰好等於「已到達過的深度數」：第一次到某深度時 d == len(res)，之後再到同一深度時 d < len(res)。", "invariant", 1],
+        {"at": "if d == len(res)", "when": "node and node.val == 5", "ask": "節點 5 在深度 2，此時 res = {res}。5 會被加入嗎？", "opts": ["會", "不會"], "ans": "d == len(res)",
+         "why": "先右後左：右子樹的 4 已先到達深度 2，5 被擋住。"},
+        ["return res", "", "右視圖：{res}。"],
+    ],
+    insights=[
+        "先右後左的 DFS：每個深度第一次到達的節點就是最右邊的節點。",
+        "用 d == len(res) 判斷「第一次到達深度 d」，不需要額外集合。",
+        "O(n) 時間，遞迴深度等於樹高。",
+    ],
+),
+"0098": dict(
+    sol="迭代中序 + 前驅比較",
+    run="Solution().isValidBST(build_tree([5, 3, 7, None, None, 4, 8]))",
+    view={"stack": {"ptr": []}},
+    intro="BST ⇔ 中序走訪嚴格遞增。只要記住上一個輸出的值 prev，一旦出現 ≤ prev 的值就失敗。",
+    rules=[
+        ["stack.append(node)", "", "{node.val} 入堆疊，往左走。"],
+        ["node = stack.pop()", "", "中序輸出 {node.val}（前一個是 {prev}）。"],
+        {"at": "if prev is not None and node.val <= prev", "when": "node.val == 4", "ask": "中序輸出到 4，前一個是 {prev}。序列仍然遞增嗎？", "opts": ["遞增", "不遞增"], "ans": "not (prev is not None and node.val <= prev)",
+         "why": "3 → 5 → 4：4 ≤ 5，在中序序列中出現了下降。"},
+        ["return False", "", "{node.val} ≤ 前一個 {prev}：中序序列不是嚴格遞增，不是 BST。", "decision"],
+        ["return False", "", "這就是區間約束解法中「4 違反祖先 5 的下界」的同一件事：中序比較會自動捕捉所有祖先的約束。", "insight"],
+        ["prev = node.val", "", "prev = {prev}。"],
+        ["prev = node.val", "_c == 1", "不變量：prev 是中序中已輸出的最後一個值；BST 要求每個新值都嚴格大於它（等號也不行）。", "invariant"],
+        ["node = node.right", "", "轉向右子樹 {V(node)}。"],
+    ],
+    insights=[
+        "BST 的中序走訪必為嚴格遞增；只需比較相鄰兩個值。",
+        "迭代中序 + prev，發現下降立即回傳，O(h) 額外空間。",
+        "嚴格遞增：相等也不合法。",
+    ],
+),
+}

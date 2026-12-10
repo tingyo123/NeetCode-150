@@ -229,3 +229,73 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0078": dict(
+    sol="枚舉下一個元素（每個節點都是答案）",
+    run="Solution().subsets([1, 2, 3])",
+    view={"nums": {"ptr": ["start", "i"]}},
+    intro="另一種決策樹：每一層決定「下一個選誰」（只能往後選）。樹上每個節點都是一個子集，所以一進入 dfs 就記錄。",
+    rules=[
+        ["res.append(path[:])", "", "記錄子集 {path}（第 {len(res)} 個）。"],
+        ["res.append(path[:])", "_c == 1", "與「選／不選」寫法的差別：那邊只有葉子是答案；這裡每個節點都是答案，樹的節點數恰好是 2ⁿ。", "insight"],
+        ["path.append(nums[i])", "", "下一個選 nums[{i}] = {nums[i]}：path = {path}。"],
+        ["path.pop()", "", "撤銷 {nums[i]}：path = {path}。"],
+        {"at": "path.append(nums[i])", "when": "path == [2]", "ask": "path = [2] 時，下一層還可以選 1 嗎？", "opts": ["可以", "不可以"], "ans": "False",
+         "why": "只往後選（i 從 start 開始）：選了 2 之後只能選 3。這保證 [1, 2] 與 [2, 1] 不會重複出現。"},
+        {"at": "dfs(i + 1)", "on": "call", "when": "_c == 1", "kind": "invariant", "say": "傳 i + 1：下一層只能選比 i 更後面的元素，每個組合只以「索引遞增」的順序出現一次。"},
+        ["return res", "", "共 {len(res)} 個子集：{res}。", "decision"],
+    ],
+    insights=[
+        "組合型模板：dfs(start) 中枚舉下一個選誰（i 從 start 起），每個節點都是答案。",
+        "只往後選，避免同一組合以不同順序重複。",
+        "這個模板直接延伸到 39、40、90、77 等題。",
+    ],
+),
+"0046": dict(
+    sol="原地交換",
+    run="Solution().permute([1, 2, 3])",
+    view={"nums": {"ptr": ["d", "i"]}},
+    intro="不用 used 陣列：nums[0..d−1] 是已經決定的前綴，nums[d..] 是尚未使用的元素。把第 i 個換到位置 d，就等於「在位置 d 選 nums[i]」。",
+    rules=[
+        ["if d == len(nums)", "d < len(nums)", "決定位置 {d}：前綴 {nums[:d]} 已固定，可選 {nums[d:]}。"],
+        ["res.append(nums[:])", "", "全部位置決定完：記錄排列 {nums}。"],
+        [10, "", "把 nums[{i}] 換到位置 {d}：nums = {nums}。"],
+        [10, "_c == 1", "不變量：nums[d:] 永遠恰好是「尚未使用的元素」，所以不需要 used 陣列。", "invariant"],
+        [12, "", "換回來還原：nums = {nums}。"],
+        [12, "_c == 1", "易錯：忘記換回來，nums 的順序被打亂，之後的 i 會指到錯的元素，產生重複或遺漏的排列。", "pitfall"],
+        {"at": 10, "when": "d == 0 and i == 1", "ask": "位置 0 改選 nums[1]。交換後 nums 會是？", "opts": ["[1, 2, 3]", "[2, 1, 3]", "[3, 2, 1]"], "ans": "str(nums)",
+         "why": "上一個分支已經把 nums 還原成 [1, 2, 3]，再把索引 0 與 1 交換得到 [2, 1, 3]。"},
+        ["return res", "", "共 {len(res)} 個排列。", "decision"],
+    ],
+    insights=[
+        "原地交換：nums[0..d−1] 是已選前綴、nums[d..] 是可選集合，交換即選擇。",
+        "遞迴後必須換回來，維持「nums[d..] = 未使用元素」的不變量。",
+        "省去 used 陣列與 path；注意輸出順序與 used 寫法不同。",
+    ],
+),
+"0090": dict(
+    sol="不選則跳過所有相同值",
+    run="Solution().subsetsWithDup([2, 1, 2])",
+    view={"nums": {"ptr": ["i", "j"]}},
+    intro="選／不選的二元決策，但「不選 nums[i]」時要連同後面所有相同的值一起跳過——否則「不選第一個 2、選第二個 2」會和「選第一個 2」產生相同的子集。",
+    rules=[
+        ["nums.sort()", "", "排序：{nums}，相同值相鄰。"],
+        ["if i == len(nums)", "i < len(nums)", "dfs({i})：決定 nums[{i}] = {nums[i]}，path = {path}。"],
+        ["res.append(path[:])", "", "葉子：記錄 {path}。"],
+        ["path.append(nums[i])", "", "選 {nums[i]}：path = {path}。"],
+        ["path.pop()", "", "撤銷，改走「不選」分支。"],
+        ["j += 1", "", "nums[{j - 1}] 也是 {nums[i]}，一起跳過：j = {j}。"],
+        {"at": "dfs(j)", "on": "call", "when": "i == 1", "ask": "「不選第一個 2」時，會跳到哪個索引？", "opts": ["2", "3"], "ans": "str(j)",
+         "why": "兩個 2 一起跳過，直接跳到 j = 3（結尾）。"},
+        {"at": "dfs(j)", "on": "call", "when": "i == 1", "kind": "invariant", "say": "這樣每個值的使用次數只由「連續選了幾個」決定（0、1 或 2 個 2），每種次數只產生一次，不會重複。"},
+        ["return res", "", "不重複的子集：{res}。", "decision"],
+    ],
+    insights=[
+        "含重複元素的選／不選：選時照常前進一格；不選時跳過整組相同值。",
+        "每個值的使用次數 = 連續選取的個數，因此每個多重集合子集只出現一次。",
+        "與 90 題的「同層跳過」寫法等價。",
+    ],
+),
+}

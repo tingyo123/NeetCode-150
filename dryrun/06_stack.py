@@ -146,3 +146,52 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0853": dict(
+    sol="只保留最近領頭時間",
+    run="Solution().carFleet(12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3])",
+    intro="堆疊解法中只會看堆疊頂端，所以整個堆疊可以縮成一個變數 lead：最近（最後一個）車隊的抵達時間。",
+    rules=[
+        ["fleets, lead = 0, 0.0", "", "還沒有車隊，lead = 0。"],
+        ["for p, s in sorted(zip(position, speed), reverse=True)", "", "位置 {p}、速度 {s} 的車（由近終點到遠）。"],
+        ["t = (target - p) / s", "", "單獨抵達時間 t = ({target} − {p}) / {s} = {t}。"],
+        ["if t > lead", "t <= lead", "{t} ≤ lead = {lead}：會追上前方車隊並併入。", "decision"],
+        {"at": "if t > lead", "when": "p == 5", "ask": "位置 5 的車需要 {t} 小時，前方車隊 lead = {lead}。它會形成新車隊嗎？", "opts": ["會", "不會"], "ans": "t > lead",
+         "why": "7 > 3：它比前方車隊慢，追不上。"},
+        ["fleets += 1", "", "{t} > {lead}：追不上，形成第 {fleets} 個車隊。"],
+        ["lead = t", "", "lead 更新為 {lead}。"],
+        ["lead = t", "_c == 1", "為什麼只需記住最後一個車隊：後面的車只會被「離它最近的前方車隊」擋住；更前面的車隊抵達時間更早，不會影響它。", "invariant"],
+        ["return fleets", "", "共 {fleets} 個車隊。"],
+    ],
+    insights=[
+        "堆疊只用到頂端 → 壓縮成一個變數，額外空間 O(1)（排序除外）。",
+        "抵達時間嚴格大於前方車隊才成為新車隊；否則併入。",
+        "時間仍由排序主導，O(n log n)。",
+    ],
+),
+"0084": dict(
+    sol="單調堆疊一次掃描 O(n)",
+    run="Solution().largestRectangleArea([2, 1, 5, 6, 2, 3])",
+    view={"heights": {"ptr": ["left", "top", "i"]}},
+    intro="一次掃描：柱子被彈出時，右邊界就是讓它彈出的那根柱子 i，左邊界是它下面的堆疊元素——此時就能結算以它為高的矩形。結尾補一根高度 0 的哨兵清空堆疊。",
+    rules=[
+        ["for i, h in enumerate(heights + [0])", "", "i = {i}，高度 {h}{'（哨兵）' if i == len(heights) else ''}。"],
+        ["for i, h in enumerate(heights + [0])", "i == len(heights)", "哨兵 0 比所有柱子都矮，會把堆疊中剩下的柱子全部彈出結算——不必在迴圈後另寫一段。", "insight"],
+        ["top = stack.pop()", "", "{h} ≤ 頂端柱子 {top}（高 {heights[top]}）：彈出結算。"],
+        ["left = stack[-1] if stack else -1", "", "左邊界 = 下方的堆疊元素 {left}（右邊界 = i = {i}）。"],
+        ["best = max(best, height * (i - left - 1))", "", "以柱子 {top} 為高：{height} × ({i} − {left} − 1) = {height * (i - left - 1)}；best = {best}。"],
+        {"at": "best = max(best, height * (i - left - 1))", "when": "top == 2", "ask": "柱子 2（高 5）被 i = 4 彈出，左邊界 {left}。它的矩形面積是？", "opts": ["5", "10", "15"], "ans": "height * (i - left - 1)",
+         "why": "寬度 4 − 1 − 1 = 2（柱子 2、3），5 × 2 = 10。"},
+        ["best = max(best, height * (i - left - 1))", "top == 3", "為什麼彈出時兩個邊界都已確定：右邊界是第一根比它矮的柱子 i（所以它被彈出）；堆疊遞增，它下方的元素就是左邊第一根更矮的柱子。", "invariant"],
+        ["stack.append(i)", "", "柱子 {i} 入堆疊：{stack}。"],
+        ["return best", "", "最大面積 {best}。", "decision"],
+    ],
+    insights=[
+        "柱子出堆疊的那一刻，左右邊界都已知：右邊是讓它出堆疊的柱子，左邊是堆疊中它下面的柱子。",
+        "結尾哨兵 0 清空堆疊；每根柱子進出各一次，O(n)。",
+        "與「兩次掃描求左右邊界」等價，但只需一次掃描、一個堆疊。",
+    ],
+),
+}

@@ -580,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">答案的本質</a></li><li><a href="#s4">解法一：掃描線 + 雙指標（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：最小堆積追蹤房間結束時間（核心解法）</a></li><li><a href="#s7">補充：差分陣列</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">答案的本質</a></li><li><a href="#s4">解法一：掃描線 + 雙指標（核心解法）</a></li><li><a href="#s5">互動 Dry Run：開始/結束分別排序 O(n log n)</a></li><li><a href="#s6">解法二：最小堆積追蹤房間結束時間（核心解法）</a></li><li><a href="#s7">互動 Dry Run：最小堆積 O(n log n)</a></li><li><a href="#s8">補充：差分陣列</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav>
     <div class="side-h">Intervals（6 題）</div>
     <ul class="catlist"><li><a href="0057-insert-interval.html"><span class="n">57</span><span>Insert Interval</span></a></li><li><a href="0056-merge-intervals.html"><span class="n">56</span><span>Merge Intervals</span></a></li><li><a href="0435-non-overlapping-intervals.html"><span class="n">435</span><span>Non-overlapping Intervals</span></a></li><li><a href="0252-meeting-rooms.html"><span class="n">252</span><span>Meeting Rooms</span></a></li><li><a href="0253-meeting-rooms-ii.html" aria-current="page"><span class="n">253</span><span>Meeting Rooms II</span></a></li><li><a href="1851-minimum-interval-to-include-each-query.html"><span class="n">1851</span><span>Minimum Interval to Include Each Query</span></a></li></ul>
   </aside>
@@ -598,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　所需會議室數 = 任一時刻同時進行的會議數最大值。掃描線：把開始與結束分開排序，雙指標計算同時進行數；或依開始時間處理會議，用最小堆積追蹤各會議室最早空出的時間。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">答案的本質</a></li><li><a href="#s4">解法一：掃描線 + 雙指標（核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：最小堆積追蹤房間結束時間（核心解法）</a></li><li><a href="#s7">補充：差分陣列</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">答案的本質</a></li><li><a href="#s4">解法一：掃描線 + 雙指標（核心解法）</a></li><li><a href="#s5">互動 Dry Run：開始/結束分別排序 O(n log n)</a></li><li><a href="#s6">解法二：最小堆積追蹤房間結束時間（核心解法）</a></li><li><a href="#s7">互動 Dry Run：最小堆積 O(n log n)</a></li><li><a href="#s8">補充：差分陣列</a></li></ol></li><li><a href="#s9">解法比較</a></li><li><a href="#s10">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>給定會議時間 <code>intervals[i] = [start, end]</code>，求<strong>最少需要幾間會議室</strong>才能容納所有會議。</p>
@@ -635,7 +635,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </code></pre></figure>
 <p><strong>為何可以把開始與結束拆開排序？</strong> 計數只需要事件的時間順序，與事件屬於哪個會議無關。</p>
 <p>時間 O(n log n)，空間 O(n)。</p>
-<h3 id="s5">互動 Dry Run</h3>
+<h3 id="s5">互動 Dry Run：開始/結束分別排序 O(n log n)</h3>
 <section class="dr" aria-label="互動 Dry Run">
 <div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">開始/結束分別排序 O(n log n)</span><span class="dr-n">28 步・實際執行 Python 追蹤</span></div>
 <div class="dr-in"><span>輸入</span><pre>Solution().minMeetingRooms([[0, 30], [5, 10], [15, 20], [10, 15]])</pre></div>
@@ -666,9 +666,22 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">heap</span><span class="p">)</span>
 </code></pre></figure>
 <p>這個解法除了數量，也模擬了<strong>實際的分配</strong>，可以延伸成「輸出每個會議分配到哪間房」。</p>
-<h3 id="s7">補充：差分陣列</h3>
+<h3 id="s7">互動 Dry Run：最小堆積 O(n log n)</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">最小堆積 O(n log n)</span><span class="dr-n">15 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().minMeetingRooms([[0, 30], [5, 10], [15, 20], [10, 15]])</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">minMeetingRooms</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">intervals</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="n">heap</span> <span class="o">=</span> <span class="p">[]</span>                                     <span class="c1"># 各房間目前會議的結束時間</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">intervals</span><span class="p">):</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>            <span class="k">if</span> <span class="n">heap</span> <span class="ow">and</span> <span class="n">heap</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">a</span><span class="p">:</span></span><span class="ln" data-l="6"><span class="no" aria-hidden="true">6</span>                <span class="n">heapq</span><span class="o">.</span><span class="n">heapreplace</span><span class="p">(</span><span class="n">heap</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>            <span class="c1"># 重用最早空出的房間</span></span><span class="ln" data-l="7"><span class="no" aria-hidden="true">7</span>            <span class="k">else</span><span class="p">:</span></span><span class="ln" data-l="8"><span class="no" aria-hidden="true">8</span>                <span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">heap</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>               <span class="c1"># 開新房間</span></span><span class="ln" data-l="9"><span class="no" aria-hidden="true">9</span>        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">heap</span><span class="p">)</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 15 步，輸出 <code>2</code>）。</p><ol><li><span class="dr-k k-invariant">不變量</span> <small>步驟 6・第 5 行</small> 只需比較堆頂：最早空出的房間都還沒空，其他房間更不可能空。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 10・第 6 行</small> 最早空出的房間在 10 前已結束：重用它，結束時間改成 15。heap = [15, 30]。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 13・第 6 行</small> 最早空出的房間在 15 前已結束：重用它，結束時間改成 20。heap = [20, 30]。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>依開始時間排序，最小堆積追蹤各房間的結束時間；堆頂空了就重用，否則開新房。</li><li>堆積大小就是答案；O(n log n)。</li><li>結束 == 開始可以銜接，所以用 &lt;=。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"L":[{"L":[0,30]},{"L":[5,10]},{"L":[15,20]},{"L":[10,15]}]},{"L":[]},[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",1]]],0,30,[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",1],["a",3],["b",4]]],{"L":[30]},[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",6],["a",3],["b",4]]],5,10,[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",6],["a",8],["b",9]]],{"L":[10,30]},[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",11],["a",8],["b",9]]],15,[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",11],["a",9],["b",13]]],{"L":[15,30]},[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",15],["a",9],["b",13]]],20,[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",15],["a",13],["b",17]]],{"L":[20,30]},[1,"minMeetingRooms",["intervals"],[["intervals",0],["heap",19],["a",13],["b",17]]],2],"steps":[{"l":3,"k":1,"d":1,"s":[2],"h":[]},{"l":4,"k":1,"d":1,"s":[5],"h":[],"n":[["","會議 [0, 30]。"]]},{"l":5,"k":1,"d":1,"s":[5],"h":[]},{"l":8,"k":1,"d":1,"s":[7],"h":[],"n":[["","沒有空房（或還沒有房間）：開新房間。heap = [30]。"]]},{"l":4,"k":1,"d":1,"s":[10],"h":[],"n":[["","會議 [5, 10]。"]]},{"l":5,"k":1,"d":1,"s":[10],"h":[],"n":[["invariant","只需比較堆頂：最早空出的房間都還沒空，其他房間更不可能空。"]]},{"l":8,"k":1,"d":1,"s":[12],"h":[],"n":[["","沒有空房（或還沒有房間）：開新房間。heap = [10, 30]。"]]},{"l":4,"k":1,"d":1,"s":[14],"h":[],"n":[["","會議 [10, 15]。"]]},{"l":5,"k":1,"d":1,"s":[14],"h":[],"q":{"q":"會議 [10, 15] 開始時，最早空出的房間在 10 結束。可以重用嗎？","o":["可以","不可以"],"a":0,"w":"[5, 10] 在 10 結束，結束與開始同時刻可以銜接（用 <=）。"}},{"l":6,"k":1,"d":1,"s":[16],"h":[],"n":[["decision","最早空出的房間在 10 前已結束：重用它，結束時間改成 15。heap = [15, 30]。"]]},{"l":4,"k":1,"d":1,"s":[18],"h":[],"n":[["","會議 [15, 20]。"]]},{"l":5,"k":1,"d":1,"s":[18],"h":[]},{"l":6,"k":1,"d":1,"s":[20],"h":[],"n":[["decision","最早空出的房間在 15 前已結束：重用它，結束時間改成 20。heap = [20, 30]。"]]},{"l":4,"k":1,"d":1,"s":[20],"h":[],"n":[["","會議 [15, 20]。"]]},{"l":9,"k":1,"d":1,"s":[20],"h":[],"r":21,"n":[["","堆積大小 = 用過的房間數 = 2。"]]}],"result":"2","view":{"heap":{"heap":true}},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"依開始時間處理會議，最小堆積存「每間房目前會議的結束時間」。堆頂是最早空出的房間：如果它在新會議開始前就空了，就重用它。"}</script>
+</section>
+<h3 id="s8">補充：差分陣列</h3>
 <p>若時間範圍不大，可以開陣列 <code>diff[start] += 1</code>、<code>diff[end] −= 1</code>，前綴和的最大值即答案。O(n + T)。</p>
-<h2 id="s8">解法比較</h2>
+<h2 id="s9">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -695,7 +708,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s9">知識遷移</h2>
+<h2 id="s10">知識遷移</h2>
 <ul>
 <li><strong>最大重疊數 = 掃描線</strong>：飛機上的乘客數、同時線上人數、最多可容納的事件。</li>
 <li><strong>會議室 III</strong>（LeetCode 2402）：房間有編號、延遲的會議要排隊——需要兩個堆積（空閒房間編號、使用中房間的結束時間）。</li>

@@ -72,10 +72,16 @@ def toc_html(tokens):
 def render(md_text, probs_by_id, here, dry=None):
     meta, body = parse_front(md_text)
     blocks = {}
-    if dry and dry[1]:
-        pos, dry_html = dry
-        body = body[:pos].rstrip("\n") + "\n\n### 互動 Dry Run\n\nXDRYRUNX\n\n" + body[pos:]
-        blocks["XDRYRUNX"] = dry_html
+    if dry:  # [(插入位置, HTML, 解法標題)]；同一位置依序排列
+        multi = len(dry) > 1
+        items = sorted(enumerate(dry), key=lambda x: x[1][0])
+        for i, (pos, dry_html, title) in reversed(items):
+            if not dry_html:
+                continue
+            head = f"互動 Dry Run：{title}" if multi else "互動 Dry Run"
+            key = f"XDRYRUN{i}X"
+            body = body[:pos].rstrip("\n") + f"\n\n### {head}\n\n{key}\n\n" + body[pos:].lstrip("\n")
+            blocks[key] = dry_html
 
     def repl(m):
         lang, flags, attrs, code = fences_one(m)
@@ -172,12 +178,13 @@ def pager_link(q, cls, small, here_folder, top=False):
 def build_page(p, cats, probs, by_id, prog, specs):
     text = content_path(p).read_text(encoding="utf-8")
     dry = dryrun.widget_for(p, specs)
-    meta, body, toc, problems = render(text, by_id, p, dry[:2] if dry else None)
+    meta, body, toc, problems = render(text, by_id, p, [(d[0], d[1], d[2]) for d in dry])
     issues = lint(text, p) + [f"無效交叉連結/殘留區塊：{x}" for x in problems]
-    if dry is None:
+    if not dry:
         issues.append("缺少 Dry Run 規格")
     else:
-        issues += [f"Dry Run：{x}" for x in dry[3]]
+        issues += [f"Dry Run：{x}" for d in dry for x in d[4]]
+        issues += [f"缺少核心解法的 Dry Run：{x}" for x in dryrun.coverage(p, specs[p["id"]])]
     built = [q for q in probs if content_path(q).exists()]
     i = built.index(p)
     prev_q = built[i - 1] if i > 0 else None
@@ -203,11 +210,12 @@ def build_page(p, cats, probs, by_id, prog, specs):
     e["built"] = BUILT
     e["solutions"] = sum(1 for f in fences(parse_front(text)[1]) if "solution" in f[1])
     e["lint"] = issues
-    e["dryrun"] = dry[2] if dry else "missing"
+    e["dryrun"] = (sum(d[3] for d in dry) if all(isinstance(d[3], int) for d in dry) else "fail") if dry else "missing"
+    e["dryrun_solutions"] = [d[2] for d in dry]
     return issues
 
 
-def build_index(cats, probs):
+def build_index(cats, probs, dry_count=0):
     sections, nav = [], []
     total = sum(1 for p in probs if content_path(p).exists())
     diff = {"Easy": 0, "Medium": 0, "Hard": 0}
@@ -239,7 +247,7 @@ def build_index(cats, probs):
                         f'<ul class="plist">{"".join(lis)}</ul></section>')
     stats = (f'<span class="chip">共 {len(probs)} 題 · 18 類</span>'
              f'<span class="chip">已收錄 {total} 題</span>'
-             f'<span class="chip">互動 Dry Run {total} 題</span>'
+             f'<span class="chip">互動 Dry Run {dry_count} 個核心解法</span>'
              f'<span class="chip d-Easy">Easy {diff["Easy"]}</span><span class="chip d-Medium">Medium {diff["Medium"]}</span>'
              f'<span class="chip d-Hard">Hard {diff["Hard"]}</span>')
     page = fill(INDEX_T, css=CSS, js=JS, stats=stats, catnav="".join(nav), cats="\n".join(sections), built=BUILT)
@@ -261,7 +269,7 @@ def main(argv):
         if issues:
             bad += 1
             print(f"[WARN] {p['id']} {p['slug']}: {'; '.join(issues)}")
-    build_index(cats, probs)
+    build_index(cats, probs, sum(len(v) for v in specs.values()))
     s = save_progress(prog)
     print(f"built {len(targets)} pages; issues in {bad}; summary={s}")
 

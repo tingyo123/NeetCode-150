@@ -132,3 +132,45 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0338": dict(
+    sol="bits[i & (i−1)] + 1",
+    run="Solution().countBits(6)",
+    view={"bits": {"ptr": ["i"]}},
+    intro="i & (i − 1) 是把 i 最低位的 1 清掉後的數，它比 i 小、而且少一個 1：bits[i] = bits[i & (i − 1)] + 1。",
+    rules=[
+        ["bits[i] = bits[i & (i - 1)] + 1", "", "i = {i} = {bin(i)}，清掉最低位的 1 得 {i & (i - 1)} = {bin(i & (i - 1))}：bits[{i}] = bits[{i & (i - 1)}] + 1 = {bits[i]}。"],
+        ["bits[i] = bits[i & (i - 1)] + 1", "i == 4", "2 的冪（如 4 = 0b100）清掉唯一的 1 就是 0：bits[4] = bits[0] + 1 = 1。", "insight"],
+        {"at": "bits[i] = bits[i & (i - 1)] + 1", "when": "i == 6", "ask": "6 = 0b110，6 & 5 = 0b100 = 4（bits[4] = 1）。bits[6] 是？", "opts": ["1", "2", "3"], "ans": "bits[i]",
+         "why": "bits[4] + 1 = 2。"},
+        ["bits[i] = bits[i & (i - 1)] + 1", "i == 3", "i & (i − 1) < i 恆成立，所以由小到大計算時，需要的值都已算好。", "invariant"],
+        ["return bits", "", "{bits}。", "decision"],
+    ],
+    insights=[
+        "bits[i] = bits[i & (i − 1)] + 1：清掉最低位的 1，正好少一個 1。",
+        "與 bits[i >> 1] + (i & 1) 同為 O(n) 位元 DP。",
+    ],
+),
+"0268": dict(
+    sol="XOR",
+    run="Solution().missingNumber([3, 0, 1])",
+    view={"nums": {"ptr": ["i"]}},
+    intro="把 0..n 的所有索引與陣列中的所有值全部 XOR 起來：出現兩次的數互相抵銷，只剩缺少的那個。",
+    rules=[
+        ["res = len(nums)", "", "先放入 n = {res}（索引只到 n − 1，n 要另外補上）。"],
+        ["res ^= i ^ x", "", "XOR 索引 {i} 與值 {x}：res = {res}（{format(res, '02b')}）。"],
+        ["res ^= i ^ x", "_c == 2", "索引 0..n 與值各出現一次的數會成對抵銷；順序無關，因為 XOR 可交換結合。", "invariant"],
+        {"at": "res ^= i ^ x", "when": "_c == 3", "ask": "所有索引與值都 XOR 完，res 是多少？", "opts": ["1", "2", "3"], "ans": "res",
+         "why": "3 ^ (0^3) ^ (1^0) ^ (2^1) = 2：只有 2 沒有成對。"},
+        ["return res", "", "缺少的數是 {res}。", "decision"],
+        ["return res", "", "相較於求和公式，XOR 不會有整數溢位的問題。", "insight"],
+    ],
+    insights=[
+        "XOR 索引 0..n 與所有值，成對抵銷後剩缺失值；O(n) 時間、O(1) 空間。",
+        "res 從 n 開始，補上索引中缺少的 n。",
+        "不會溢位，是求和公式的安全替代。",
+    ],
+),
+}

@@ -184,3 +184,73 @@ SPECS = {
     ],
 ),
 }
+
+# 同一題的其他核心解法
+EXTRA = {
+"0073": dict(
+    sol="借用首列首行 O(1)",
+    run="m = [[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]\nSolution().setZeroes(m)\nm",
+    input="matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]",
+    view={"matrix": {"cell": ["r", "c"]}},
+    intro="不用額外集合：用第 0 行記錄「哪些列要清」、第 0 列記錄「哪些行要清」。matrix[0][0] 同時屬於兩者，所以第 0 行是否要清另外用一個變數記。",
+    rules=[
+        ["first_col_zero = any(matrix[r][0] == 0 for r in range(m))", "", "第 0 行原本有 0 嗎？{first_col_zero}。先記下來，因為第 0 行等一下要被拿來當標記區。"],
+        ["matrix[r][0] = 0@1", "", "({r}, {c}) 是 0：在 matrix[{r}][0] 標記「第 {r} 列要清」。"],
+        ["matrix[0][c] = 0@1", "", "在 matrix[0][{c}] 標記「第 {c} 行要清」。"],
+        ["matrix[0][c] = 0@1", "_c == 1", "標記寫在首列首行：這些格子將來本來就會被清零（或它們的列／行會被清），所以覆寫它們不會遺失資訊。", "insight"],
+        ["matrix[r][c] = 0", "", "依標記清零內部格子 ({r}, {c})。"],
+        ["for r in range(1, m):", "", "第二步只處理內部（r, c ≥ 1）：首列首行還存著標記，必須最後才處理。", "pitfall"],
+        {"at": "if matrix[0][0] == 0", "ask": "matrix[0][0] = {matrix[0][0]}。第 0 列要整列清零嗎？", "opts": ["要", "不要"], "ans": "matrix[0][0] == 0",
+         "why": "原本 (0, 0) 與 (0, 3) 就是 0：第 0 列有 0。"},
+        ["matrix[0][c] = 0@2", "", "清零第 0 列：({0}, {c})。"],
+        ["matrix[r][0] = 0@2", "", "first_col_zero 為真：清零第 0 行 ({r}, 0)。"],
+        ["matrix[r][0] = 0@2", "r == m - 1", "處理順序：內部 → 第 0 列 → 第 0 行。若先清第 0 行，matrix[r][0] 的標記會全部變成 0，內部就會被誤清。", "invariant"],
+    ],
+    insights=[
+        "把標記存在矩陣自己的首列首行，額外空間 O(1)。",
+        "第 0 行是否要清另用一個變數記，因為 matrix[0][0] 被第 0 列的標記佔用了。",
+        "順序：先記標記 → 清內部 → 清第 0 列 → 清第 0 行。",
+    ],
+),
+"0202": dict(
+    sol="Floyd 判環 O(1) 空間",
+    run="Solution().isHappy(2)",
+    skip=["nxt"],
+    intro="序列 n → nxt(n) → … 一定會進入循環。快慢指標：slow 一次走一步、fast 一次走兩步。最後看相遇時 fast 是不是 1。（nxt 的內部計算不逐步展開。）這裡用 2 這個不快樂的數示範。",
+    rules=[
+        ["slow, fast = n, nxt(n)", "", "slow = {slow}、fast = {fast}。"],
+        ["while fast != 1 and slow != fast", "fast != 1 and slow != fast", "slow = {slow}、fast = {fast}：還沒相遇。"],
+        ["slow = nxt(slow)", "", "slow 走一步 → {slow}。"],
+        ["fast = nxt(nxt(fast))", "", "fast 走兩步 → {fast}。"],
+        {"at": "while fast != 1 and slow != fast", "when": "slow == fast", "ask": "slow 與 fast 在 {slow} 相遇。2 是快樂數嗎？", "opts": ["是", "不是"], "ans": "fast == 1",
+         "why": "相遇點不是 1：它們在 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 的循環裡繞圈。"},
+        ["return fast == 1", "", "fast = {fast} → {_ret}。", "decision"],
+        ["return fast == 1", "", "1 本身是一個長度 1 的循環（1 → 1）。所以不管快不快樂，序列都會進入循環，差別只在循環是不是 {{1}}。", "invariant"],
+    ],
+    insights=[
+        "快樂數 = 判斷迭代序列最終落入的循環是否為 1；Floyd 快慢指標 O(1) 空間。",
+        "1 → 1 也是循環，所以只要看相遇點（或 fast 是否先到 1）。",
+    ],
+),
+"0050": dict(
+    sol="迭代快速冪",
+    run="Solution().myPow(2.0, 10)",
+    intro="把 n 寫成二進位：10 = 0b1010 = 8 + 2，所以 2¹⁰ = 2⁸ × 2²。base 依序是 x¹、x²、x⁴、x⁸……n 的哪一位是 1，就把對應的 base 乘進答案。",
+    rules=[
+        ["res, base = 1.0, x", "", "res = 1、base = x¹ = {base}，n = {n} = {bin(n)}。"],
+        ["if n & 1", "", "n = {bin(n)}，最低位是 {n & 1}。"],
+        ["res *= base", "", "這一位是 1：res 乘上 base = {base} → {res}。"],
+        ["base *= base", "", "base 平方 → {base}。"],
+        ["n >>= 1", "", "n 右移 → {bin(n)}。"],
+        ["base *= base", "_c == 1", "每一輪 base 平方一次：第 k 輪時 base = x^(2^k)，對應 n 的第 k 位。", "invariant"],
+        {"at": "res *= base", "when": "_c == 2", "ask": "n 的第 3 位是 1，此時 base = {base}。乘完後 res 是？", "opts": ["256.0", "512.0", "1024.0"], "ans": "str(res)",
+         "why": "res 原本是 2² = 4，再乘 2⁸ = 256，得 1024。"},
+        ["return res", "", "2^10 = {res}。", "decision"],
+        ["return res", "", "負指數先轉成 (1/x)^(−n)；迴圈次數 = n 的二進位位數，O(log n)。", "insight"],
+    ],
+    insights=[
+        "迭代快速冪：依 n 的二進位，從低位到高位把 x^(2^k) 乘進答案。",
+        "與遞迴版同為 O(log n)，但不需要遞迴堆疊。",
+    ],
+),
+}
