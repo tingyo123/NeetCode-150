@@ -5,6 +5,7 @@
 - **閱讀入口**：`site/index.html`
 - 共 150 題、18 個分類，題目與順序依 <https://neetcode.io/practice/practice/neetcode150> 核對（2026-12-09，官方網站即時版本）
 - 314 份完整解法程式碼，全部通過本地測資（`progress.json` 有逐題紀錄）
+- 每題的核心解法都有**互動 Dry Run**：以實際執行 Python 追蹤出的每一步，可逐步前進、後退、自動播放，並標出決策、不變量、剪枝與易錯點，還有讓讀者先預測下一步的練習
 
 ## 目錄結構
 
@@ -15,11 +16,15 @@ NeetCode-150/
 │   └── 01-Arrays-and-Hashing/
 │       └── 0001-two-sum.html   每題一個 standalone HTML
 ├── content/                    原始內容（Markdown + 隱藏的測試區塊）
-├── template/                   共用 HTML 模板、CSS、JS
+├── dryrun/                     互動 Dry Run 規格（輸入、註解規則、預測題、關鍵洞察；格式見 dryrun/README.md）
+├── template/                   共用 HTML 模板、CSS、JS（dryrun.js / dryrun.css 為 Dry Run 播放器）
 ├── tools/
 │   ├── build.py                content → site（含內容檢查）
 │   ├── verify.py               執行每題每個解法的測資
 │   ├── check_layout.py         連結、離線資源與跨尺寸排版檢查（Playwright）
+│   ├── dryrun.py               Dry Run：實際執行追蹤、頁面元件生成、一致性檢查
+│   ├── dryrun_runner.py        Dry Run 追蹤子行程（sys.settrace）
+│   ├── check_dryrun.py         Dry Run 逐步瀏覽器檢查（Playwright）
 │   ├── lc_prelude.py           模擬 LeetCode 環境（ListNode、TreeNode 等）
 │   └── common.py
 ├── problems.json               官方題目清單（分類、順序、難度、連結）
@@ -30,7 +35,17 @@ NeetCode-150/
 
 ## 每題頁面包含什麼
 
-題目本質 → 解法探索（思路推導、核心原理、程式實作、複雜度）→ 解法比較 → 知識遷移（辨識線索、失效條件、變形、相關題目）。頁首有題號、難度、分類、LeetCode 原題連結，以及一句「關鍵洞察」方便複習。
+題目本質 → 解法探索（思路推導、核心原理、程式實作、複雜度）→ 互動 Dry Run → 解法比較 → 知識遷移（辨識線索、失效條件、變形、相關題目）。頁首有題號、難度、分類、LeetCode 原題連結，以及一句「關鍵洞察」方便複習。
+
+### 互動 Dry Run
+
+位於核心解法之後，用一組有代表性的小輸入走完整個執行過程：
+
+- **逐步執行**：上一步／下一步、進度條、自動播放（0.5×–4×），鍵盤 ← → 與空白鍵；程式碼中藍色是剛執行完的行、橘色箭頭是下一行。
+- **狀態一致**：每一步的變數、陣列、雜湊表、集合、堆積、鏈結串列、二元樹、Trie 與呼叫堆疊，都是建置時以 `sys.settrace` 實際執行 Python 解法記錄下來的；這一步改變的變數與元素會被標黃，並列出「變更」摘要。
+- **教學標記**：決策、不變量、剪枝、易錯、關鍵等步驟有醒目的說明，可用「關鍵步」按鈕直接跳轉。
+- **先預測**：開啟「預測模式」時，前進到預測步驟前會先請讀者作答，作答後揭曉並解釋。
+- **總結**：元件底部是本題的關鍵洞察（JavaScript 停用時也會顯示，並列出所有關鍵步驟的文字版）。
 
 標示「✓ 已測試」的程式碼可以直接提交到 LeetCode。7 題 LeetCode 付費題（271、286、252、253、261、323、269）已在頁面標示，NeetCode 網站可免費練習；其中 271 與 252/253 的類別名稱或輸入型別在兩個網站上略有不同，頁面內有說明。
 
@@ -78,7 +93,9 @@ iOS 沒有讓 Safari 直接瀏覽本機資料夾的方法，因此本機檔案�
 
 ```bash
 python3 tools/verify.py            # 執行所有測資（--pending 只跑未通過的；或指定題號）
-python3 tools/build.py             # 重建所有頁面與索引（會檢查必要章節、測試區塊、交叉連結）
+python3 tools/dryrun.py            # Dry Run 一致性檢查：追蹤可重現、追蹤結果 = 直接執行的結果
+python3 tools/build.py             # 重建所有頁面與索引（會檢查必要章節、測試區塊、交叉連結，並嵌入 Dry Run）
+python3 tools/check_dryrun.py      # Dry Run 逐步瀏覽器檢查（每一步的標亮行、溢出、預測流程、自動播放）
 python3 tools/check_layout.py      # 相對連結 / 錨點 / 外部資源 + 手機與桌機尺寸排版檢查
 python3 tools/check_layout.py --engines chromium,webkit --shots shots/   # 加上 WebKit 與截圖
 ```
@@ -96,11 +113,12 @@ python3 tools/check_layout.py --engines chromium,webkit --shots shots/   # 加�
 - 交叉連結：`[[0001]]` 會被轉成相對連結「1. Two Sum」；`[[0001|自訂文字]]` 可自訂文字。
 - 提示框：引用區塊開頭寫 `[!key]`、`[!tip]`、`[!warn]` 或 `[!note]`。
 
-修改內容後依序執行 `verify.py` → `build.py` → `check_layout.py`。`progress.json` 由這些腳本自動更新：`content`、`tests`、`built`、`layout` 四個欄位都通過的題目即為完成；若要中斷後續作，用 `verify.py --pending` 只處理尚未通過的題目。
+修改內容後依序執行 `verify.py` → `dryrun.py` → `build.py` → `check_layout.py`（Dry Run 有變動時再加上 `check_dryrun.py`）。`progress.json` 由這些腳本自動更新：`content`、`tests`、`built`、`layout` 四個欄位都通過的題目即為完成；若要中斷後續作，用 `verify.py --pending` 只處理尚未通過的題目。
 
 ## 驗證範圍與已知限制
 
 - **程式正確性**：每題每個標示為 solution 的程式碼都在本地以 LeetCode 相同的隱式匯入環境執行測資；多數題目另有隨機對拍（與暴力解比較）。這不等於在 LeetCode 線上評測（含效能上限）實際提交過。
+- **Dry Run 一致性**：狀態由實際執行產生；`dryrun.py` 另外確認兩次追蹤完全相同、追蹤結果與不追蹤直接執行的結果相同。以 `PYTHONHASHSEED=0` 執行，因此迭代字串集合的順序在你的電腦上可能不同（只影響少數題目的探索順序，不影響答案）。
 - **排版**：在 Chromium 上以 320、375、390、430（行動裝置模擬：觸控、3x 像素比）與 1280、1440、1920 CSS px 檢查全部 151 頁，確認沒有整頁水平溢出、元素未超出視窗、沒有主控台錯誤或外部請求、JavaScript 停用時內容完整、複製按鈕能正確寫入剪貼簿。
 - **WebKit / iOS Safari 未實際測試**：建置環境無法下載 Playwright 的 WebKit 引擎，也沒有實體 iPhone 可用。樣式刻意避開 Safari 不支援的功能（`color-mix` 有備援、`backdrop-filter` 帶 `-webkit-` 前綴、使用 safe-area inset、表單字級 16px 避免自動縮放），但仍建議在 iPhone 上實際開啟確認。
 - iPhone「檔案」App 的 Quick Look 預覽對 JavaScript 與跨檔連結的支援依 iOS 版本而異（見上方表格），以 Safari 瀏覽部署後的網站為準。

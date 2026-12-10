@@ -68,7 +68,7 @@ def load_progress():
 def save_progress(prog):
     _, probs = load_meta()
     items = prog.setdefault("problems", {})
-    summary = {"total": len(probs), "content": 0, "tests_pass": 0, "built": 0, "layout_ok": 0}
+    summary = {"total": len(probs), "content": 0, "tests_pass": 0, "built": 0, "dryrun": 0, "layout_ok": 0}
     for p in probs:
         e = items.setdefault(p["id"], {"slug": p["slug"]})
         e["content"] = content_path(p).exists()
@@ -78,6 +78,7 @@ def save_progress(prog):
         summary["content"] += e["content"]
         summary["tests_pass"] += e.get("tests") == "pass"
         summary["built"] += bool(e.get("built"))
+        summary["dryrun"] += isinstance(e.get("dryrun"), int)
         summary["layout_ok"] += e.get("layout") == "ok"
     prog["summary"] = summary
     prog["updated"] = datetime.datetime.now().isoformat(timespec="seconds")

@@ -54,7 +54,7 @@ def static_check(files):
 OVERFLOW_JS = """() => {
   const vw = document.documentElement.clientWidth;
   const bad = [];
-  const ok = el => el.closest('pre, .tw, .catnav, .crumbs, .svgfig');
+  const ok = el => el.closest('pre, .tw, .catnav, .crumbs, .svgfig, .dr-scroll, .dr-codew');
   for (const el of document.querySelectorAll('body *')) {
     if (ok(el) || el.closest('.skip')) continue;
     const r = el.getBoundingClientRect();
@@ -110,13 +110,27 @@ def browser_check(pages, engines, shots):
                             e.append(f"字級過小 {info['minFont']}")
                         if f.name != "index.html":
                             vis_copy = page.locator("button.copy:visible").count()
-                            codes = page.locator("pre code").count()
+                            codes = page.locator("figure.code pre code").count()
                             if js and codes and vis_copy != codes:
                                 e.append(f"複製按鈕 {vis_copy}/{codes}")
                             if not js and vis_copy:
                                 e.append("JS 停用時不應顯示複製按鈕")
                             if not page.locator("article.prose h2").count():
                                 e.append("內文未呈現")
+                            # 互動 Dry Run：JS 啟用時可逐步執行；停用時顯示靜態關鍵步驟
+                            if js:
+                                if not page.locator("section.dr.on .dr-bar:visible").count():
+                                    e.append("Dry Run 控制列未啟用")
+                                else:
+                                    for _ in range(3):
+                                        ask = page.locator("section.dr .dr-opts button")
+                                        (ask.first if ask.count() else page.locator("section.dr .dr-nextb")).click()
+                                    if not page.locator("section.dr .ln.cur").count():
+                                        e.append("Dry Run 未標亮目前執行行")
+                                    if not page.locator("section.dr .dr-say").inner_text().strip():
+                                        e.append("Dry Run 說明為空")
+                            elif not page.locator("section.dr .dr-static:visible").count() or page.locator("section.dr .dr-bar:visible").count():
+                                e.append("JS 停用時 Dry Run 應顯示靜態摘要")
                             if js and eng == "chromium" and codes and w == 390:
                                 page.locator("button.copy").first.click()
                                 page.wait_for_timeout(150)
@@ -124,7 +138,7 @@ def browser_check(pages, engines, shots):
                                 if txt not in ("已複製", "已選取，請手動複製"):
                                     e.append(f"複製按鈕回饋異常：{txt}")
                                 clip = page.evaluate("navigator.clipboard.readText()")
-                                first = page.locator("pre code").first.text_content()
+                                first = page.locator("figure.code pre code").first.text_content()
                                 if clip.strip() != first.strip():
                                     e.append("剪貼簿內容與程式碼不符")
                         e += [f"主控台/請求錯誤：{x}" for x in errors]

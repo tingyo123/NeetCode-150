@@ -16,6 +16,7 @@ from pygments.lexers import PythonLexer
 
 from common import (SITE, TEMPLATE, REQUIRED_SECTIONS, load_meta, content_path, parse_front,
                     fences, load_progress, save_progress)
+import dryrun
 
 BUILT = datetime.date.today().isoformat()
 FMT = HtmlFormatter(nowrap=True)
@@ -33,6 +34,8 @@ def pyg_css():
 
 CSS = (TEMPLATE / "style.css").read_text(encoding="utf-8") + "\n/* Pygments */\n" + pyg_css()
 JS = (TEMPLATE / "app.js").read_text(encoding="utf-8")
+PAGE_CSS = CSS + (TEMPLATE / "dryrun.css").read_text(encoding="utf-8")
+PAGE_JS = JS + "\n" + (TEMPLATE / "dryrun.js").read_text(encoding="utf-8")
 PAGE_T = (TEMPLATE / "page.html").read_text(encoding="utf-8")
 INDEX_T = (TEMPLATE / "index.html").read_text(encoding="utf-8")
 
@@ -66,9 +69,13 @@ def toc_html(tokens):
     return "".join(out)
 
 
-def render(md_text, probs_by_id, here):
+def render(md_text, probs_by_id, here, dry=None):
     meta, body = parse_front(md_text)
     blocks = {}
+    if dry and dry[1]:
+        pos, dry_html = dry
+        body = body[:pos].rstrip("\n") + "\n\n### 互動 Dry Run\n\nXDRYRUNX\n\n" + body[pos:]
+        blocks["XDRYRUNX"] = dry_html
 
     def repl(m):
         lang, flags, attrs, code = fences_one(m)
@@ -162,10 +169,15 @@ def pager_link(q, cls, small, here_folder, top=False):
             f'{html.escape(q["title"])}</a>')
 
 
-def build_page(p, cats, probs, by_id, prog):
+def build_page(p, cats, probs, by_id, prog, specs):
     text = content_path(p).read_text(encoding="utf-8")
-    meta, body, toc, problems = render(text, by_id, p)
+    dry = dryrun.widget_for(p, specs)
+    meta, body, toc, problems = render(text, by_id, p, dry[:2] if dry else None)
     issues = lint(text, p) + [f"無效交叉連結/殘留區塊：{x}" for x in problems]
+    if dry is None:
+        issues.append("缺少 Dry Run 規格")
+    else:
+        issues += [f"Dry Run：{x}" for x in dry[3]]
     built = [q for q in probs if content_path(q).exists()]
     i = built.index(p)
     prev_q = built[i - 1] if i > 0 else None
@@ -175,7 +187,7 @@ def build_page(p, cats, probs, by_id, prog):
     summary = meta.get("summary", "")
     keyidea = f'<p class="keyidea"><b>關鍵洞察</b>　{html.escape(summary)}</p>' if summary else ""
     premium = ' <span class="chip" title="LeetCode 付費題；NeetCode 網站可免費練習">LeetCode Premium</span>' if p["premium"] else ""
-    page = fill(PAGE_T, css=CSS, js=JS, num=int(p["id"]), title=html.escape(p["title"]),
+    page = fill(PAGE_T, css=PAGE_CSS, js=PAGE_JS, num=int(p["id"]), title=html.escape(p["title"]),
                 summary_attr=html.escape(summary, quote=True), cat_anchor=f"cat-{cat['order']:02d}",
                 category=html.escape(p["category"]), cat_count=len(cat_probs), pos=p["pos"],
                 difficulty=p["difficulty"], premium=premium, url=p["url"], keyidea=keyidea, toc=toc,
@@ -191,6 +203,7 @@ def build_page(p, cats, probs, by_id, prog):
     e["built"] = BUILT
     e["solutions"] = sum(1 for f in fences(parse_front(text)[1]) if "solution" in f[1])
     e["lint"] = issues
+    e["dryrun"] = dry[2] if dry else "missing"
     return issues
 
 
@@ -226,6 +239,7 @@ def build_index(cats, probs):
                         f'<ul class="plist">{"".join(lis)}</ul></section>')
     stats = (f'<span class="chip">共 {len(probs)} 題 · 18 類</span>'
              f'<span class="chip">已收錄 {total} 題</span>'
+             f'<span class="chip">互動 Dry Run {total} 題</span>'
              f'<span class="chip d-Easy">Easy {diff["Easy"]}</span><span class="chip d-Medium">Medium {diff["Medium"]}</span>'
              f'<span class="chip d-Hard">Hard {diff["Hard"]}</span>')
     page = fill(INDEX_T, css=CSS, js=JS, stats=stats, catnav="".join(nav), cats="\n".join(sections), built=BUILT)
@@ -236,13 +250,14 @@ def main(argv):
     cats, probs = load_meta()
     by_id = {p["id"]: p for p in probs}
     prog = load_progress()
+    specs = dryrun.load_specs()
     targets = [by_id[a] for a in argv] if argv else [p for p in probs if content_path(p).exists()]
     bad = 0
     for p in targets:
         if not content_path(p).exists():
             print(f"skip {p['id']}（無內容）")
             continue
-        issues = build_page(p, cats, probs, by_id, prog)
+        issues = build_page(p, cats, probs, by_id, prog, specs)
         if issues:
             bad += 1
             print(f"[WARN] {p['id']} {p['slug']}: {'; '.join(issues)}")

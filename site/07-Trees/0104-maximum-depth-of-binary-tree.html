@@ -346,6 +346,225 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 .hl .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
 }
 
+/* ---------- 互動 Dry Run ---------- */
+.dr{margin:1em 0 1.4em;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);font-size:15px;line-height:1.6}
+.dr:focus{outline:none}
+.dr-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg2);border-radius:var(--r) var(--r) 0 0;font-size:13px;color:var(--mut)}
+.dr-tag{font-weight:700;color:var(--acc)}
+.dr-sol{font-weight:650;color:var(--fg)}
+.dr-n{margin-left:auto}
+.dr-in{display:flex;gap:8px;align-items:baseline;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.dr-in>span{flex:none;color:var(--mut);font-weight:600}
+.dr-in pre{margin:0;min-width:0;font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--fg)}
+.dr-bar[hidden],.dr-side[hidden]{display:none}
+.dr-bar{position:-webkit-sticky;position:sticky;top:48px;z-index:6;background:var(--bg2);border-bottom:1px solid var(--line);padding:6px 8px}
+@supports (background:color-mix(in srgb,red 50%,blue)){.dr-bar{background:color-mix(in srgb,var(--bg2) 94%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}
+.dr-ctl{display:flex;align-items:center;gap:6px}
+.dr button{font:inherit;color:var(--fg);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dr-ctl button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:40px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-size:14px}
+.dr-ctl button svg{width:14px;height:14px;fill:currentColor;flex:none}
+.dr-ctl button:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+.dr-ctl button:disabled{opacity:.4;cursor:default}
+.dr-ctl .dr-nextb{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650;padding:0 14px}
+.dr-ctl .dr-nextb:hover:not(:disabled){color:#fff;filter:brightness(1.08)}
+@media (prefers-color-scheme:dark){.dr-ctl .dr-nextb,.dr-ctl .dr-nextb:hover:not(:disabled){color:#0f1218}}
+.dr-ctl .dr-play.on{border-color:var(--acc);color:var(--acc)}
+.dr-ctl button span{white-space:nowrap}
+@media (max-width:540px){
+  .dr-ctl{gap:5px}
+  .dr-ctl button{min-width:42px;padding:0 8px}
+  .dr-ctl .dr-play span{display:none}
+  .dr-ctl .dr-nextb{flex:1;max-width:150px}
+  .dr-opt{gap:6px}
+  .dr-opt button{padding:2px 8px;font-size:12.5px}
+  .dr-spd>span{display:none}
+}
+@media (max-width:360px){
+  .dr-ctl button[data-a=first],.dr-ctl button[data-a=last]{display:none}
+  .dr-pos{font-size:12px}
+}
+.dr-pos{margin-left:auto;font:13px var(--mono);color:var(--fg2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dr-bar2{padding:4px 10px 8px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.dr-track{position:relative;padding:6px 0 8px}
+.dr-track input{display:block;width:100%;margin:0;height:28px;accent-color:var(--acc);cursor:pointer}
+.dr-ticks{position:absolute;left:9px;right:9px;bottom:2px;height:6px;pointer-events:none}
+.dr-ticks i{position:absolute;top:0;width:6px;height:6px;margin-left:-3px;border-radius:1px;transform:rotate(45deg);background:var(--note)}
+.dr-ticks i.tq{background:var(--warn)}
+.dr-opt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--fg2)}
+.dr-opt button{min-height:34px;padding:2px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);cursor:pointer;font-size:13px}
+.dr-opt button:hover{border-color:var(--acc);color:var(--acc)}
+.dr-chk,.dr-spd{display:inline-flex;align-items:center;gap:5px;min-height:34px;cursor:pointer;white-space:nowrap}
+.dr-chk input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.dr-spd select{font:inherit;font-size:16px;min-height:32px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+.dr-spd{margin-left:auto}
+
+.dr-main{min-width:0}
+.dr-codew{position:relative;max-height:min(38vh,340px);overflow:auto;-webkit-overflow-scrolling:touch;background:var(--codebg);border-bottom:1px solid var(--line);overscroll-behavior:contain}
+.dr:not(.on) .dr-codew{max-height:none}
+.dr-code{margin:0;padding:8px 0;font:13px/1.62 var(--mono);color:var(--codefg);tab-size:4;-moz-tab-size:4}
+.dr-code code{display:inline-block;min-width:100%;font:inherit;background:none;padding:0}
+.dr-code .ln{display:block;white-space:pre;padding-right:14px;border-left:3px solid transparent}
+.dr-code .no{display:inline-block;width:2.4em;padding-right:.8em;text-align:right;color:var(--mut);-webkit-user-select:none;user-select:none}
+.dr-code .ln.cur{background:var(--acc2);border-left-color:var(--acc)}
+.dr-code .ln.cur .no{color:var(--acc);font-weight:700}
+.dr-code .ln.nx{border-left:3px dashed var(--warn)}
+.dr-code .ln.nx .no{color:var(--warn);font-weight:700}
+.dr-code .ln.nx .no::before{content:"→ "}
+.dr-code .ln.cur.nx .no::before{content:""}
+
+.dr-say{padding:10px 12px;border-bottom:1px solid var(--line);min-height:96px}
+.dr-say p{margin:.35em 0}
+.dr-say code,.dr-sum code,.dr-static code{font-family:var(--mono);font-size:.88em;background:var(--bg3);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.dr-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:4px}
+.dr-hd b{font-size:15px}
+.dr-hd span{font-size:12.5px;color:var(--mut)}
+.dr-line{margin:2px 0 6px;font-size:13px}
+.dr-line code{display:inline-block;max-width:100%;white-space:pre-wrap}
+.dr-nar{color:var(--fg)}
+.dr-note{margin:8px 0;padding:8px 11px;border-left:4px solid var(--note);background:var(--notebg);border-radius:0 8px 8px 0;font-size:14.5px}
+.dr-note.k-decision{border-color:var(--acc);background:var(--acc2)}
+.dr-note.k-invariant{border-color:var(--note);background:var(--notebg)}
+.dr-note.k-prune{border-color:var(--warn);background:var(--warnbg)}
+.dr-note.k-pitfall{border-color:var(--bad);background:var(--badbg)}
+.dr-note.k-insight{border-color:var(--ok);background:var(--okbg)}
+.dr-k{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.7;color:#fff;background:var(--note);vertical-align:1px}
+.dr-k.k-decision{background:var(--acc)}.dr-k.k-prune{background:var(--warn)}.dr-k.k-pitfall{background:var(--bad)}.dr-k.k-insight{background:var(--ok)}
+@media (prefers-color-scheme:dark){.dr-k{color:#0f1218}}
+.dr-ret{margin:6px 0;font-weight:600;color:var(--ok)}
+.dr-chg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;margin-top:6px;font-size:12.5px}
+.dr-chg>span{color:var(--mut);font-weight:600}
+.dr-chg em{color:var(--mut);font-style:normal}
+.dr-say .dr-chg code{background:var(--warnbg);color:var(--fg)}
+.dr-badge{display:inline-block;padding:0 6px;border-radius:5px;background:var(--okbg);color:var(--ok);font-size:11.5px;font-weight:700}
+.dr-badge.call{background:var(--notebg);color:var(--note)}
+.dr-callto{color:var(--note)}
+.dr-fb{margin:6px 0;padding:7px 10px;border-radius:8px;background:var(--bg3);font-weight:600}
+.dr-fb.ok{background:var(--okbg);color:var(--ok)}
+.dr-fb.bad{background:var(--badbg);color:var(--bad)}
+.dr-why{font-weight:400;color:var(--fg);margin-top:3px}
+.dr-ask{margin:6px 0 2px;padding:10px 12px;border:1px dashed var(--warn);border-radius:9px;background:var(--warnbg)}
+.dr-ask p{margin:0 0 8px;font-weight:600}
+.dr-opts{display:flex;flex-wrap:wrap;gap:8px}
+.dr-opts button{min-height:42px;min-width:64px;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-family:var(--mono);font-size:14px}
+.dr-opts button:hover,.dr-opts button:focus-visible{border-color:var(--acc);color:var(--acc)}
+.dr-skip{margin-top:8px;min-height:34px;padding:2px 8px;border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:13px}
+.dr-end{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--okbg)}
+.dr-tosum{margin-left:6px;padding:0;border:0;background:none;color:var(--acc);font-size:inherit;cursor:pointer;text-decoration:underline}
+.dr-tip{font-size:13.5px;color:var(--fg2)}
+.dr-lg{padding:0 4px;border-radius:4px}
+.dr-lg.cur{background:var(--acc2);color:var(--acc)}
+.dr-lg.nx{color:var(--warn);font-weight:700}
+.dr-lg.chg{background:var(--warnbg);color:var(--warn)}
+
+.dr-state{padding:8px 12px 12px;font-size:14px}
+.dr-sh{margin:10px 0 4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--mut)}
+.dr-sh:first-child{margin-top:2px}
+.dr-fr{margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.dr-fr.top{border-color:var(--acc)}
+.dr-fr.enter{box-shadow:0 0 0 2px var(--okbg)}
+.dr-fh,.dr-fr>summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:5px 9px;font-size:12.5px;color:var(--fg2);background:var(--bg2);border-radius:8px 8px 0 0;border-bottom:1px solid var(--line)}
+.dr-fr>summary{cursor:pointer;border-bottom:0;border-radius:8px;min-height:36px}
+.dr-fr[open]>summary{border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
+.dr-fh code,.dr-fr>summary code{font-family:var(--mono);overflow-wrap:anywhere;background:none;padding:0}
+.dr-v{display:grid;grid-template-columns:minmax(3.2em,max-content) minmax(0,1fr);gap:8px;align-items:start;padding:5px 9px;border-top:1px solid var(--line)}
+.dr-fh+.dr-v,.dr-fr>summary+.dr-v,.dr-oh+.dr-v{border-top:0}
+.dr-v.chg{box-shadow:inset 3px 0 0 var(--warn)}
+.dr-v.chg>.dr-vn{color:var(--warn)}
+.dr-v.chg>.dr-vv>.dr-val{background:var(--warnbg);padding:1px 5px;border-radius:4px}
+.dr-v.new{box-shadow:inset 3px 0 0 var(--ok)}
+.dr-v.new>.dr-vn{color:var(--ok)}
+.dr-v.new>.dr-vv>.dr-val{background:var(--okbg);padding:1px 5px;border-radius:4px}
+.dr-vn{font:600 12.5px/1.9 var(--mono);color:var(--fg2);overflow-wrap:anywhere}
+.dr-vv{min-width:0}
+.dr-val{font-family:var(--mono);font-size:12.5px;line-height:1.9;overflow-wrap:anywhere;white-space:pre-wrap;background:none;padding:0}
+.dr-ref{color:var(--note)}
+.dr-none{color:var(--mut);font-size:13px;padding:6px 9px}
+.dr-cls{display:inline-block;font:11px var(--mono);color:var(--mut);margin:0 0 2px}
+.dr-arr{display:flex;flex-wrap:wrap;gap:3px}
+.dr-c{display:inline-flex;flex-direction:column;align-items:center;min-width:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);overflow:hidden}
+.dr-c i{font:10px/1.5 var(--mono);color:var(--mut);font-style:normal;padding:0 3px}
+.dr-c b{font:600 13px/1.45 var(--mono);padding:0 5px 2px;white-space:pre}
+.dr-c u{text-decoration:none;font:700 10.5px/1.45 var(--mono);color:#fff;background:var(--acc);width:100%;text-align:center;padding:0 3px}
+@media (prefers-color-scheme:dark){.dr-c u{color:#0f1218}}
+.dr-c.win{background:var(--acc2);border-color:var(--acc)}
+.dr-c.chg{background:var(--warnbg);border-color:var(--warn)}
+.dr-c.ghost{border-style:dashed;background:none}
+.dr-c.ghost b{color:var(--mut)}
+.str .dr-c{min-width:24px}
+.dr-x{font:11.5px var(--mono);color:var(--acc);margin-top:2px}
+.dr-empty{font:12.5px/1.9 var(--mono);color:var(--mut)}
+.dr-kvs{display:flex;flex-wrap:wrap;gap:4px}
+.dr-kv{display:inline-flex;align-items:baseline;gap:5px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);font:12.5px/1.7 var(--mono);overflow-wrap:anywhere;max-width:100%}
+.dr-kv i{font-style:normal;color:var(--acc);font-weight:600}
+.dr-kv i::after{content:":";color:var(--mut)}
+.set .dr-kv{border-radius:999px}
+.dr-kv.new{background:var(--okbg);border-color:var(--ok)}
+.dr-kv.chg{background:var(--warnbg);border-color:var(--warn)}
+.dr-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.dr-mx{border-collapse:collapse;font:12.5px/1.5 var(--mono);margin:2px 0}
+.dr-mx th{color:var(--mut);font-weight:500;font-size:10.5px;padding:0 4px;text-align:center}
+.dr-mx td{min-width:28px;padding:2px 5px;border:1px solid var(--line);text-align:center;background:var(--bg2);white-space:nowrap}
+.dr-mx td.chg{background:var(--warnbg);border-color:var(--warn);font-weight:700}
+.dr-mx td.cur{box-shadow:inset 0 0 0 2px var(--acc)}
+.dr-obj{border:1px solid var(--line);border-radius:7px;margin:2px 0}
+.dr-obj.chg{border-color:var(--warn)}
+.dr-obj.new{border-color:var(--ok)}
+.dr-olab{margin-left:8px;color:var(--acc);font-weight:700}
+.dr-oh{padding:1px 8px;font:600 11.5px/1.8 var(--mono);color:var(--note);background:var(--bg2);border-radius:7px 7px 0 0;border-bottom:1px solid var(--line)}
+.dr-obj .dr-v{padding:3px 8px}
+.dr-ot{font:12.5px/1.55 var(--mono);min-width:0}
+.dr-oe{margin-top:3px;min-width:0}
+.dr-on{display:block;padding:1px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);overflow-wrap:anywhere}
+.dr-on>i{font-style:normal;font-weight:700;color:var(--acc);margin-right:5px}
+.dr-on>b{font-weight:600;color:var(--note);margin-right:6px}
+.dr-on.ref{color:var(--mut);background:none;border-style:dashed}
+.dr-on.lab{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.dr-on.chg{background:var(--warnbg);border-color:var(--warn)}
+.dr-oa{margin-right:8px;color:var(--fg2)}
+.dr-ok{margin-left:6px;padding-left:8px;border-left:1px dashed var(--mut)}
+.dr-chain{display:flex;align-items:flex-end;gap:2px;padding:2px 0 6px;width:max-content}
+.dr-node{display:inline-flex;flex-direction:column;align-items:center;min-width:42px}
+.dr-node i{font:600 10.5px/1.5 var(--mono);font-style:normal;color:var(--acc);white-space:nowrap;min-height:16px}
+.dr-node b{display:block;min-width:38px;padding:3px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg2);font:600 13px/1.5 var(--mono);text-align:center;white-space:nowrap}
+.dr-node small{font:10px/1.4 var(--mono);color:var(--mut);white-space:nowrap}
+.dr-node.lab b{border-color:var(--acc)}
+.dr-node.chg b{background:var(--warnbg);border-color:var(--warn)}
+.dr-arw{font:14px/1 var(--mono);color:var(--mut);padding:0 1px 22px}
+.dr-null{font:12px/1 var(--mono);color:var(--mut);padding:0 0 25px}
+.dr-null.cyc{color:var(--bad);font-weight:700}
+.dr-tsvg{display:block}
+.dr-tsvg line{stroke:var(--mut);stroke-width:1.4}
+.dr-tsvg circle{fill:var(--bg2);stroke:var(--line);stroke-width:1.5}
+.dr-tsvg text{fill:var(--fg);font:600 12px var(--mono)}
+.dr-tsvg .tl{fill:var(--acc);font-size:10.5px}
+.dr-tsvg .lab circle{stroke:var(--acc);stroke-width:2.5;fill:var(--acc2)}
+.dr-tsvg .path circle{stroke:var(--acc);stroke-dasharray:3 2}
+.dr-tsvg .chg circle{fill:var(--warnbg);stroke:var(--warn)}
+.dr-hsvg{margin-top:4px}
+.dr-hsvg text{font-size:11px}
+
+.dr-static{padding:6px 12px;font-size:14px;border-top:1px solid var(--line)}
+.dr-static ol{padding-left:1.3em;margin:.3em 0}
+.dr-static li{margin:.35em 0}
+.dr-static small{color:var(--mut)}
+.dr.on .dr-static{display:none}
+.dr-sum{padding:10px 14px;border-top:1px solid var(--line);background:var(--okbg);border-radius:0 0 var(--r) var(--r);font-size:14.5px;transition:box-shadow .3s}
+.dr-sum>b{color:var(--ok)}
+.dr-sum ol{margin:.3em 0 0;padding-left:1.3em}
+.dr-sum li{margin:.3em 0}
+.dr-sum.hl{box-shadow:inset 0 0 0 2px var(--ok)}
+
+@media (min-width:860px){
+  .dr.on .dr-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .dr.on .dr-codew{max-height:none;border-bottom:0;border-right:1px solid var(--line)}
+  .dr-side{min-width:0}
+  .dr-codew{max-height:none}
+}
+@media (min-width:860px) and (min-height:500px){
+  .dr.on .dr-codew{max-height:calc(100vh - 124px);position:-webkit-sticky;position:sticky;top:112px;align-self:start}
+}
+@media print{.dr-bar,.dr-bar2{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -361,7 +580,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 <div class="layout doc">
   <aside class="sidebar" aria-label="側欄">
     <div class="side-h">本頁章節</div>
-    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">兩種看待「深度」的方式</a></li><li><a href="#s4">解法一：遞迴（由下而上，核心解法）</a></li><li><a href="#s5">解法二：BFS 逐層計數（核心解法）</a></li><li><a href="#s6">解法三：迭代 DFS 攜帶深度（補充解法）</a></li></ol></li><li><a href="#s7">解法比較</a></li><li><a href="#s8">知識遷移</a></li></ol></nav>
+    <nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">兩種看待「深度」的方式</a></li><li><a href="#s4">解法一：遞迴（由下而上，核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：BFS 逐層計數（核心解法）</a></li><li><a href="#s7">解法三：迭代 DFS 攜帶深度（補充解法）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav>
     <div class="side-h">Trees（15 題）</div>
     <ul class="catlist"><li><a href="0226-invert-binary-tree.html"><span class="n">226</span><span>Invert Binary Tree</span></a></li><li><a href="0104-maximum-depth-of-binary-tree.html" aria-current="page"><span class="n">104</span><span>Maximum Depth of Binary Tree</span></a></li><li><a href="0543-diameter-of-binary-tree.html"><span class="n">543</span><span>Diameter of Binary Tree</span></a></li><li><a href="0110-balanced-binary-tree.html"><span class="n">110</span><span>Balanced Binary Tree</span></a></li><li><a href="0100-same-tree.html"><span class="n">100</span><span>Same Tree</span></a></li><li><a href="0572-subtree-of-another-tree.html"><span class="n">572</span><span>Subtree of Another Tree</span></a></li><li><a href="0235-lowest-common-ancestor-of-a-binary-search-tree.html"><span class="n">235</span><span>Lowest Common Ancestor of a Binary Search Tree</span></a></li><li><a href="0102-binary-tree-level-order-traversal.html"><span class="n">102</span><span>Binary Tree Level Order Traversal</span></a></li><li><a href="0199-binary-tree-right-side-view.html"><span class="n">199</span><span>Binary Tree Right Side View</span></a></li><li><a href="1448-count-good-nodes-in-binary-tree.html"><span class="n">1448</span><span>Count Good Nodes in Binary Tree</span></a></li><li><a href="0098-validate-binary-search-tree.html"><span class="n">98</span><span>Validate Binary Search Tree</span></a></li><li><a href="0230-kth-smallest-element-in-a-bst.html"><span class="n">230</span><span>Kth Smallest Element in a BST</span></a></li><li><a href="0105-construct-binary-tree-from-preorder-and-inorder-traversal.html"><span class="n">105</span><span>Construct Binary Tree from Preorder and Inorder Traversal</span></a></li><li><a href="0124-binary-tree-maximum-path-sum.html"><span class="n">124</span><span>Binary Tree Maximum Path Sum</span></a></li><li><a href="0297-serialize-and-deserialize-binary-tree.html"><span class="n">297</span><span>Serialize and Deserialize Binary Tree</span></a></li></ul>
   </aside>
@@ -379,7 +598,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
       </div>
       <p class="keyidea"><b>關鍵洞察</b>　深度 = 1 + max(左子樹深度, 右子樹深度)，空樹深度 0；也可以用 BFS 數有幾層，或用堆疊攜帶 (節點, 深度) 做迭代 DFS。</p>
     </header>
-    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">兩種看待「深度」的方式</a></li><li><a href="#s4">解法一：遞迴（由下而上，核心解法）</a></li><li><a href="#s5">解法二：BFS 逐層計數（核心解法）</a></li><li><a href="#s6">解法三：迭代 DFS 攜帶深度（補充解法）</a></li></ol></li><li><a href="#s7">解法比較</a></li><li><a href="#s8">知識遷移</a></li></ol></nav></details>
+    <details class="toc-m"><summary>本頁目錄</summary><nav class="toc"><ol><li><a href="#s1">題目本質</a></li><li><a href="#s2">解法探索</a><ol><li><a href="#s3">兩種看待「深度」的方式</a></li><li><a href="#s4">解法一：遞迴（由下而上，核心解法）</a></li><li><a href="#s5">互動 Dry Run</a></li><li><a href="#s6">解法二：BFS 逐層計數（核心解法）</a></li><li><a href="#s7">解法三：迭代 DFS 攜帶深度（補充解法）</a></li></ol></li><li><a href="#s8">解法比較</a></li><li><a href="#s9">知識遷移</a></li></ol></nav></details>
     <article class="prose">
 <h2 id="s1">題目本質</h2>
 <p>回傳二元樹的最大深度：從根到最遠葉節點的路徑上的<strong>節點數</strong>。</p>
@@ -403,7 +622,20 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </code></pre></figure>
 <p><strong>正確性</strong>：對樹高歸納。空樹深度 0；非空樹的最深路徑必經過根，接著進入左或右子樹中較深者。</p>
 <p>時間 O(n)，空間 O(h)。n = 10⁴ 且樹退化為鏈時，遞迴深度 10⁴ 超過 Python 預設上限 1000——LeetCode 有調高上限，但一般環境中迭代版更安全。</p>
-<h3 id="s5">解法二：BFS 逐層計數（核心解法）</h3>
+<h3 id="s5">互動 Dry Run</h3>
+<section class="dr" aria-label="互動 Dry Run">
+<div class="dr-meta"><span class="dr-tag">逐步執行</span><span class="dr-sol">遞迴 O(n)</span><span class="dr-n">27 步・實際執行 Python 追蹤</span></div>
+<div class="dr-in"><span>輸入</span><pre>Solution().maxDepth(build_tree([3, 9, 20, None, None, 15, 7]))</pre></div>
+<div class="dr-bar" hidden></div>
+<div class="dr-main">
+<div class="dr-codew"><pre class="dr-code"><code class="hl"><span class="ln" data-l="1"><span class="no" aria-hidden="true">1</span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span></span><span class="ln" data-l="2"><span class="no" aria-hidden="true">2</span>    <span class="k">def</span><span class="w"> </span><span class="nf">maxDepth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span></span><span class="ln" data-l="3"><span class="no" aria-hidden="true">3</span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">root</span><span class="p">:</span></span><span class="ln" data-l="4"><span class="no" aria-hidden="true">4</span>            <span class="k">return</span> <span class="mi">0</span></span><span class="ln" data-l="5"><span class="no" aria-hidden="true">5</span>        <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">maxDepth</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">maxDepth</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">))</span></span></code></pre></div>
+<div class="dr-side" hidden><div class="dr-say" aria-live="polite"></div><div class="dr-state"></div></div>
+</div>
+<div class="dr-static"><p>需要 JavaScript 才能逐步播放；以下是執行過程中的關鍵步驟（共 27 步，輸出 <code>3</code>）。</p><ol><li><span class="dr-k k-invariant">不變量</span> <small>步驟 9・第 5 行</small> 葉子 9：左右都是空樹（0），深度 1 + 0 = 1。</li><li><span class="dr-k k-decision">決策</span> <small>步驟 27・第 5 行</small> 根節點：1 + max(左 1, 右 2) = 3。資訊由下而上匯總，每個節點只依賴子節點的答案。</li></ol></div>
+<div class="dr-sum"><b>本題關鍵洞察</b><ol><li>由下而上的遞迴：每個節點的答案只由子節點的答案組成，<code>depth(node) = 1 + max(depth(left), depth(right))</code>。</li><li>空節點回傳 0 是讓公式在葉子也成立的基底。</li><li>時間 O(n)；BFS 逐層計數也能做到，且不受遞迴深度限制。</li></ol></div>
+<script type="application/json" class="dr-data">{"pool":[{"R":1},[1,"maxDepth",["root"],[["root",0]]],{"c":"TreeNode","a":[["val",3],["left",{"R":2}],["right",{"R":3}]]},{"c":"TreeNode","a":[["val",9],["left",null],["right",null]]},{"c":"TreeNode","a":[["val",20],["left",{"R":4}],["right",{"R":5}]]},{"c":"TreeNode","a":[["val",15],["left",null],["right",null]]},{"c":"TreeNode","a":[["val",7],["left",null],["right",null]]},{"R":2},[2,"maxDepth",["root"],[["root",7]]],null,[3,"maxDepth",["root"],[["root",9]]],0,[4,"maxDepth",["root"],[["root",9]]],1,{"R":3},[5,"maxDepth",["root"],[["root",14]]],{"R":4},[6,"maxDepth",["root"],[["root",16]]],[7,"maxDepth",["root"],[["root",9]]],[8,"maxDepth",["root"],[["root",9]]],{"R":5},[9,"maxDepth",["root"],[["root",20]]],[10,"maxDepth",["root"],[["root",9]]],[11,"maxDepth",["root"],[["root",9]]],2,3],"steps":[{"l":3,"k":1,"d":1,"s":[1],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"n":[["","進入節點 3。"]]},{"l":5,"k":1,"d":1,"s":[1,8],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"call"},{"l":3,"k":2,"d":2,"s":[1,8],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"n":[["","進入節點 9。"]]},{"l":5,"k":2,"d":2,"s":[1,8,10],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"call"},{"l":3,"k":3,"d":3,"s":[1,8,10],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]]},{"l":4,"k":3,"d":3,"s":[1,8,10],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"r":11,"n":[["","空樹深度為 0。"]]},{"l":3,"k":4,"d":3,"s":[1,8,12],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]]},{"l":4,"k":4,"d":3,"s":[1,8,12],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"r":11,"n":[["","空樹深度為 0。"]]},{"l":5,"k":2,"d":2,"s":[1,8],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"ret","r":13,"n":[["","節點 9：深度 = 1 + max(左深度, 右深度) = 1。"],["invariant","葉子 9：左右都是空樹（0），深度 1 + 0 = 1。"]]},{"l":3,"k":5,"d":2,"s":[1,15],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"n":[["","進入節點 20。"]]},{"l":5,"k":5,"d":2,"s":[1,15,17],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"call"},{"l":3,"k":6,"d":3,"s":[1,15,17],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"n":[["","進入節點 15。"]]},{"l":5,"k":6,"d":3,"s":[1,15,17,18],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"call"},{"l":3,"k":7,"d":4,"s":[1,15,17,18],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]]},{"l":4,"k":7,"d":4,"s":[1,15,17,18],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"r":11,"n":[["","空樹深度為 0。"]]},{"l":3,"k":8,"d":4,"s":[1,15,17,19],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]]},{"l":4,"k":8,"d":4,"s":[1,15,17,19],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"r":11,"n":[["","空樹深度為 0。"]]},{"l":5,"k":6,"d":3,"s":[1,15,17],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"ret","r":13,"n":[["","節點 15：深度 = 1 + max(左深度, 右深度) = 1。"]]},{"l":3,"k":9,"d":3,"s":[1,15,21],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"n":[["","進入節點 7。"]]},{"l":5,"k":9,"d":3,"s":[1,15,21,22],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"call"},{"l":3,"k":10,"d":4,"s":[1,15,21,22],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]]},{"l":4,"k":10,"d":4,"s":[1,15,21,22],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"r":11,"n":[["","空樹深度為 0。"]]},{"l":3,"k":11,"d":4,"s":[1,15,21,23],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]]},{"l":4,"k":11,"d":4,"s":[1,15,21,23],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"r":11,"n":[["","空樹深度為 0。"]]},{"l":5,"k":9,"d":3,"s":[1,15,21],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"ret","r":13,"n":[["","節點 7：深度 = 1 + max(左深度, 右深度) = 1。"]]},{"l":5,"k":5,"d":2,"s":[1,15],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"ret","r":24,"n":[["","節點 20：深度 = 1 + max(左深度, 右深度) = 2。"]],"q":{"q":"節點 20 的兩個子節點 15、7 都是葉子（深度 1）。節點 20 會回傳多少？","o":["1","2","3"],"a":1,"w":"1 + max(1, 1) = 2。"}},{"l":5,"k":1,"d":1,"s":[1],"h":[[1,2],[2,3],[3,4],[4,5],[5,6]],"e":"ret","r":25,"n":[["","節點 3：深度 = 1 + max(左深度, 右深度) = 3。"],["decision","根節點：1 + max(左 1, 右 2) = 3。資訊由下而上匯總，每個節點只依賴子節點的答案。"]]}],"result":"3","view":{},"kinds":{"decision":"決策","invariant":"不變量","prune":"剪枝","pitfall":"易錯","insight":"關鍵"},"intro":"深度 = 1 + 兩棵子樹深度的較大者。答案從葉子往上「回傳」：看每個呼叫回傳的數字如何層層累加。"}</script>
+</section>
+<h3 id="s6">解法二：BFS 逐層計數（核心解法）</h3>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">BFS 層數</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">maxDepth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">root</span><span class="p">:</span>
@@ -420,7 +652,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">depth</span>
 </code></pre></figure>
 <p><code>for _ in range(len(q))</code> 先固定本層的節點數，是「<strong>分層 BFS</strong>」的標準寫法，<a href="0102-binary-tree-level-order-traversal.html">102. Binary Tree Level Order Traversal</a> 會反覆使用。</p>
-<h3 id="s6">解法三：迭代 DFS 攜帶深度（補充解法）</h3>
+<h3 id="s7">解法三：迭代 DFS 攜帶深度（補充解法）</h3>
 <figure class="code"><div class="cap"><span class="lang">python</span><span class="t">堆疊 (node, depth)</span><span class="ok" title="已通過本地測資">✓ 已測試</span><button class="copy" type="button" hidden>複製</button></div><pre><code class="hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">maxDepth</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="n">stack</span> <span class="o">=</span> <span class="p">[(</span><span class="n">root</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span> <span class="k">if</span> <span class="n">root</span> <span class="k">else</span> <span class="p">[]</span>
@@ -434,7 +666,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         <span class="k">return</span> <span class="n">best</span>
 </code></pre></figure>
 <p>由上而下傳遞狀態：每個節點的「深度」由父節點給定。</p>
-<h2 id="s7">解法比較</h2>
+<h2 id="s8">解法比較</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -465,7 +697,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
 </tr>
 </tbody>
 </table></div>
-<h2 id="s8">知識遷移</h2>
+<h2 id="s9">知識遷移</h2>
 <ul>
 <li><strong>由下而上</strong>：<a href="0543-diameter-of-binary-tree.html">543. Diameter of Binary Tree</a>（直徑在每個節點用左右深度合成）、<a href="0110-balanced-binary-tree.html">110. Balanced Binary Tree</a>（平衡判斷）、<a href="0124-binary-tree-maximum-path-sum.html">124. Binary Tree Maximum Path Sum</a>（最大路徑和）。</li>
 <li><strong>由上而下攜帶狀態</strong>：<a href="1448-count-good-nodes-in-binary-tree.html">1448. Count Good Nodes in Binary Tree</a>（攜帶路徑上的最大值）、<a href="0098-validate-binary-search-tree.html">98. Validate Binary Search Tree</a>（攜帶合法範圍）。</li>
@@ -474,7 +706,7 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
     </article>
     <nav class="pager" aria-label="題目導覽"><a class="pv" href="0226-invert-binary-tree.html"><small>上一題</small>226. Invert Binary Tree</a><a class="nx" href="0543-diameter-of-binary-tree.html"><small>下一題</small>543. Diameter of Binary Tree</a></nav>
     <details class="catm"><summary>Trees 全部題目</summary><ul class="catlist"><li><a href="0226-invert-binary-tree.html"><span class="n">226</span><span>Invert Binary Tree</span></a></li><li><a href="0104-maximum-depth-of-binary-tree.html" aria-current="page"><span class="n">104</span><span>Maximum Depth of Binary Tree</span></a></li><li><a href="0543-diameter-of-binary-tree.html"><span class="n">543</span><span>Diameter of Binary Tree</span></a></li><li><a href="0110-balanced-binary-tree.html"><span class="n">110</span><span>Balanced Binary Tree</span></a></li><li><a href="0100-same-tree.html"><span class="n">100</span><span>Same Tree</span></a></li><li><a href="0572-subtree-of-another-tree.html"><span class="n">572</span><span>Subtree of Another Tree</span></a></li><li><a href="0235-lowest-common-ancestor-of-a-binary-search-tree.html"><span class="n">235</span><span>Lowest Common Ancestor of a Binary Search Tree</span></a></li><li><a href="0102-binary-tree-level-order-traversal.html"><span class="n">102</span><span>Binary Tree Level Order Traversal</span></a></li><li><a href="0199-binary-tree-right-side-view.html"><span class="n">199</span><span>Binary Tree Right Side View</span></a></li><li><a href="1448-count-good-nodes-in-binary-tree.html"><span class="n">1448</span><span>Count Good Nodes in Binary Tree</span></a></li><li><a href="0098-validate-binary-search-tree.html"><span class="n">98</span><span>Validate Binary Search Tree</span></a></li><li><a href="0230-kth-smallest-element-in-a-bst.html"><span class="n">230</span><span>Kth Smallest Element in a BST</span></a></li><li><a href="0105-construct-binary-tree-from-preorder-and-inorder-traversal.html"><span class="n">105</span><span>Construct Binary Tree from Preorder and Inorder Traversal</span></a></li><li><a href="0124-binary-tree-maximum-path-sum.html"><span class="n">124</span><span>Binary Tree Maximum Path Sum</span></a></li><li><a href="0297-serialize-and-deserialize-binary-tree.html"><span class="n">297</span><span>Serialize and Deserialize Binary Tree</span></a></li></ul></details>
-    <p class="foot">NeetCode 150 演算法知識庫 · Python 3 · 程式碼皆已通過本地測資驗證 · 生成於 2026-12-09</p>
+    <p class="foot">NeetCode 150 演算法知識庫 · Python 3 · 程式碼皆已通過本地測資驗證 · 生成於 2026-12-10</p>
   </main>
 </div>
 <script>
@@ -572,6 +804,757 @@ a.pcard:hover{border-color:var(--acc);text-decoration:none}
         cats[c].style.display = vis ? "" : "none";
       }
     });
+  }
+})();
+
+/* 互動 Dry Run 播放器：資料由建置時以 sys.settrace 實際執行 Python 解法產生，這裡只負責呈現。
+   步驟 k = 「剛執行完第 L 行」；狀態為執行該行之後的所有呼叫框、變數與物件。 */
+(function () {
+  "use strict";
+  var d = document;
+  var secs = d.querySelectorAll("section.dr");
+  if (!secs.length || !window.JSON) return;
+
+  var ICON = {
+    first: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>',
+    prev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 2v12L3 8z"/></svg>',
+    next: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l9-6z"/></svg>',
+    last: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg>',
+    play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l9-6z"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>'
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;";
+    });
+  }
+  function md(s) {
+    return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  }
+  function J(v) { return JSON.stringify(v); }
+  function isObj(v) { return v !== null && typeof v === "object"; }
+  function isScalar(v) { return !isObj(v) || v.r !== undefined; }
+  function isRef(v) { return isObj(v) && v.R !== undefined; }
+  function seq(v) { return isObj(v) ? (v.L || v.T || null) : null; }
+
+  for (var i = 0; i < secs.length; i++) {
+    try { init(secs[i]); } catch (e) { if (window.console) console.warn("dry run", e); }
+  }
+
+  function init(sec) {
+    var data = JSON.parse(sec.querySelector(".dr-data").textContent);
+    var P = data.pool, S = data.steps, N = S.length, V = data.view || {}, KIND = data.kinds;
+    var bar = sec.querySelector(".dr-bar"), side = sec.querySelector(".dr-side");
+    var sayEl = sec.querySelector(".dr-say"), stEl = sec.querySelector(".dr-state");
+    var codeW = sec.querySelector(".dr-codew"), sum = sec.querySelector(".dr-sum");
+    var lineEls = {}, ls = sec.querySelectorAll(".dr-code .ln");
+    for (var a = 0; a < ls.length; a++) lineEls[ls[a].getAttribute("data-l")] = ls[a];
+    function lineText(l) {
+      var el = lineEls[l]; if (!el) return "";
+      return el.textContent.replace(/^\d+/, "").replace(/\s+#[^'"]*$/, "").trim();
+    }
+
+    var keySteps = [];
+    for (var k = 0; k < N; k++) {
+      var nn = S[k].n || [], hasKey = false;
+      for (var q = 0; q < nn.length; q++) if (nn[q][0]) hasKey = true;
+      if (hasKey || S[k].q) keySteps.push(k + 1);
+    }
+
+    sec.classList.add("on");
+    bar.hidden = false; side.hidden = false;
+    bar.innerHTML =
+      '<div class="dr-ctl">' +
+      '<button type="button" data-a="first" title="回到開頭（Home）" aria-label="回到開頭">' + ICON.first + '</button>' +
+      '<button type="button" data-a="prev" title="上一步（←）" aria-label="上一步">' + ICON.prev + '</button>' +
+      '<button type="button" data-a="play" class="dr-play" title="自動播放（空白鍵）" aria-label="自動播放">' + ICON.play + '<span>播放</span></button>' +
+      '<button type="button" data-a="next" class="dr-nextb" title="下一步（→）" aria-label="下一步"><span>下一步</span>' + ICON.next + '</button>' +
+      '<button type="button" data-a="last" title="跳到結尾（End）" aria-label="跳到結尾">' + ICON.last + '</button>' +
+      '<span class="dr-pos" aria-live="off"></span></div>';
+    var bar2 = d.createElement("div");
+    bar2.className = "dr-bar2";
+    var ticks = "";
+    for (var t = 0; t < keySteps.length; t++) {
+      ticks += '<i class="' + (S[keySteps[t] - 1].q ? "tq" : "tk") + '" style="left:' + (N > 1 ? (keySteps[t] - 1) / (N - 1) * 100 : 0).toFixed(2) + '%"></i>';
+    }
+    bar2.innerHTML =
+      '<div class="dr-track"><input type="range" min="0" max="' + N + '" value="0" step="1" aria-label="跳到第幾步"><div class="dr-ticks" aria-hidden="true">' + ticks + '</div></div>' +
+      '<div class="dr-opt">' +
+      '<button type="button" data-a="pk" title="上一個關鍵步驟（決策、不變量、剪枝、易錯、預測）">‹ ◆ 關鍵步</button>' +
+      '<button type="button" data-a="nk" title="下一個關鍵步驟（決策、不變量、剪枝、易錯、預測）">關鍵步 ◆ ›</button>' +
+      '<label class="dr-chk" title="前進到預測步驟時先作答"><input type="checkbox" class="dr-pred" checked> 預測</label>' +
+      '<label class="dr-spd"><span>速度</span><select aria-label="播放速度"><option value="1700">0.5×</option><option value="950" selected>1×</option><option value="480">2×</option><option value="220">4×</option></select></label>' +
+      '</div>';
+    bar.parentNode.insertBefore(bar2, bar.nextSibling);
+    var range = bar2.querySelector("input[type=range]"), pred = bar2.querySelector(".dr-pred");
+    var speed = bar2.querySelector("select"), posEl = bar.querySelector(".dr-pos");
+    var playBtn = bar.querySelector(".dr-play");
+
+    var pos = 0, asking = 0, answers = {}, timer = null, openF = {};
+
+    /* ---------- 狀態解碼 ---------- */
+    function frames(st) {
+      var out = [];
+      for (var i = 0; i < st.s.length; i++) {
+        var f = P[st.s[i]], vars = {}, order = [];
+        for (var j = 0; j < f[3].length; j++) { vars[f[3][j][0]] = P[f[3][j][1]]; order.push(f[3][j][0]); }
+        out.push({ fid: f[0], name: f[1], args: f[2], vars: vars, order: order, raw: f[3] });
+      }
+      return out;
+    }
+    function heapOf(st) {
+      var h = {};
+      if (st) for (var i = 0; i < st.h.length; i++) h[st.h[i][0]] = { e: P[st.h[i][1]], id: st.h[i][1] };
+      return h;
+    }
+    function kindOf(e) {
+      var names = {};
+      for (var i = 0; i < e.a.length; i++) names[e.a[i][0]] = 1;
+      if ("left" in names && "right" in names && "val" in names) return "tree";
+      if ("next" in names) return "ln";
+      return "obj";
+    }
+    function attr(e, n) {
+      for (var i = 0; i < e.a.length; i++) if (e.a[i][0] === n) return e.a[i][1];
+      return undefined;
+    }
+
+    /* ---------- Python 風格的字串表示 ---------- */
+    var H = {};
+    function pyStr(s) {
+      var q = s.indexOf("'") >= 0 && s.indexOf('"') < 0 ? '"' : "'";
+      return q + s.replace(/\\/g, "\\\\").replace(new RegExp(q, "g"), "\\" + q).replace(/\n/g, "\\n") + q;
+    }
+    function refLabel(n) {
+      var o = H[n]; if (!o) return "#" + n;
+      var e = o.e, v = attr(e, "val"), kk = attr(e, "key");
+      var lab = e.c + "#" + n;
+      if (kk !== undefined && isScalar(kk)) lab += "(" + repr(kk, 12) + (v !== undefined && isScalar(v) ? ":" + repr(v, 12) : "") + ")";
+      else if (v !== undefined && isScalar(v)) lab += "(" + repr(v, 12) + ")";
+      return lab;
+    }
+    function repr(v, max) {
+      var s = repr0(v);
+      return max && s.length > max ? s.slice(0, max - 1) + "…" : s;
+    }
+    function repr0(v) {
+      if (v === undefined) return "?";
+      if (v === null) return "None";
+      if (v === true) return "True";
+      if (v === false) return "False";
+      if (typeof v === "number") return String(v);
+      if (typeof v === "string") return pyStr(v);
+      if (v.r !== undefined) return v.r;
+      if (v.R !== undefined) return refLabel(v.R);
+      var parts = [], i;
+      if (v.L) {
+        for (i = 0; i < v.L.length; i++) parts.push(repr0(v.L[i]));
+        return v.c ? v.c + "([" + parts.join(", ") + "])" : "[" + parts.join(", ") + "]";
+      }
+      if (v.T) {
+        for (i = 0; i < v.T.length; i++) parts.push(repr0(v.T[i]));
+        return "(" + parts.join(", ") + (v.T.length === 1 ? ",)" : ")");
+      }
+      if (v.S) {
+        for (i = 0; i < v.S.length; i++) parts.push(repr0(v.S[i]));
+        if (!parts.length) return v.c ? v.c + "()" : "set()";
+        return v.c ? v.c + "({" + parts.join(", ") + "})" : "{" + parts.join(", ") + "}";
+      }
+      if (v.D) {
+        for (i = 0; i < v.D.length; i++) parts.push(repr0(v.D[i][0]) + ": " + repr0(v.D[i][1]));
+        var body = "{" + parts.join(", ") + "}";
+        return v.c ? v.c + "(" + body + ")" : body;
+      }
+      return "?";
+    }
+
+    /* ---------- 變更描述 ---------- */
+    function diff(name, a, b, out) {
+      if (out.length > 7) return;
+      if (J(a) === J(b)) return;
+      if (a === undefined) { out.push(name + " = " + repr(b, 60)); return; }
+      var sa = seq(a), sb = seq(b), i;
+      if (sa && sb && (a.c || "") === (b.c || "")) {
+        var eq = function (x, y, n) { for (var t = 0; t < n; t++) if (J(x[t]) !== J(y[t])) return false; return true; };
+        if (sb.length === sa.length + 1 && eq(sa, sb, sa.length)) { out.push(name + " 尾端加入 " + repr(sb[sb.length - 1], 40)); return; }
+        if (sb.length === sa.length - 1 && eq(sa, sb, sb.length)) { out.push(name + " 移除尾端 " + repr(sa[sa.length - 1], 40)); return; }
+        if (sb.length === sa.length - 1 && eq(sa.slice(1), sb, sb.length)) { out.push(name + " 移除開頭 " + repr(sa[0], 40)); return; }
+        if (sb.length === sa.length + 1 && eq(sa, sb.slice(1), sa.length)) { out.push(name + " 開頭加入 " + repr(sb[0], 40)); return; }
+        if (sa.length === sb.length) {
+          for (i = 0; i < sa.length; i++) diff(name + "[" + i + "]", sa[i], sb[i], out);
+          return;
+        }
+      }
+      if (isObj(a) && isObj(b) && a.D && b.D) {
+        var ma = {}, mb = {};
+        for (i = 0; i < a.D.length; i++) ma[J(a.D[i][0])] = a.D[i];
+        for (i = 0; i < b.D.length; i++) mb[J(b.D[i][0])] = b.D[i];
+        for (i = 0; i < b.D.length; i++) {
+          var key = J(b.D[i][0]);
+          if (!(key in ma)) out.push(name + "[" + repr(b.D[i][0], 20) + "] = " + repr(b.D[i][1], 40));
+          else diff(name + "[" + repr(b.D[i][0], 20) + "]", ma[key][1], b.D[i][1], out);
+        }
+        for (i = 0; i < a.D.length; i++) if (!(J(a.D[i][0]) in mb)) out.push("刪除 " + name + "[" + repr(a.D[i][0], 20) + "]");
+        return;
+      }
+      if (isObj(a) && isObj(b) && a.S && b.S) {
+        var sa2 = {}, sb2 = {};
+        for (i = 0; i < a.S.length; i++) sa2[J(a.S[i])] = 1;
+        for (i = 0; i < b.S.length; i++) sb2[J(b.S[i])] = 1;
+        for (i = 0; i < b.S.length; i++) if (!sa2[J(b.S[i])]) out.push(name + " 加入 " + repr(b.S[i], 30));
+        for (i = 0; i < a.S.length; i++) if (!sb2[J(a.S[i])]) out.push(name + " 移除 " + repr(a.S[i], 30));
+        return;
+      }
+      out.push(name + "：" + repr(a, 40) + " → " + repr(b, 60));
+    }
+
+    /* ---------- 值的呈現 ---------- */
+    function frameVal(fr, name) {
+      return fr && fr.vars.hasOwnProperty(name) ? fr.vars[name] : undefined;
+    }
+    function lookup(ctx, name) {
+      var v = frameVal(ctx.top, name);
+      if (v === undefined) v = frameVal(ctx.fr, name);
+      if (v === undefined && ctx.all) for (var i = ctx.all.length - 1; i >= 0 && v === undefined; i--) v = frameVal(ctx.all[i], name);
+      return v;
+    }
+    function cellsHTML(name, arr, prev, ctx, isStr) {
+      var cfg = V[name] || {}, ptr = cfg.ptr || [], marks = {}, extra = [], i, n = arr.length;
+      for (i = 0; i < ptr.length; i++) {
+        var pv = lookup(ctx, ptr[i]);
+        if (typeof pv !== "number") continue;
+        if (pv >= 0 && pv <= n) (marks[pv] = marks[pv] || []).push(ptr[i]);
+        else extra.push(ptr[i] + "=" + pv);
+      }
+      var w = cfg.win, lo = null, hi = null;
+      if (w) {
+        lo = lookup(ctx, w[0]); hi = lookup(ctx, w[1]);
+        if (typeof lo !== "number" || typeof hi !== "number") lo = hi = null;
+      }
+      var ps = prev === undefined ? null : (isStr ? (typeof prev === "string" ? prev.split("") : null) : seq(prev));
+      var h = '<div class="dr-arr' + (isStr ? " str" : "") + '">';
+      var cnt = marks[n] ? n + 1 : n;
+      for (i = 0; i < cnt; i++) {
+        var cls = "dr-c";
+        if (i >= n) cls += " ghost";
+        else if (ps && (i >= ps.length || J(ps[i]) !== J(arr[i]))) cls += " chg";
+        if (lo !== null && i >= lo && i <= hi && i < n) cls += " win";
+        if (marks[i]) cls += " ptr";
+        var val = i < n ? (isStr ? esc(arr[i]) : esc(repr(arr[i], isObj(arr[i]) && arr[i].T ? 26 : 14))) : "∅";
+        h += '<span class="' + cls + '"><i>' + i + '</i><b>' + val + '</b>' + (marks[i] ? '<u>' + esc(marks[i].join(" ")) + '</u>' : "") + '</span>';
+      }
+      if (!n && !marks[0]) h += '<span class="dr-empty">' + (isStr ? "''" : "[]") + '</span>';
+      h += "</div>";
+      if (extra.length) h += '<div class="dr-x">' + esc(extra.join("　")) + "</div>";
+      return h;
+    }
+    function matrixHTML(name, rows, prev, ctx) {
+      var cfg = V[name] || {}, cells = cfg.cell || [], hl = {}, i, j;
+      if (cells.length && typeof cells[0] === "string") cells = [cells];
+      for (i = 0; i < cells.length; i++) {
+        var r = lookup(ctx, cells[i][0]), c = lookup(ctx, cells[i][1]);
+        if (typeof r === "number" && typeof c === "number") hl[r + "," + c] = (cells[i][2] || cells[i][0] + "," + cells[i][1]);
+      }
+      var pr = seq(prev), width = 0;
+      for (i = 0; i < rows.length; i++) width = Math.max(width, seq(rows[i]).length);
+      var h = '<div class="dr-scroll"><table class="dr-mx"><tr><th></th>';
+      for (j = 0; j < width; j++) h += "<th>" + j + "</th>";
+      h += "</tr>";
+      for (i = 0; i < rows.length; i++) {
+        var row = seq(rows[i]), prow = pr && pr[i] ? seq(pr[i]) : null;
+        h += "<tr><th>" + i + "</th>";
+        for (j = 0; j < width; j++) {
+          var cls = [];
+          if (j >= row.length) { h += "<td></td>"; continue; }
+          if (prow && (j >= prow.length || J(prow[j]) !== J(row[j]))) cls.push("chg");
+          if (hl[i + "," + j]) cls.push("cur");
+          h += '<td' + (cls.length ? ' class="' + cls.join(" ") + '"' : "") + (hl[i + "," + j] ? ' title="' + esc(hl[i + "," + j]) + '"' : "") + ">" + esc(repr(row[j], 10)) + "</td>";
+        }
+        h += "</tr>";
+      }
+      return h + "</table></div>";
+    }
+    function dictHTML(v, prev) {
+      var pm = {}, i, h = '<div class="dr-kvs">';
+      if (prev && prev.D) for (i = 0; i < prev.D.length; i++) pm[J(prev.D[i][0])] = J(prev.D[i][1]);
+      if (v.c) h += '<span class="dr-cls">' + esc(v.c) + "</span>";
+      for (i = 0; i < v.D.length; i++) {
+        var key = J(v.D[i][0]), cls = "dr-kv";
+        if (prev && prev.D) { if (!(key in pm)) cls += " new"; else if (pm[key] !== J(v.D[i][1])) cls += " chg"; }
+        h += '<span class="' + cls + '"><i>' + esc(repr(v.D[i][0], 24)) + "</i>" + esc(repr(v.D[i][1], 60)) + "</span>";
+      }
+      if (!v.D.length) h += '<span class="dr-empty">{}</span>';
+      return h + "</div>";
+    }
+    function setHTML(v, prev) {
+      var pm = {}, i, h = '<div class="dr-kvs set">';
+      if (prev && prev.S) for (i = 0; i < prev.S.length; i++) pm[J(prev.S[i])] = 1;
+      for (i = 0; i < v.S.length; i++) {
+        h += '<span class="dr-kv' + (prev && prev.S && !pm[J(v.S[i])] ? " new" : "") + '">' + esc(repr(v.S[i], 40)) + "</span>";
+      }
+      if (!v.S.length) h += '<span class="dr-empty">set()</span>';
+      return h + "</div>";
+    }
+    var G = { inc: {}, reach: {}, done: {}, lab: {} };
+    function refsIn(v, out) {
+      if (!isObj(v)) return;
+      if (v.R !== undefined) { out.push(v.R); return; }
+      var s = v.L || v.T || v.S, i;
+      if (s) for (i = 0; i < s.length; i++) refsIn(s[i], out);
+      if (v.D) for (i = 0; i < v.D.length; i++) { refsIn(v.D[i][0], out); refsIn(v.D[i][1], out); }
+    }
+    function prepObjs(fs) {
+      G = { inc: {}, reach: {}, done: {}, lab: labelsFor(fs) };
+      var n, i, out;
+      for (n in H) { out = []; for (i = 0; i < H[n].e.a.length; i++) refsIn(H[n].e.a[i][1], out); for (i = 0; i < out.length; i++) if (+out[i] !== +n) G.inc[out[i]] = 1; }
+      var stack = [];
+      for (n in H) if (!G.inc[n]) stack.push(+n);
+      while (stack.length) {
+        var x = stack.pop();
+        if (G.reach[x] || !H[x]) continue;
+        G.reach[x] = 1; out = [];
+        for (i = 0; i < H[x].e.a.length; i++) refsIn(H[x].e.a[i][1], out);
+        for (i = 0; i < out.length; i++) stack.push(out[i]);
+      }
+    }
+    /* 物件：self 以「屬性列」呈現；其餘物件（Trie 節點、圖節點等）以縮排樹呈現，深層巢狀也不會撐破版面 */
+    function objHTML(n, prevH, ctx) {
+      var o = H[n];
+      if (!o) return "<code>#" + n + "</code>";
+      G.done[n] = 1;
+      var e = o.e, po = prevH && prevH[n] ? prevH[n].e : null;
+      var h = '<div class="dr-obj' + (po && prevH[n].id !== o.id ? " chg" : "") + '"><div class="dr-oh">' + esc(e.c + "#" + n) + "</div>";
+      for (var i = 0; i < e.a.length; i++) {
+        var nm = e.a[i][0], val = e.a[i][1], pv = po ? attr(po, nm) : undefined;
+        h += '<div class="dr-v' + (po && J(pv) !== J(val) ? " chg" : "") + '"><span class="dr-vn">' + esc(nm) + "</span><div class=\"dr-vv\">" + objVal(val, pv, prevH, "self." + nm, ctx) + "</div></div>";
+      }
+      return h + "</div>";
+    }
+    function isObjRef(v) { return isRef(v) && H[v.R] && kindOf(H[v.R].e) === "obj"; }
+    function edgesOf(v) {
+      var out = [], i;
+      if (isObjRef(v)) return [["", v.R]];
+      if (isObj(v) && v.D && v.D.length) {
+        for (i = 0; i < v.D.length; i++) { if (!isObjRef(v.D[i][1])) return null; out.push([repr(v.D[i][0], 16), v.D[i][1].R]); }
+        return out;
+      }
+      var s = seq(v);
+      if (s && s.length) {
+        for (i = 0; i < s.length; i++) { if (!isObjRef(s[i])) return null; out.push(["[" + i + "]", s[i].R]); }
+        return out;
+      }
+      return null;
+    }
+    function otree(n, edge, prevH, depth) {
+      var o = H[n];
+      if (!o) return "";
+      if (G.done[n] || depth > 12) return '<div class="dr-oe"><div class="dr-on ref">' + (edge ? "<i>" + esc(edge) + " →</i>" : "") + "↺ " + esc(refLabel(n)) + "</div></div>";
+      G.done[n] = 1;
+      var e = o.e, ch = prevH && (!prevH[n] || prevH[n].id !== o.id), lb = labHTML(G.lab, n), sc = [], kids = "";
+      for (var i = 0; i < e.a.length; i++) {
+        var nm = e.a[i][0], val = e.a[i][1], ed = edgesOf(val);
+        if (ed) {
+          for (var k = 0; k < ed.length; k++) kids += otree(ed[k][1], ed[k][0] || nm, prevH, depth + 1);
+        } else if (isObj(val) && val.D && !val.D.length && /child|next|neigh|adj/.test(nm)) {
+          continue;
+        } else sc.push('<span class="dr-oa">' + esc(nm) + "=" + esc(repr(val, 60)) + "</span>");
+      }
+      return '<div class="dr-oe"><div class="dr-on' + (ch ? " chg" : "") + (lb ? " lab" : "") + '">' + (edge ? "<i>" + esc(edge) + " →</i>" : "") +
+        "<b>" + esc(e.c + "#" + n) + "</b>" + sc.join("") + (lb ? '<span class="dr-olab">← ' + lb + "</span>" : "") + "</div>" +
+        (kids ? '<div class="dr-ok">' + kids + "</div>" : "") + "</div>";
+    }
+    function objVal(val, pv, prevH, name, ctx) {
+      var ed = edgesOf(val);
+      if (ed) {
+        var h = '<div class="dr-ot">';
+        for (var i = 0; i < ed.length; i++) h += otree(ed[i][1], ed[i][0], prevH, 0);
+        return h + "</div>";
+      }
+      return valHTML(name || "", val, pv, ctx || null);
+    }
+    function heapSVG(arr, prev) {
+      var n = arr.length;
+      if (!n) return "";
+      var lv = Math.floor(Math.log(n) / Math.LN2) + 1, W = Math.max(Math.pow(2, lv - 1) * 46, 60), HH = 46, i;
+      var ps = prev ? seq(prev) : null;
+      function xy(k) { var L = Math.floor(Math.log(k + 1) / Math.LN2), p = k - (Math.pow(2, L) - 1); return [(p + 0.5) * W / Math.pow(2, L), 18 + L * HH]; }
+      var s = '<div class="dr-scroll"><svg class="dr-tsvg dr-hsvg" width="' + W + '" height="' + (lv * HH) + '" viewBox="0 0 ' + W + " " + (lv * HH) + '" role="img" aria-label="堆積的樹狀結構">';
+      for (i = 1; i < n; i++) { var a = xy(i), b = xy((i - 1) >> 1); s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>'; }
+      for (i = 0; i < n; i++) {
+        var c = xy(i), ch = ps && (i >= ps.length || J(ps[i]) !== J(arr[i]));
+        s += '<g class="tn' + (i === 0 ? " lab" : "") + (ch ? " chg" : "") + '"><circle cx="' + c[0] + '" cy="' + c[1] + '" r="15"/><text x="' + c[0] + '" y="' + (c[1] + 4) + '" text-anchor="middle">' + esc(repr(arr[i], 7)) + "</text></g>";
+      }
+      return s + "</svg></div>";
+    }
+    function valHTML(name, v, prev, ctx) {
+      var s = seq(v);
+      if (typeof v === "string" && V[name] && ctx) return cellsHTML(name, v.split(""), prev, ctx, true);
+      if (s && !(v.T)) {
+        var allScalar = true, allRows = s.length > 0, i;
+        for (i = 0; i < s.length; i++) {
+          if (!isScalar(s[i]) && !(isObj(s[i]) && s[i].T && s[i].T.length <= 3)) allScalar = false;
+          var r = seq(s[i]);
+          if (!r || s[i].T) { allRows = false; } else for (var j = 0; j < r.length; j++) if (!isScalar(r[j])) allRows = false;
+        }
+        if (allRows && ctx) return (v.c ? '<span class="dr-cls">' + esc(v.c) + "</span>" : "") + matrixHTML(name, s, prev, ctx);
+        if (allScalar && ctx) return (v.c ? '<span class="dr-cls">' + esc(v.c) + "</span>" : "") + cellsHTML(name, s, prev, ctx, false) +
+          (V[name] && V[name].heap && s.length > 1 ? heapSVG(s, prev) : "");
+      }
+      if (isObj(v) && v.D) return dictHTML(v, prev);
+      if (isObj(v) && v.S) return setHTML(v, prev);
+      if (isObjRef(v) && name === "self") return objHTML(v.R, ctx ? ctx.prevH : null, ctx);
+      return '<code class="dr-val' + (isRef(v) ? " dr-ref" : "") + '">' + esc(repr(v, 400)) + "</code>";
+    }
+
+    /* ---------- 鏈結串列與二元樹 ---------- */
+    function labelsFor(fs) {
+      var lab = {};
+      function add(n, name, lvl) { (lab[n] = lab[n] || []).push({ n: name, lvl: lvl }); }
+      for (var i = fs.length - 1; i >= 0; i--) {
+        var top = i === fs.length - 1;
+        for (var j = 0; j < fs[i].order.length; j++) {
+          var nm = fs[i].order[j], v = fs[i].vars[nm];
+          if (isRef(v)) {
+            if (nm === "self" && H[v.R]) {
+              var e = H[v.R].e;
+              for (var a = 0; a < e.a.length; a++) if (isRef(e.a[a][1]) && top) add(e.a[a][1].R, "self." + e.a[a][0], 1);
+            } else add(v.R, nm, top ? 1 : 2);
+          }
+        }
+      }
+      return lab;
+    }
+    function labHTML(lab, n) {
+      var L = lab[n]; if (!L) return "";
+      var top = [], low = 0;
+      for (var i = 0; i < L.length; i++) { if (L[i].lvl === 1) top.push(L[i].n); else low++; }
+      return (top.length ? esc(top.join(", ")) : "") + (low && !top.length ? "堆疊中" : "");
+    }
+    function structHTML(fs, prevH) {
+      var lns = [], trees = [], n, i, inc = {}, out = "";
+      for (n in H) {
+        var k = kindOf(H[n].e);
+        if (k === "ln") lns.push(+n); else if (k === "tree") trees.push(+n);
+      }
+      var objs = [], selfs = {};
+      for (i = 0; i < fs.length; i++) if (isRef(fs[i].vars.self)) selfs[fs[i].vars.self.R] = 1;
+      for (n in H) if (kindOf(H[n].e) === "obj" && !selfs[n] && !G.done[n] && (!G.inc[n] || !G.reach[n])) objs.push(+n);
+      if (!lns.length && !trees.length && !objs.length) return "";
+      var lab = labelsFor(fs);
+      function changed(n) { return prevH && (!prevH[n] || prevH[n].id !== H[n].id); }
+      if (lns.length) {
+        for (i = 0; i < lns.length; i++) { var nx = attr(H[lns[i]].e, "next"); if (isRef(nx)) inc[nx.R] = 1; }
+        var heads = [], seenN = {};
+        for (i = 0; i < lns.length; i++) if (!inc[lns[i]]) heads.push(lns[i]);
+        var chains = [];
+        var walk = function (h) {
+          var c = [], cur = h, cyc = null;
+          while (cur !== null) {
+            if (seenN[cur]) { cyc = cur; break; }
+            seenN[cur] = 1; c.push(cur);
+            var nxt = H[cur] ? attr(H[cur].e, "next") : null;
+            cur = isRef(nxt) && H[nxt.R] ? nxt.R : null;
+          }
+          chains.push({ c: c, cyc: cyc });
+        };
+        for (i = 0; i < heads.length; i++) walk(heads[i]);
+        for (i = 0; i < lns.length; i++) if (!seenN[lns[i]]) walk(lns[i]);
+        out += '<div class="dr-sh">鏈結串列</div>';
+        for (i = 0; i < chains.length; i++) {
+          var ch = chains[i], h = '<div class="dr-scroll"><div class="dr-chain">';
+          for (var j = 0; j < ch.c.length; j++) {
+            var id = ch.c[j], e = H[id].e, lb = labHTML(lab, id), parts = [];
+            for (var a = 0; a < e.a.length; a++) {
+              var an = e.a[a][0];
+              if (an === "next" || an === "prev" || an === "random" || !isScalar(e.a[a][1])) continue;
+              parts.push(repr(e.a[a][1], 8));
+            }
+            var rnd = attr(e, "random"), dbl = attr(e, "prev") !== undefined;
+            h += (j ? '<span class="dr-arw">' + (dbl ? "⇄" : "→") + "</span>" : "") +
+              '<span class="dr-node' + (changed(id) ? " chg" : "") + (lab[id] ? " lab" : "") + '"><i>' + (lb || "&nbsp;") + "</i><b>" + esc(parts.join(":")) +
+              "</b><small>#" + id + (rnd !== undefined ? " · r→" + (isRef(rnd) ? "#" + rnd.R : "None") : "") + "</small></span>";
+          }
+          var last = ch.c[ch.c.length - 1], lastNext = attr(H[last].e, "next");
+          if (ch.cyc !== null) h += '<span class="dr-arw">→</span><span class="dr-null cyc">↺ #' + ch.cyc + "</span>";
+          else if (!isRef(lastNext)) h += '<span class="dr-arw">→</span><span class="dr-null">None</span>';
+          out += h + "</div></div>";
+        }
+      }
+      if (objs.length) {
+        out += '<div class="dr-sh">物件</div>';
+        for (i = 0; i < objs.length; i++) if (!G.done[objs[i]]) out += '<div class="dr-ot">' + otree(objs[i], "", prevH, 0) + "</div>";
+      }
+      if (trees.length) {
+        var tin = {};
+        for (i = 0; i < trees.length; i++) {
+          var e2 = H[trees[i]].e, L = attr(e2, "left"), R = attr(e2, "right");
+          if (isRef(L)) tin[L.R] = 1; if (isRef(R)) tin[R.R] = 1;
+        }
+        out += '<div class="dr-sh">二元樹</div>';
+        var done = {};
+        for (i = 0; i < trees.length; i++) {
+          if (tin[trees[i]] || done[trees[i]]) continue;
+          out += treeSVG(trees[i], lab, changed, done);
+        }
+      }
+      return out;
+    }
+    function treeSVG(root, lab, changed, done) {
+      var pos = {}, x = 0, maxd = 0, edges = [];
+      (function lay(n, dep) {
+        if (done[n] || !H[n]) return;
+        done[n] = 1;
+        var e = H[n].e, L = attr(e, "left"), R = attr(e, "right");
+        if (isRef(L) && H[L.R]) { edges.push([n, L.R]); lay(L.R, dep + 1); }
+        pos[n] = [x++, dep]; if (dep > maxd) maxd = dep;
+        if (isRef(R) && H[R.R]) { edges.push([n, R.R]); lay(R.R, dep + 1); }
+      })(root, 0);
+      var W = 40, HH = 58, w = x * W + 24, hh = (maxd + 1) * HH + 18;
+      var s = '<div class="dr-scroll"><svg class="dr-tsvg" width="' + w + '" height="' + hh + '" viewBox="0 0 ' + w + " " + hh + '" role="img" aria-label="二元樹">';
+      function cx(n) { return 12 + pos[n][0] * W + W / 2; }
+      function cy(n) { return 26 + pos[n][1] * HH; }
+      for (var i = 0; i < edges.length; i++) {
+        if (!pos[edges[i][1]]) continue;
+        s += '<line x1="' + cx(edges[i][0]) + '" y1="' + cy(edges[i][0]) + '" x2="' + cx(edges[i][1]) + '" y2="' + cy(edges[i][1]) + '"/>';
+      }
+      for (var n in pos) {
+        var e = H[n].e, v = attr(e, "val"), lb = labHTML(lab, n), L = lab[n];
+        var lvl = L ? (L.some ? (L.some(function (z) { return z.lvl === 1; }) ? 1 : 2) : 1) : 0;
+        s += '<g class="tn' + (changed(n) ? " chg" : "") + (lvl === 1 ? " lab" : lvl === 2 ? " path" : "") + '"><circle cx="' + cx(n) + '" cy="' + cy(n) + '" r="15"/>' +
+          '<text x="' + cx(n) + '" y="' + (cy(n) + 4.5) + '" text-anchor="middle">' + esc(repr(v, 4)) + "</text>" +
+          (lb && lvl === 1 ? '<text class="tl" x="' + cx(n) + '" y="' + (cy(n) - 19) + '" text-anchor="middle">' + lb + "</text>" : "") + "</g>";
+      }
+      return s + "</svg></div>";
+    }
+
+    /* ---------- 繪製 ---------- */
+    function argsText(fr) {
+      var p = [];
+      for (var i = 0; i < fr.args.length; i++) {
+        var v = fr.vars[fr.args[i]];
+        if (v !== undefined) p.push(fr.args[i] + "=" + repr(v, 18));
+      }
+      return fr.name + "(" + p.join(", ") + ")";
+    }
+    function frameHTML(fr, pf, ctx, isTop) {
+      var h = "";
+      for (var i = 0; i < fr.order.length; i++) {
+        var nm = fr.order[i], v = fr.vars[nm], pv = pf ? pf.vars[nm] : undefined;
+        var ch = pf && J(pv) !== J(v);
+        var c2 = { top: ctx.top, fr: fr, all: ctx.all, prevH: ctx.prevH };
+        h += '<div class="dr-v' + (ch ? " chg" : "") + (pf && pv === undefined ? " new" : "") + '"><span class="dr-vn">' + esc(nm) +
+          '</span><div class="dr-vv">' + valHTML(nm, v, pv, c2) + "</div></div>";
+      }
+      if (!fr.order.length) h = '<div class="dr-none">（尚無區域變數）</div>';
+      return h;
+    }
+    function stateHTML(st, pst) {
+      var fs = frames(st), pfs = pst ? frames(pst) : [], pmap = {}, i;
+      for (i = 0; i < pfs.length; i++) pmap[pfs[i].fid] = pfs[i];
+      H = heapOf(st);
+      var prevH = pst ? heapOf(pst) : null;
+      var curH = H;
+      var top = fs[fs.length - 1], ctx = { top: top, all: fs, prevH: prevH };
+      prepObjs(fs);
+      var h = "";
+      if (!fs.length) h += '<div class="dr-none">函式已返回，呼叫堆疊為空。</div>';
+      if (fs.length > 1) h += '<div class="dr-sh">呼叫堆疊（深度 ' + fs.length + "，最上層為目前執行）</div>";
+      var topH = "";
+      if (top) {  // 先畫最上層（目前執行的呼叫框），讓共享物件在這裡完整展開
+        var tpf = pmap[top.fid];
+        topH = '<div class="dr-fr top' + (pst && !tpf ? " enter" : "") + '"><div class="dr-fh"><code>' + esc(argsText(top)) + "</code>" +
+          (pst && !tpf ? '<span class="dr-badge">新呼叫</span>' : "") + "</div>" + frameHTML(top, tpf, ctx, true) + "</div>";
+      }
+      for (i = 0; i < fs.length - 1; i++) {
+        var fr = fs[i], pf = pmap[fr.fid];
+        h += '<details class="dr-fr low" data-fid="' + fr.fid + '"' + (openF[fr.fid] ? " open" : "") + '><summary><code>' + esc(argsText(fr)) + "</code></summary>" + frameHTML(fr, pf, ctx, false) + "</details>";
+      }
+      h += topH;
+      H = curH;
+      h += structHTML(fs, prevH);
+      return h;
+    }
+    function changes(st, pst) {
+      var out = [];
+      if (!pst) return out;
+      var fs = frames(st), pfs = frames(pst), pmap = {}, i, j;
+      for (i = 0; i < pfs.length; i++) pmap[pfs[i].fid] = pfs[i];
+      H = heapOf(st);
+      for (i = 0; i < fs.length; i++) {
+        var pf = pmap[fs[i].fid];
+        if (!pf) continue;
+        for (j = 0; j < fs[i].order.length; j++) diff(fs[i].order[j], pf.vars[fs[i].order[j]], fs[i].vars[fs[i].order[j]], out);
+      }
+      var ph = heapOf(pst), cur = H;
+      for (var n in cur) {
+        if (ph[n] && ph[n].id !== cur[n].id) {
+          var a = ph[n].e, b = cur[n].e;
+          for (j = 0; j < b.a.length; j++) {
+            var pa = attr(a, b.a[j][0]);
+            if (J(pa) !== J(b.a[j][1])) {
+              H = ph; var nmA = refLabel(+n); H = cur;
+              diff(nmA.replace(/\(.*\)$/, "") + "." + b.a[j][0], pa, b.a[j][1], out);
+            }
+          }
+        }
+      }
+      if (out.length > 8) out = out.slice(0, 8).concat(["…"]);
+      return out;
+    }
+
+    function setLine(cls, l) {
+      var old = sec.querySelectorAll(".ln." + cls);
+      for (var i = 0; i < old.length; i++) old[i].classList.remove(cls);
+      if (l && lineEls[l]) lineEls[l].classList.add(cls);
+    }
+    function scrollCode(l) {
+      var el = lineEls[l]; if (!el) return;
+      var top = el.offsetTop, hgt = codeW.clientHeight;
+      if (top < codeW.scrollTop + 8 || top + el.offsetHeight > codeW.scrollTop + hgt - 8) codeW.scrollTop = Math.max(0, top - hgt / 3);
+    }
+
+    function render() {
+      var st = pos ? S[pos - 1] : null, pst = pos > 1 ? S[pos - 2] : null;
+      H = st ? heapOf(st) : {};
+      setLine("cur", st ? st.l : 0);
+      var nxt = asking ? S[asking - 1].l : (pos < N ? S[pos].l : 0);
+      setLine("nx", nxt && (!st || nxt !== st.l || asking) ? nxt : 0);
+      if (st) scrollCode(st.l); else if (nxt) scrollCode(nxt);
+      posEl.textContent = pos ? pos + " / " + N : "開始 / " + N;
+      range.value = asking ? asking - 1 : pos;
+      var h = "";
+      if (!st) {
+        h += '<div class="dr-hd"><b>準備開始</b></div><p>共 <b>' + N + '</b> 步，每一步都是 Python 實際執行的結果。按「下一步」或鍵盤 → 逐步前進，← 後退，空白鍵自動播放。' +
+          '程式碼中<span class="dr-lg cur">藍色</span>是剛執行完的行，<span class="dr-lg nx">橘色箭頭</span>是下一行；變數旁的<span class="dr-lg chg">黃色</span>標示這一步改變的值。</p>';
+        if (data.intro) h += "<p>" + md(data.intro) + "</p>";
+        if (keySteps.length) h += '<p class="dr-tip">◆ 標記的是決策、不變量、剪枝與易錯等關鍵步驟；開啟「預測模式」時，遇到 ❓ 步驟會先請你預測結果。</p>';
+      } else {
+        var fs = frames(st), dep = fs.length;
+        h += '<div class="dr-hd"><b>步驟 ' + pos + '</b><span>第 ' + st.l + " 行" + (dep > 1 ? "・遞迴/呼叫深度 " + dep : "") + "</span>" +
+          (st.e === "ret" ? '<span class="dr-badge">返回</span>' : st.e === "call" ? '<span class="dr-badge call">呼叫</span>' : st.e === "done" ? '<span class="dr-badge">呼叫已返回</span>' : "") + "</div>";
+        h += '<div class="dr-line"><code>' + esc(lineText(st.l)) + "</code></div>";
+        if (st.q && answers[pos] !== undefined) {
+          var ok = answers[pos] === st.q.a, skip = answers[pos] < 0;
+          h += '<div class="dr-fb ' + (skip ? "" : ok ? "ok" : "bad") + '">' + (skip ? "答案：「" + esc(st.q.o[st.q.a]) + "」" : ok ? "✓ 預測正確：" + esc(st.q.o[st.q.a]) : "✗ 你選了「" + esc(st.q.o[answers[pos]]) + "」，實際是「" + esc(st.q.o[st.q.a]) + "」") +
+            (st.q.w ? '<div class="dr-why">' + md(st.q.w) + "</div>" : "") + "</div>";
+        }
+        var notes = st.n || [], plain = false;
+        if (st.e === "call") { h += '<p class="dr-nar dr-callto">→ 進入 <code>' + esc(argsText(fs[fs.length - 1])) + "</code></p>"; plain = true; }
+        else if (st.e === "done" && !(st.n || []).length) { h += '<p class="dr-nar">第 ' + st.l + " 行呼叫的函式已返回，這一行執行完成。</p>"; plain = true; }
+        for (var i = 0; i < notes.length; i++) {
+          if (!notes[i][0]) { h += '<p class="dr-nar">' + md(notes[i][1]) + "</p>"; plain = true; }
+        }
+        for (i = 0; i < notes.length; i++) {
+          if (notes[i][0]) h += '<div class="dr-note k-' + notes[i][0] + '"><span class="dr-k k-' + notes[i][0] + '">' + esc(KIND[notes[i][0]]) + "</span>" + md(notes[i][1]) + "</div>";
+        }
+        if (st.r !== undefined) h += '<div class="dr-ret">↩ 回傳 <code>' + esc(repr(P[st.r], 200)) + "</code></div>";
+        var ch = changes(st, pst);
+        if (ch.length) {
+          h += '<div class="dr-chg"><span>變更</span>';
+          for (i = 0; i < ch.length; i++) h += "<code>" + esc(ch[i]) + "</code>";
+          h += "</div>";
+        } else if (!plain && st.r === undefined) h += '<div class="dr-chg"><span>變更</span><em>（無：這一步只做判斷或跳轉）</em></div>';
+        if (pos === N) {
+          h += '<div class="dr-end"><b>■ 執行結束</b>，輸出 <code>' + esc(data.result) + '</code>。<button type="button" class="dr-tosum">看本題關鍵洞察 ↓</button></div>';
+        }
+      }
+      if (asking) {
+        var aq = S[asking - 1].q;
+        h = '<div class="dr-hd"><b>❓ 先預測</b><span>步驟 ' + asking + "・第 " + S[asking - 1].l + " 行</span></div>" +
+          '<div class="dr-line"><code>' + esc(lineText(S[asking - 1].l)) + "</code></div>" +
+          '<div class="dr-ask"><p>' + md(aq.q) + '</p><div class="dr-opts">';
+        for (var o = 0; o < aq.o.length; o++) h += '<button type="button" data-o="' + o + '">' + esc(aq.o[o]) + "</button>";
+        h += '</div><button type="button" class="dr-skip" data-o="-1">略過，直接看答案</button></div>';
+      }
+      sayEl.innerHTML = h;
+      stEl.innerHTML = st ? stateHTML(st, pst) : '<div class="dr-none">尚未執行。</div>';
+      if (asking) {
+        var b0 = sayEl.querySelector(".dr-opts button");
+        if (b0 && sec.contains(d.activeElement)) b0.focus({ preventScroll: true });
+      }
+      var bs = bar.querySelectorAll("button");
+      for (var b = 0; b < bs.length; b++) {
+        var act = bs[b].getAttribute("data-a");
+        bs[b].disabled = (act === "first" || act === "prev") ? (pos === 0 && !asking) : (act === "next" || act === "last") ? (pos === N) : false;
+      }
+      sum.classList.toggle("hl", pos === N);
+    }
+
+    function go(k, stepping) {
+      k = Math.max(0, Math.min(N, k));
+      asking = 0;
+      if (stepping && k === pos + 1 && pred.checked && S[k - 1].q && answers[k] === undefined) {
+        asking = k; stop(); render(); return;
+      }
+      pos = k; render();
+    }
+    function stop() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      playBtn.innerHTML = ICON.play + "<span>播放</span>";
+      playBtn.setAttribute("aria-label", "自動播放");
+      playBtn.classList.remove("on");
+    }
+    function tick() {
+      timer = setTimeout(function () {
+        if (pos >= N) { stop(); return; }
+        go(pos + 1, true);
+        if (asking || pos >= N) { stop(); return; }
+        tick();
+      }, +speed.value);
+    }
+    function play() {
+      if (timer) { stop(); return; }
+      if (pos >= N) go(0);
+      playBtn.innerHTML = ICON.pause + "<span>暫停</span>";
+      playBtn.setAttribute("aria-label", "暫停");
+      playBtn.classList.add("on");
+      go(pos + 1, true);
+      if (asking || pos >= N) { stop(); return; }
+      tick();
+    }
+    function act(a) {
+      if (a === "play") { play(); return; }
+      stop();
+      if (a === "first") go(0);
+      else if (a === "prev") { if (asking) { asking = 0; render(); } else go(pos - 1); }
+      else if (a === "next") { if (asking) return; go(pos + 1, true); }
+      else if (a === "last") go(N);
+      else if (a === "nk" || a === "pk") {
+        var cur = asking ? asking - 1 : pos, t = null;
+        for (var i = 0; i < keySteps.length; i++) {
+          if (a === "nk" && keySteps[i] > cur) { t = keySteps[i]; break; }
+          if (a === "pk" && keySteps[i] < cur) t = keySteps[i];
+        }
+        if (t !== null) go(t);
+      }
+    }
+    sec.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button") : null;
+      if (!b || !sec.contains(b)) return;
+      if (b.classList.contains("dr-tosum")) { sum.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      var o = b.getAttribute("data-o");
+      if (o !== null && asking) { var k2 = asking; answers[k2] = +o; asking = 0; pos = k2; render(); return; }
+      var a = b.getAttribute("data-a");
+      if (a) act(a);
+    });
+    sec.addEventListener("toggle", function (e) {
+      var t = e.target;
+      if (t.classList && t.classList.contains("low")) openF[t.getAttribute("data-fid")] = t.open;
+    }, true);
+    range.addEventListener("input", function () { stop(); go(+range.value); });
+    sec.addEventListener("keydown", function (e) {
+      var tg = e.target.tagName;
+      if (tg === "SELECT" || (tg === "INPUT" && e.target.type === "range")) return;
+      var k = e.key;
+      if (k === "ArrowRight") { e.preventDefault(); act("next"); }
+      else if (k === "ArrowLeft") { e.preventDefault(); act("prev"); }
+      else if (k === "Home") { e.preventDefault(); act("first"); }
+      else if (k === "End") { e.preventDefault(); act("last"); }
+      else if ((k === " " || k === "Spacebar") && tg !== "BUTTON" && tg !== "INPUT" && tg !== "SUMMARY") { e.preventDefault(); act("play"); }
+    });
+    if (!sec.hasAttribute("tabindex")) sec.setAttribute("tabindex", "-1");
+    render();
   }
 })();
 

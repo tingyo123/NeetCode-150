@@ -5,1948 +5,2098 @@
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 13
   },
   "0242": {
    "slug": "valid-anagram",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 16
   },
   "0001": {
    "tests": "pass",
    "test_errors": [],
    "content": true,
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 13
   },
   "0049": {
    "slug": "group-anagrams",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 15
   },
   "0347": {
    "slug": "top-k-frequent-elements",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 14
   },
   "0271": {
    "slug": "encode-and-decode-strings",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 19
   },
   "0238": {
    "slug": "product-of-array-except-self",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 17
   },
   "0036": {
    "slug": "valid-sudoku",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 68
   },
   "0128": {
    "slug": "longest-consecutive-sequence",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 34
   },
   "0125": {
    "slug": "valid-palindrome",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 29
   },
   "0167": {
    "slug": "two-sum-ii-input-array-is-sorted",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 15
   },
   "0015": {
    "slug": "3sum",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 68
   },
   "0011": {
    "slug": "container-with-most-water",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 44
   },
   "0042": {
    "tests": "pass",
    "test_errors": [],
    "content": true,
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 27
   },
   "0121": {
    "slug": "best-time-to-buy-and-sell-stock",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 19
   },
   "0003": {
    "slug": "longest-substring-without-repeating-characters",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 37
   },
   "0424": {
    "slug": "longest-repeating-character-replacement",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 44
   },
   "0567": {
    "slug": "permutation-in-string",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 24
   },
   "0076": {
    "slug": "minimum-window-substring",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 75
   },
   "0239": {
    "slug": "sliding-window-maximum",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 63
   },
   "0704": {
    "slug": "binary-search",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 15
   },
   "0074": {
    "slug": "search-a-2d-matrix",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 22
   },
   "0875": {
    "slug": "koko-eating-bananas",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 28
   },
   "0153": {
    "slug": "find-minimum-in-rotated-sorted-array",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 15
   },
   "0033": {
    "slug": "search-in-rotated-sorted-array",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 17
   },
   "0981": {
    "slug": "time-based-key-value-store",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 22
   },
   "0004": {
    "slug": "median-of-two-sorted-arrays",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 27
   },
   "0206": {
    "slug": "reverse-linked-list",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 19
   },
   "0021": {
    "slug": "merge-two-sorted-lists",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 24
   },
   "0141": {
    "slug": "linked-list-cycle",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 14
   },
   "0143": {
    "slug": "reorder-list",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 33
   },
   "0019": {
    "slug": "remove-nth-node-from-end-of-list",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 21
   },
   "0138": {
    "slug": "copy-list-with-random-pointer",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 30
   },
   "0002": {
    "slug": "add-two-numbers",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 42
   },
   "0287": {
    "slug": "find-the-duplicate-number",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 11
   },
   "0146": {
    "slug": "lru-cache",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 67
   },
   "0023": {
    "slug": "merge-k-sorted-lists",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 36
   },
   "0025": {
    "slug": "reverse-nodes-in-k-group",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 57
   },
   "0020": {
    "slug": "valid-parentheses",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 19
   },
   "0155": {
    "slug": "min-stack",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 11
   },
   "0150": {
    "slug": "evaluate-reverse-polish-notation",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 38
   },
   "0739": {
    "slug": "daily-temperatures",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 46
   },
   "0853": {
    "slug": "car-fleet",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 22
   },
   "0084": {
    "slug": "largest-rectangle-in-histogram",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 69
   },
   "0226": {
    "slug": "invert-binary-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 32
   },
   "0104": {
    "slug": "maximum-depth-of-binary-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 27
   },
   "0543": {
    "slug": "diameter-of-binary-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 42
   },
   "0110": {
    "slug": "balanced-binary-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 40
   },
   "0100": {
    "slug": "same-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 15
   },
   "0572": {
    "slug": "subtree-of-another-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 31
   },
   "0235": {
    "slug": "lowest-common-ancestor-of-a-binary-search-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 12
   },
   "0102": {
    "slug": "binary-tree-level-order-traversal",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 45
   },
   "0199": {
    "slug": "binary-tree-right-side-view",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 45
   },
   "1448": {
    "slug": "count-good-nodes-in-binary-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 47
   },
   "0098": {
    "slug": "validate-binary-search-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 22
   },
   "0230": {
    "slug": "kth-smallest-element-in-a-bst",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 31
   },
   "0105": {
    "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 62
   },
   "0124": {
    "slug": "binary-tree-maximum-path-sum",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 52
   },
   "0297": {
    "slug": "serialize-and-deserialize-binary-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 95
   },
   "0208": {
    "slug": "implement-trie-prefix-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 66
   },
   "0211": {
    "slug": "design-add-and-search-words-data-structure",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 77
   },
   "0212": {
    "slug": "word-search-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 168
   },
   "0078": {
    "slug": "subsets",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 4,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 78
   },
   "0039": {
    "slug": "combination-sum",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 112
   },
   "0040": {
    "slug": "combination-sum-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 95
   },
   "0046": {
    "slug": "permutations",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 209
   },
   "0090": {
    "slug": "subsets-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 54
   },
   "0022": {
    "slug": "generate-parentheses",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 57
   },
   "0079": {
    "slug": "word-search",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 67
   },
   "0131": {
    "slug": "palindrome-partitioning",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 74
   },
   "0017": {
    "slug": "letter-combinations-of-a-phone-number",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 104
   },
   "0051": {
    "slug": "n-queens",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 303
   },
   "0703": {
    "slug": "kth-largest-element-in-a-stream",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 21
   },
   "1046": {
    "slug": "last-stone-weight",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 23
   },
   "0973": {
    "slug": "k-closest-points-to-origin",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 25
   },
   "0215": {
    "slug": "kth-largest-element-in-an-array",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 14
   },
   "0621": {
    "slug": "task-scheduler",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 4
   },
   "0355": {
    "slug": "design-twitter",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 63
   },
   "0295": {
    "slug": "find-median-from-data-stream",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 17
   },
   "0200": {
    "slug": "number-of-islands",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 126
   },
   "0695": {
    "slug": "max-area-of-island",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 62
   },
   "0133": {
    "slug": "clone-graph",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 50
   },
   "0286": {
    "slug": "walls-and-gates",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 91
   },
   "0994": {
    "slug": "rotting-oranges",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 142
   },
   "0417": {
    "slug": "pacific-atlantic-water-flow",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 238
   },
   "0130": {
    "slug": "surrounded-regions",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 83
   },
   "0207": {
    "slug": "course-schedule",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 26
   },
   "0210": {
    "slug": "course-schedule-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 50
   },
   "0261": {
    "slug": "graph-valid-tree",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 42
   },
   "0323": {
    "slug": "number-of-connected-components-in-an-undirected-graph",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 42
   },
   "0684": {
    "slug": "redundant-connection",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 44
   },
   "0127": {
    "slug": "word-ladder",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 212
   },
   "0743": {
    "slug": "network-delay-time",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 50
   },
   "0332": {
    "slug": "reconstruct-itinerary",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 30
   },
   "1584": {
    "slug": "min-cost-to-connect-all-points",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 115
   },
   "0778": {
    "slug": "swim-in-rising-water",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 81
   },
   "0269": {
    "slug": "alien-dictionary",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 77
   },
   "0787": {
    "slug": "cheapest-flights-within-k-stops",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 34
   },
   "0070": {
    "slug": "climbing-stairs",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 11
   },
   "0746": {
    "slug": "min-cost-climbing-stairs",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 13
   },
   "0198": {
    "slug": "house-robber",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 13
   },
   "0213": {
    "slug": "house-robber-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 26
   },
   "0005": {
    "slug": "longest-palindromic-substring",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 81
   },
   "0647": {
    "slug": "palindromic-substrings",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 48
   },
   "0091": {
    "slug": "decode-ways",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 28
   },
   "0322": {
    "slug": "coin-change",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 71
   },
   "0152": {
    "slug": "maximum-product-subarray",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 19
   },
   "0139": {
    "slug": "word-break",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 64
   },
   "0300": {
    "slug": "longest-increasing-subsequence",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 50
   },
   "0416": {
    "slug": "partition-equal-subset-sum",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 56
   },
   "0062": {
    "slug": "unique-paths",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 19
   },
   "1143": {
    "slug": "longest-common-subsequence",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 59
   },
   "0309": {
    "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 13
   },
   "0518": {
    "slug": "coin-change-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 29
   },
   "0494": {
    "slug": "target-sum",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 68
   },
   "0097": {
    "slug": "interleaving-string",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 61
   },
   "0329": {
    "slug": "longest-increasing-path-in-a-matrix",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 167
   },
   "0115": {
    "slug": "distinct-subsequences",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 105
   },
   "0072": {
    "slug": "edit-distance",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 117
   },
   "0312": {
    "slug": "burst-balloons",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 148
   },
   "0010": {
    "slug": "regular-expression-matching",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 41
   },
   "0053": {
    "slug": "maximum-subarray",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 27
   },
   "0055": {
    "slug": "jump-game",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 20
   },
   "0045": {
    "slug": "jump-game-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 20
   },
   "0134": {
    "slug": "gas-station",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 25
   },
   "0846": {
    "slug": "hand-of-straights",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 59
   },
   "1899": {
    "slug": "merge-triplets-to-form-target-triplet",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 27
   },
   "0763": {
    "slug": "partition-labels",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 36
   },
   "0678": {
    "slug": "valid-parenthesis-string",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 30
   },
   "0057": {
    "slug": "insert-interval",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 23
   },
   "0056": {
    "slug": "merge-intervals",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 19
   },
   "0435": {
    "slug": "non-overlapping-intervals",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 21
   },
   "0252": {
    "slug": "meeting-rooms",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 4
   },
   "0253": {
    "slug": "meeting-rooms-ii",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 28
   },
   "1851": {
    "slug": "minimum-interval-to-include-each-query",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 44
   },
   "0136": {
    "slug": "single-number",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 13
   },
   "0191": {
    "slug": "number-of-1-bits",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 12
   },
   "0338": {
    "slug": "counting-bits",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 15
   },
   "0190": {
    "slug": "reverse-bits",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 99
   },
   "0268": {
    "slug": "missing-number",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 3,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 2
   },
   "0371": {
    "slug": "sum-of-two-integers",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 1,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 68
   },
   "0007": {
    "slug": "reverse-integer",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 55
   },
   "0048": {
    "slug": "rotate-image",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 16
   },
   "0054": {
    "slug": "spiral-matrix",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 49
   },
   "0073": {
    "slug": "set-matrix-zeroes",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 76
   },
   "0202": {
    "slug": "happy-number",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 59
   },
   "0066": {
    "slug": "plus-one",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 11
   },
   "0050": {
    "slug": "powx-n",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 21
   },
   "0043": {
    "slug": "multiply-strings",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 42
   },
   "2013": {
    "slug": "detect-squares",
    "content": true,
    "tests": "pass",
    "test_errors": [],
-   "built": "2026-12-09",
+   "built": "2026-12-10",
    "solutions": 2,
    "lint": [],
    "layout": "ok",
    "layout_engines": [
     "chromium"
-   ]
+   ],
+   "dryrun": 44
   }
  },
  "summary": {
@@ -1954,7 +2104,8 @@
   "content": 150,
   "tests_pass": 150,
   "built": 150,
+  "dryrun": 150,
   "layout_ok": 150
  },
- "updated": "2026-12-09T10:22:41"
+ "updated": "2026-12-10T13:49:13"
 }
